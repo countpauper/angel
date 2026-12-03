@@ -32,17 +32,17 @@ TEST(All, Simplify)
 
 TEST(All, Substitute)
 {
-	EXPECT_EQ(All("P").Substitute(Conjunction{Equal{Variable("P"), List{Integer(3)}}}),
+	EXPECT_EQ(All("P").Substitute(Hypothesis{Equal{Variable("P"), List{Integer(3)}}}),
 		All(List{Integer(3)}));
-	EXPECT_THROW(All("B").Substitute(Conjunction{
+	EXPECT_THROW(All("B").Substitute(Hypothesis{
 			Equal{Variable("A"), Integer(3)},
 			Equal{Variable("B"), Integer(2)}
 		}), std::invalid_argument);
-	EXPECT_EQ(All("V").Substitute(Conjunction{
+	EXPECT_EQ(All("V").Substitute(Hypothesis{
 			Equal{Variable("V"), List{Integer(2), Integer(4)}}}),
 			All(List{Integer(2), Integer(4)}));
 
-	EXPECT_EQ(All("A").Substitute(Conjunction{Equal{All("B"), Integer(2)}}),
+	EXPECT_EQ(All("A").Substitute(Hypothesis{Equal{All("B"), Integer(2)}}),
 		All("A"));
 }
 

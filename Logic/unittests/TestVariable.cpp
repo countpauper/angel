@@ -48,17 +48,17 @@ TEST(Variable, MatchingSubstitution)
 
 TEST(Variable, Substitute)
 {
-	EXPECT_EQ(Variable("B").Substitute(Conjunction{
+	EXPECT_EQ(Variable("B").Substitute(Hypothesis{
 			Equal{Variable("A"), Integer(3)},
 			Equal{Variable("B"), Integer(2)}
 		}),
 		Integer(2));
 
-	EXPECT_EQ(Variable("T").Substitute(Conjunction{
+	EXPECT_EQ(Variable("T").Substitute(Hypothesis{
 			Equal{Variable("T"), List{Integer(-1), Integer(3)}}}),
 			(List{Integer(-1), Integer(3)}));
 	
-	EXPECT_EQ(Variable("A").Substitute(Conjunction{Equal{Variable("B"), Integer(2)}}),
+	EXPECT_EQ(Variable("A").Substitute(Hypothesis{Equal{Variable("B"), Integer(2)}}),
 		Variable("A"));
 }
 

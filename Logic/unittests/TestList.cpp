@@ -51,13 +51,13 @@ TEST(List, Simplify)
 
 TEST(List, Substitute)
 {
-	EXPECT_EQ((List{True, Variable("I")}).Substitute(Conjunction{Equal{Variable("I"), Integer(3)}}),
+	EXPECT_EQ((List{True, Variable("I")}).Substitute(Hypothesis{Equal{Variable("I"), Integer(3)}}),
 		(List{True, Integer(3)}));
 }
 
 TEST(List, SubstiteAll)
 {
-	EXPECT_EQ((List{True, All("T")}).Substitute(Conjunction{
+	EXPECT_EQ((List{True, All("T")}).Substitute(Hypothesis{
 		Equal{Variable("T"), List{Integer(2), Id("three")}}}),
 		(List{True, Integer(2), Id("three")}));
 }

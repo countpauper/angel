@@ -35,7 +35,7 @@ TEST(Subtraction, Simplify)
 
 TEST(Subtraction, Substitute)
 {
-	EXPECT_EQ((Subtraction({Integer(-2), Variable("I")})).Substitute(Conjunction{Equal{Variable("I"), Integer(3)}}),
+	EXPECT_EQ((Subtraction({Integer(-2), Variable("I")})).Substitute(Hypothesis{Equal{Variable("I"), Integer(3)}}),
 		(Subtraction({Integer(-2), Integer(3)})));
 }
 

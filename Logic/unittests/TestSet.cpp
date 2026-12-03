@@ -131,20 +131,20 @@ TEST(Set, Simplify)
 
 TEST(Set, Substitute)
 {
-	EXPECT_EQ((Set{True, Variable("I")}).Substitute(Conjunction{Equal{Variable("I"), Integer(3)}}),
+	EXPECT_EQ((Set{True, Variable("I")}).Substitute(Hypothesis{Equal{Variable("I"), Integer(3)}}),
 		(Set{True, Integer(3)}));
 }
 
 TEST(Set, SubstituteAll)
 {
-	EXPECT_EQ((Set{True, All("T")}).Substitute(Conjunction{
+	EXPECT_EQ((Set{True, All("T")}).Substitute(Hypothesis{
 		Equal{Variable("T"), List{Id("three"), Integer(2)}}}),
 		(Set{True, Integer(2), Id("three")}));
 }
 
 TEST(Set, SubstituteAllFiltered)
 {
-	EXPECT_EQ((Set{Integer(0), Association(All("T"), LesserEqual{Integer(2)}).Substitute(Conjunction{
+	EXPECT_EQ((Set{Integer(0), Association(All("T"), LesserEqual{Integer(2)}).Substitute(Hypothesis{
 		Equal{Variable("T"), List{True, Integer(2), Integer(3)}}})}).Simplify(),
 		(Set{Integer(0), True, Integer(2)}));
 }

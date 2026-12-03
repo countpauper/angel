@@ -21,7 +21,7 @@ TEST(Negation, Simplify)
 
 TEST(Negation, Substitute)
 {
-	EXPECT_EQ(Negation(Variable("P")).Substitute(Conjunction{Equal{Variable("P"), Integer(3)}}),
+	EXPECT_EQ(Negation(Variable("P")).Substitute(Hypothesis{Equal{Variable("P"), Integer(3)}}),
 		Negation(Integer(3)));
 }
 

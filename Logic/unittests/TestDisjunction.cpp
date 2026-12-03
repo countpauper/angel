@@ -59,7 +59,7 @@ TEST(Disjunction, Solve)
 
 TEST(Disjunction, Substitute)
 {
-	EXPECT_EQ((Disjunction({Integer(3), Variable("B")})).Substitute(Conjunction{Equal{Variable("B"), False}}),
+	EXPECT_EQ((Disjunction({Integer(3), Variable("B")})).Substitute(Hypothesis{Equal{Variable("B"), False}}),
 		(Disjunction({Integer(3), False})));
 }
 

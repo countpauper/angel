@@ -50,7 +50,7 @@ TEST(Exclusion, Simplify)
 
 TEST(Exclusion, Substitute)
 {
-	EXPECT_EQ((Exclusion{Id("ginny"), Variable("C")}).Substitute(Conjunction{Equal{Variable("C"), Id("gizmo")}}),
+	EXPECT_EQ((Exclusion{Id("ginny"), Variable("C")}).Substitute(Hypothesis{Equal{Variable("C"), Id("gizmo")}}),
 		(Exclusion{Id("ginny"), Id("gizmo")}));
 }
 

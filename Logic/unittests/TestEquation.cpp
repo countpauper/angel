@@ -53,7 +53,7 @@ TEST(Equal, MatchEqualIsTheSameAsMatchExpression)
 
 TEST(Equal, Substitute)
 {
-	EXPECT_EQ((Equal{Integer(3), Variable("S")}).Substitute(Conjunction{Equal{Variable("S"), String("three")}}),
+	EXPECT_EQ((Equal{Integer(3), Variable("S")}).Substitute(Hypothesis{Equal{Variable("S"), String("three")}}),
 		(Equal{Integer(3), String("three")}));
 }
 

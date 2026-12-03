@@ -53,7 +53,7 @@ TEST(Association, SimplifyComparison)
 
 TEST(Association, Substitute)
 {
-	EXPECT_EQ(Association(Predicate("ginny"), Variable("C")).Substitute(Conjunction{Equal{Variable("C"), Id("gizmo")}}),
+	EXPECT_EQ(Association(Predicate("ginny"), Variable("C")).Substitute(Hypothesis{Equal{Variable("C"), Id("gizmo")}}),
 		Association(Predicate("ginny"), Id("gizmo")));
 }
 

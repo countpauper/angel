@@ -1,0 +1,40 @@
+#include "Logic/Hypothesis.h"
+#include "Logic/Expression.h"
+#include "Logic/Conjunction.h"
+
+namespace Angel::Logic {
+
+
+
+Hypothesis::Hypothesis(Expression&& antecedent)
+{
+    if (antecedent == True)
+    {
+        return;       
+    }
+    
+    // if (Conjunction* conj = antecedent.GetIf<Conjunction>())
+    // {
+    //     ///return std::move(*conj);
+    // }
+    // else 
+    {    
+        Add(std::move(antecedent));
+    }
+}
+
+Expression Hypothesis::Express() const 
+{ 
+    if (empty())
+        return True;
+    if (size()==1)
+    {
+        return (*begin()).Simplify();
+    }
+    else 
+    {
+        return Conjunction(*this).Simplify();
+    }
+}
+
+}

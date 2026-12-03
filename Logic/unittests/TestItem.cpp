@@ -47,7 +47,7 @@ TEST(Item, Simplify)
 
 TEST(Item, Substitute)
 {
-	EXPECT_EQ(Item(Variable("C"), Id("ginny")).Substitute(Conjunction{Equal{Variable("C"), List{Id("cat")}}}),
+	EXPECT_EQ(Item(Variable("C"), Id("ginny")).Substitute(Hypothesis{Equal{Variable("C"), List{Id("cat")}}}),
 		Item(List{Id("cat")}, Id("ginny")));
 }
 

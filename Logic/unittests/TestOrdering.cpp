@@ -54,7 +54,7 @@ TEST(Ordering, MatchUnaryOrderingIsTrueIfMatchIsOrdered)
 
 TEST(Ordering, Substitute)
 {
-	EXPECT_EQ((Lesser{Integer(3), Variable("S")}).Substitute(Conjunction{Equal{Variable("S"), String("three")}}),
+	EXPECT_EQ((Lesser{Integer(3), Variable("S")}).Substitute(Hypothesis{Equal{Variable("S"), String("three")}}),
 		(Lesser{Integer(3), String("three")}));
 }
 
