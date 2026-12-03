@@ -35,7 +35,7 @@ Logic::Predicate MakeSignature(const Logic::Id& id, const Logic::Expression& arg
     if (const auto* equals = args.GetIf<Logic::Equal>())
     {
         Logic::Variable var("args");
-        Logic::List arglist = var.Substitute(Logic::Conjunction{*equals}).Get<Logic::List>();
+        Logic::List arglist = var.Substitute(Logic::Hypothesis{*equals}).Get<Logic::List>();
         return Logic::Predicate(id, std::move(arglist));
     }
     else 
