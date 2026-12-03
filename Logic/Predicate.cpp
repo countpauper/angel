@@ -131,7 +131,7 @@ Expression ExtendResult(Expression&& value, Expression&& current, Hypothesis&& h
         else
             return std::move(value);  
     auto left = QueryHypothesisOnly(hypothesis);
-    return Association{std::move(value), Disjunction{std::move(current), std::move(left)}}.Simplify();
+    return Association{std::move(value), Disjunction({std::move(current), std::move(left)})}.Simplify();
 }
 
 Expression Predicate::Infer(const Knowledge& knowledge, const Hypothesis& originalHypothesis, Trace& parentTrace) const

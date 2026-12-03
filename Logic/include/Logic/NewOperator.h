@@ -30,6 +30,8 @@ public:
     bool IsComparator() const;
 
     virtual Tuple operator()(const Tuple& operands) const = 0;
+    virtual Expression Infer(const GenericOperation& operation, const class Knowledge& knowledge,
+        const Hypothesis& hypothesis, class Trace& trace) const;
     std::size_t Hash() const;
     virtual void AddOperand(std::string& str, const Expression& operand) const= 0;
     static const NewOperator& Find(wchar_t tag, bool unary);

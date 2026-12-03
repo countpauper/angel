@@ -47,6 +47,10 @@ public:
 
     GenericOperation& operator=(const GenericOperation& e);
 
+    // Reduce the number of operands by
+    // 1) Applying the operator on any subsequent constants 
+    // 2) Removing any redudant operands after an absorbing operand 
+    // 3) reducing to a constant if there are only constant operands 
     Expression Simplify() const;
     Expression Substitute(const Hypothesis& hypothesis) const;
     Expression Matches(const Expression& e, const Hypothesis& hypothesis) const;

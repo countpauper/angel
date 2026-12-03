@@ -16,7 +16,7 @@ TEST(Negation, Construction)
 TEST(Negation, Simplify)
 {
     EXPECT_EQ(Negation(Negation(Conjunction{False})).Simplify(), False);
-    EXPECT_EQ(Negation(Disjunction{False}).Simplify(), True);
+    EXPECT_EQ(Negation(Disjunction({False})).Simplify(), True);
 }
 
 TEST(Negation, Substitute)

@@ -92,13 +92,19 @@ Expression GenericOperation::Matches(const Expression& e, const Hypothesis& hypo
 
 Expression GenericOperation::Infer(const class Knowledge& knowledge, const Hypothesis& hypothesis, Trace& trace) const
 {
-    if (ope.MinimumOperands()==0 && Base::empty())
-        return GenericOperation(ope, Tuple());
+    return ope.Infer(*this, knowledge, hypothesis, trace);
+}
 
-    GenericOperation result(ope, Tuple{Base::front().Infer(knowledge, hypothesis, trace)});
-    result.reserve(Base::size()); 
+Expression NewOperator::Infer(const GenericOperation& operation, const class Knowledge& knowledge,
+    const Hypothesis& hypothesis, Trace& trace) const
+{
+    if (MinimumOperands()==0 && operation.empty())
+        return GenericOperation(*this, Tuple());
 
-    std::transform(Base::begin()+1, Base::end(), std::back_inserter(result), [&knowledge, &hypothesis, &trace](const Expression& operand)
+    GenericOperation result(*this, Tuple{operation.front().Infer(knowledge, hypothesis, trace)});
+    result.reserve(operation.size());
+
+    std::transform(operation.begin()+1, operation.end(), std::back_inserter(result), [&knowledge, &hypothesis, &trace](const Expression& operand)
     {
         return operand.Infer(knowledge, hypothesis, trace);
     });
