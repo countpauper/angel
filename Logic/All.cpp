@@ -33,7 +33,7 @@ All All::Simplify() const
         return *this;
 }
 
-Expression MatchValliable(const Variable& var, const Expression& expression, const Hypothesis& hypothesis, bool reverse)
+Expression MatchVariable(const Variable& var, const Expression& expression, const Hypothesis& hypothesis, bool reverse)
 {
     auto substitute = var->Substitute(hypothesis);
     if (substitute != var)
@@ -92,7 +92,7 @@ Expression All::Matches(const Expression& expression, const Hypothesis& hypothes
     auto var = GetVariable();
     if (var)
     {
-        return MatchValliable(*var, expression, hypothesis, reverse);
+        return MatchVariable(*var, expression, hypothesis, reverse);
     }
     else 
     {

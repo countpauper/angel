@@ -259,7 +259,7 @@ Expression Tuple::Matches(Tuple_subrange range, const Hypothesis& hypothesis) co
             ++it; ++range_it; 
         }
     }
-    return vars;
+    return vars.Express();
 }
 
 std::size_t Tuple::Hash() const

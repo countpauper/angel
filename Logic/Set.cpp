@@ -254,7 +254,7 @@ Expression Set::Matches(const Expression& e, const Hypothesis& hypothesis) const
     }   
     auto simplified = Substitute(hypothesis).Simplify();
     auto other = set->Substitute(hypothesis).Simplify();
-    // first remove all duplicates (inclunding matching var)
+    // first remove all duplicates (including matching var)
     auto duplicates = simplified & other; 
     simplified -= duplicates;
     other -= duplicates;
@@ -269,7 +269,7 @@ Expression Set::Matches(const Expression& e, const Hypothesis& hypothesis) const
     Hypothesis newHypothesis;
     newHypothesis.Add(simplifiedAssumptions.MakeHypothesis(other, false));
     newHypothesis.Add(otherAssumptions.MakeHypothesis(simplified, true));
-    return newHypothesis.Simplify();
+    return newHypothesis.Express();
 }
 
 Set Set::Substitute(const Hypothesis& hypothesis) const

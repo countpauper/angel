@@ -64,7 +64,7 @@ TEST(Knowledge, MatchVariables)
                         Equal{Variable("args"), List{Variable("X")}})
         }));    
     EXPECT_EQ(k.Matches(Predicate("fuzzy",{Id("ginny")})).front(), 
-        (Association(Predicate("cat", {Variable("X")}), Conjunction{Equal{Id("ginny"), Variable("X")}})));
+        (Association(Predicate("cat", {Variable("X")}), Equal{Id("ginny"), Variable("X")})));
 }
 
 TEST(Knowledge, MultipleMatches)
@@ -79,8 +79,8 @@ TEST(Knowledge, MultipleMatches)
             Association(True, Equal{Variable("args"), List{Id("ginny")}})
         }));
     EXPECT_EQ(k.Matches(Predicate("cat",{Variable("X")})),
-        (Bag{Association(True, Conjunction{Equal{Variable("X"), Id("gizmo")}}),
-            Association(True, Conjunction{Equal{Variable("X"), Id("ginny")}})}));
+        (Bag{Association(True, Equal{Variable("X"), Id("gizmo")}),
+            Association(True, Equal{Variable("X"), Id("ginny")})}));
 
     
 }

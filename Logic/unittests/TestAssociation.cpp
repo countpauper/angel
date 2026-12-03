@@ -63,9 +63,9 @@ TEST(Association, Matches)
 	EXPECT_EQ(Association(Predicate("legs", {Variable("C")}), Integer(4)).Matches(
 			Predicate("legs", {Id("ginny")}), {Equal{Variable("C"), Id("ginny")}}), 
 			Integer(4));
-	EXPECT_EQ(Association(Id("ginny"), Integer(1)).Matches(Association(Id("ginny"), Integer(1)),{}), (Conjunction{True, True}));	
-	EXPECT_EQ(Association(Id("gizmo"), Integer(2)).Matches(Association(Id("ginny"), Integer(1)),{}), (Conjunction{False, False}));	
-	EXPECT_EQ(Association(Id("ginny"), Integer(3)).Matches(Association(Id("ginny"), Integer(1)),{}), (Conjunction{True, False}));	
+	EXPECT_EQ(Association(Id("ginny"), Integer(1)).Matches(Association(Id("ginny"), Integer(1)),{}), True);	
+	EXPECT_EQ(Association(Id("gizmo"), Integer(2)).Matches(Association(Id("ginny"), Integer(1)),{}), False);	
+	EXPECT_EQ(Association(Id("ginny"), Integer(3)).Matches(Association(Id("ginny"), Integer(1)),{}), False);	
 }
 
 TEST(Association, Infer)

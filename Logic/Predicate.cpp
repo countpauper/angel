@@ -131,14 +131,14 @@ Expression ExtendResult(Expression&& value, Expression&& current, Hypothesis&& h
         else
             return std::move(value);  
     auto left = QueryHypothesisOnly(hypothesis);
-    return Association{std::move(value), Disjunction({std::move(current), std::move(left)})}.Simplify();
+    return Association{std::move(value), Disjunction({std::move(current), left.Express()})}.Simplify();
 }
 
 Expression Predicate::Infer(const Knowledge& knowledge, const Hypothesis& originalHypothesis, Trace& parentTrace) const
 {
 	Predicate simple(id, arguments.Substitute(originalHypothesis).Simplify());
 	Trace trace(parentTrace, simple);
-	Set result;
+	Hypothesis result;
 	auto hypotheses = knowledge.Matches(simple);
 
 	for(auto option: hypotheses)
@@ -147,7 +147,7 @@ Expression Predicate::Infer(const Knowledge& knowledge, const Hypothesis& origin
 		Hypothesis conditions;
 		if (auto* association = option.GetIf<Association>())
 		{
-			conditions = association->Right().Get<Conjunction>();
+			conditions = Hypothesis::Antecedent(std::move(association->Right()));
 			value = association->Left().Infer(knowledge, conditions, trace);
 		}
 		else 
@@ -162,7 +162,7 @@ Expression Predicate::Infer(const Knowledge& knowledge, const Hypothesis& origin
 		return False;
 	if (result.size()==1)
 		return *result.begin();
-	return result;
+	return result.Express();
 }
 
 std::ostream& operator<<(std::ostream& os, const Predicate& predicate)

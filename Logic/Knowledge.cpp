@@ -65,21 +65,6 @@ Expression Knowledge::Infer(const Expression& expression) const
     return expression.Infer(*this, hypothesis, trace).Simplify();
 }
 
-Hypothesis GetAntecedent(Expression&& match)
-{
-    if (match == True)
-    {
-        return Hypothesis();            
-    }
-    
-    if (const auto* conj = match.GetIf<Conjunction>())
-    {
-        return std::move(*conj);
-    }
-    
-    assert(match.IsComparison());   // unexpected match antecdent;
-    return Hypothesis{std::move(match)};
-}
 Bag Knowledge::Matches(const Predicate& query) const
 {
     Bag hypotheses;
@@ -92,7 +77,7 @@ Bag Knowledge::Matches(const Predicate& query) const
         auto match = predicate.Matches(query, {});
         if (match.Simplify() == False)
             continue;
-        Hypothesis hypothesis = GetAntecedent(std::move(match));
+        Hypothesis hypothesis = Hypothesis::Antecedent(std::move(match));
         auto assumptions = hypothesis.Assumptions().size();
         if (assumptions > bestMatch)
             continue;
@@ -108,7 +93,7 @@ Bag Knowledge::Matches(const Predicate& query) const
         if (hypothesis.empty())
             hypotheses.emplace_back(std::move(valueResult));
         else
-            hypotheses.emplace_back(Association(std::move(valueResult), std::move(hypothesis)));
+            hypotheses.emplace_back(Association(std::move(valueResult), hypothesis.Express()));
     } 
     return hypotheses;
 }

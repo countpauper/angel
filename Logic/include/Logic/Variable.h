@@ -1,12 +1,14 @@
 #pragma once
-#include "Logic/Hypothesis.h"
 #include "Logic/Internal/Individual.h"
 #include "Logic/Unary.h"
+#include "Logic/Trace.h"
 #include <string>
 
 namespace Angel::Logic
 {
 class Expression;
+class Hypothesis;
+
 
 // A variable is a sub category of Expression that can be assigned a value 
 // on the first match as a substitution and subsequently provide that value 

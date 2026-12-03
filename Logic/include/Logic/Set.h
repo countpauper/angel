@@ -1,7 +1,6 @@
 #pragma once
 
 #include "Logic/Element.h"
-#include "Logic/Hypothesis.h"
 #include "Logic/Internal/Hash.h"
 #include <unordered_map>
 #include <optional>
@@ -9,6 +8,7 @@
 
 namespace Angel::Logic
 {
+class Hypothesis;
 
 class Set
 {
@@ -39,8 +39,13 @@ public:
 	class const_iterator
 	{
 	public:
+		using difference_type = std::ptrdiff_t;
+		using value_type = Expression;
+		using iterator_concept = std::input_iterator_tag;
+
+		const_iterator() = default;
+
 		Expression operator*() const;
-		Expression* operator->() const;
 		const_iterator& operator++();
 		const_iterator operator++(int);
         bool operator==(const const_iterator& rhs) const; 

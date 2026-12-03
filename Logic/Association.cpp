@@ -48,7 +48,7 @@ Expression Association::Matches(const Expression& expression, const Hypothesis& 
 {
     if (const auto* other = expression.GetIf<Association>())
     {
-        return Hypothesis{lhs->Matches(other->Left(), hypothesis), rhs->Matches(other->Right(),hypothesis)};
+        return Hypothesis{lhs->Matches(other->Left(), hypothesis), rhs->Matches(other->Right(),hypothesis)}.Express();
     }
     else 
     {

@@ -132,7 +132,7 @@ Expression Comparison<T>::Matches(const Expression& expression, const Hypothesis
     Hypothesis newHypothesis(hypothesis);
     substituted.AddLeft(expression.Substitute(hypothesis));
     newHypothesis.Add(substituted);
-    return newHypothesis;
+    return newHypothesis.Express();
 }
 
 template<class T> 
