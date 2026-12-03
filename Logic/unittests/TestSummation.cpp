@@ -69,6 +69,7 @@ TEST(Summation, InferContainer)
 
 TEST(Summation, Solve)
 {
+    // TODO why solve like this, with this interface, solve is just simplify an equal operator (and other comparisons)? 
     // Y = X + 2 + 3 => X = Y - 2 -3  
     EXPECT_EQ(Summation({Variable("X"), Integer(2), Integer(3)}).Solve(Variable("X"), Variable("Y")), 
         Subtraction({Variable("Y"), Integer(2), Integer(3)}));
@@ -78,6 +79,12 @@ TEST(Summation, Solve)
     // Y = [a] + X => X = Y - [a]
     EXPECT_EQ(Summation({List{Id("a")}, Variable("X")}).Solve(Variable("X"), Variable("Y")), 
         Subtraction({Variable("Y"), List{Id("a")}}));
+    // Y= 2 + X => X = Y - 2
+    EXPECT_EQ(Summation({Integer(2), Variable("X")}).Solve(Variable("X"), Variable("Y")),
+        Subtraction({Variable("Y"), Integer(2)}));
+    // X + 2 = 5 => X = 3
+    EXPECT_EQ(Summation({Integer(2), Variable("X")}).Solve(Variable("X"), Integer(5)).Simplify(),
+        Integer(3));
 }
 
 TEST(Summation, to_string)

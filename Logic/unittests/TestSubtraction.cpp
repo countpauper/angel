@@ -28,6 +28,8 @@ TEST(Subtraction, Simplify)
 {
     EXPECT_EQ((Subtraction({Integer(2)})).Simplify(), Integer(2));
     EXPECT_EQ((Subtraction({Integer(3), Integer(3)})).Simplify(), Integer(0));
+    EXPECT_EQ(Subtraction({Variable("X"), Integer(2), Integer(3)}).Simplify(),
+        Subtraction({Variable("X"), Integer(5)}));
 }
 
 
