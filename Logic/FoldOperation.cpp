@@ -1,37 +1,37 @@
-#include "Logic/GenericOperation.h"
+#include "Logic/FoldOperation.h"
 #include "Logic/Expression.h"
 #include <sstream>
 
 namespace Angel::Logic
 {
 
-GenericOperation::GenericOperation()
+FoldOperation::FoldOperation()
     : Tuple()
     , ope(NewOperator::none)
 {
 }
 
-GenericOperation::GenericOperation(const NewUnaryOperator& ope, const Expression& operand) 
+FoldOperation::FoldOperation(const NewUnaryOperator& ope, const Expression& operand) 
     : Tuple({operand})
     , ope(ope)
 {
 }
 
-GenericOperation::GenericOperation(const NewUnaryOperator& ope, Expression&& operand) 
+FoldOperation::FoldOperation(const NewUnaryOperator& ope, Expression&& operand) 
     : Tuple()
     , ope(ope)
 {
     Add(std::move(operand));
 }
 
-GenericOperation::GenericOperation(wchar_t tag, Expression&& operand)
-    : GenericOperation(NewUnaryOperator::Find(tag), std::move(operand))
+FoldOperation::FoldOperation(wchar_t tag, Expression&& operand)
+    : FoldOperation(NewUnaryOperator::Find(tag), std::move(operand))
 {
 }
 
-unsigned GenericOperation::Add(Expression&& operand)
+unsigned FoldOperation::Add(Expression&& operand)
 {
-    if (const auto* op = operand.GetIf<GenericOperation>())
+    if (const auto* op = operand.GetIf<FoldOperation>())
     {
         if (ope.IsMultiary() && op->ope == ope) 
         {
@@ -46,14 +46,14 @@ unsigned GenericOperation::Add(Expression&& operand)
     return Tuple::Add(std::move(operand));    
 }
 
-unsigned GenericOperation::Add(const Expression& operand)
+unsigned FoldOperation::Add(const Expression& operand)
 {
     // TODO: this can probably be optimized
     Expression copy(operand);
     return Add(std::move(copy));
 }
 
-GenericOperation& GenericOperation::operator=(const GenericOperation& o)
+FoldOperation& FoldOperation::operator=(const FoldOperation& o)
 {
     if (o.ope != ope)
     {
@@ -64,7 +64,7 @@ GenericOperation& GenericOperation::operator=(const GenericOperation& o)
     return *this;
 }
 
-Expression GenericOperation::Simplify() const
+Expression FoldOperation::Simplify() const
 {
     // TODO: Optimize moving contents into new 
     Tuple simple = Base::SimplifyItems();
@@ -77,31 +77,31 @@ Expression GenericOperation::Simplify() const
     else
     {
         std::cout <<  *this << "=" << std::string(ope) << " with " << result.size() << " operands " << std::endl;
-        return GenericOperation(ope, std::move(result));
+        return FoldOperation(ope, std::move(result));
     }
 }
-Expression GenericOperation::Substitute(const Hypothesis& hypothesis) const
+Expression FoldOperation::Substitute(const Hypothesis& hypothesis) const
 {
-    return GenericOperation(ope, Tuple::SubstituteItems(hypothesis));
+    return FoldOperation(ope, Tuple::SubstituteItems(hypothesis));
 }
 
-Expression GenericOperation::Matches(const Expression& e, const Hypothesis& hypothesis) const 
+Expression FoldOperation::Matches(const Expression& e, const Hypothesis& hypothesis) const 
 {
     return Equal{Substitute(hypothesis), e.Substitute(hypothesis)};
 }
 
-Expression GenericOperation::Infer(const class Knowledge& knowledge, const Hypothesis& hypothesis, Trace& trace) const
+Expression FoldOperation::Infer(const class Knowledge& knowledge, const Hypothesis& hypothesis, Trace& trace) const
 {
     return ope.Infer(*this, knowledge, hypothesis, trace);
 }
 
-Expression NewOperator::Infer(const GenericOperation& operation, const class Knowledge& knowledge,
+Expression NewOperator::Infer(const FoldOperation& operation, const class Knowledge& knowledge,
     const Hypothesis& hypothesis, Trace& trace) const
 {
     if (MinimumOperands()==0 && operation.empty())
-        return GenericOperation(*this, Tuple());
+        return FoldOperation(*this, Tuple());
 
-    GenericOperation result(*this, Tuple{operation.front().Infer(knowledge, hypothesis, trace)});
+    FoldOperation result(*this, Tuple{operation.front().Infer(knowledge, hypothesis, trace)});
     result.reserve(operation.size());
 
     std::transform(operation.begin()+1, operation.end(), std::back_inserter(result), [&knowledge, &hypothesis, &trace](const Expression& operand)
@@ -112,12 +112,12 @@ Expression NewOperator::Infer(const GenericOperation& operation, const class Kno
 
 }
 
-const NewOperator& GenericOperation::GetOperator() const
+const NewOperator& FoldOperation::GetOperator() const
 {
     return ope;
 }
 
-std::string GenericOperation::Summary() const
+std::string FoldOperation::Summary() const
 {
     auto terms = size();
     if (terms==1)
@@ -126,24 +126,24 @@ std::string GenericOperation::Summary() const
         return std::format("{} with {} terms", GetOperator().Description(), terms);
 }    
 
-bool GenericOperation::operator==(const GenericOperation& rhs) const
+bool FoldOperation::operator==(const FoldOperation& rhs) const
 {
     return ope == rhs.ope && Tuple::operator==(rhs);
 }
 
-GenericOperation::operator bool() const
+FoldOperation::operator bool() const
 {
     return bool(ope);
 }
 
-std::size_t GenericOperation::Hash() const
+std::size_t FoldOperation::Hash() const
 {
     return Tuple::Hash() ^ ope.Hash();
 }
 
 
 
-std::string to_string(const GenericOperation& c)
+std::string to_string(const FoldOperation& c)
 {
     std::stringstream ss;
     ss << c;
@@ -157,14 +157,14 @@ Expression RemainingOperands(const NewOperator& ope, std::ranges::input_range au
     if (std::ranges::size(operands) == 1)
         return *operands.begin();
     else 
-        return GenericOperation(ope, operands);
+        return FoldOperation(ope, operands);
 }
 
-GenericOperation GenericOperation::Solve(const Expression& target, Expression&& substitute) const
+FoldOperation FoldOperation::Solve(const Expression& target, Expression&& substitute) const
 {
     auto it = Find(target);
     if (it == end())
-        return GenericOperation();  // can't be solved, return NULL operation indicates failure 
+        return FoldOperation();  // can't be solved, return NULL operation indicates failure 
     if (it == begin())
     {
         return ope.InvertLeft(std::move(substitute), RemainingOperands(ope, std::ranges::subrange(it+1, end())));
@@ -181,7 +181,7 @@ GenericOperation GenericOperation::Solve(const Expression& target, Expression&& 
     }
 }
 
-void GenericOperation::AddOperand(std::string& str, const Expression& e) const
+void FoldOperation::AddOperand(std::string& str, const Expression& e) const
 {
     if (size() == 1 && ope.Unary())
         return ope.Unary()->AddOperand(str, e);
@@ -189,7 +189,7 @@ void GenericOperation::AddOperand(std::string& str, const Expression& e) const
 }
 
 
-GenericOperation::operator std::string() const
+FoldOperation::operator std::string() const
 {
     std::string result;
     for(const auto& obj: *this)
@@ -199,13 +199,13 @@ GenericOperation::operator std::string() const
     return result;
 }
 
-std::ostream& operator<<(std::ostream& os, const GenericOperation& operation)
+std::ostream& operator<<(std::ostream& os, const FoldOperation& operation)
 {
     os << std::string(operation);
     return os;
 }
 
-void PrintTo(const GenericOperation& op, ::std::ostream* os)
+void PrintTo(const FoldOperation& op, ::std::ostream* os)
 {
     *os << op;
 }

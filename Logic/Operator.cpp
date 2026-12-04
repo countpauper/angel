@@ -152,7 +152,7 @@ bool Operator::NeedsBracesAround(const Expression& expression, bool first) const
         if (!first & expressionOperator.Precedence() == Precedence())
             return true; 
     }
-    if (const auto* newOperation = expression.GetIf<GenericOperation>())
+    if (const auto* newOperation = expression.GetIf<FoldOperation>())
     {
         const auto& expressionOperator = newOperation->GetOperator();
         if (expressionOperator.Precedence() < Precedence())

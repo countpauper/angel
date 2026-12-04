@@ -10,7 +10,7 @@ TEST(Negation, Construction)
 {
     EXPECT_EQ(Negation(True), Negation(True));
     EXPECT_NE(Negation(True), Negation(False));
-    EXPECT_EQ(GenericOperation(L'¬', False), Negation(False));
+    EXPECT_EQ(FoldOperation(L'¬', False), Negation(False));
 }
 
 TEST(Negation, Simplify)

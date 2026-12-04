@@ -13,17 +13,17 @@ namespace Angel::Logic
 {
 class Expression;
 
-class GenericOperation : public Tuple
+class FoldOperation : public Tuple
 {
 public:
-    GenericOperation();
-    GenericOperation(const GenericOperation&) = default;
-    GenericOperation(const NewUnaryOperator& ope, const Expression& operand);
-    GenericOperation(const NewUnaryOperator& ope, Expression&& operand);
-    GenericOperation(wchar_t tag, Expression&& operand);
+    FoldOperation();
+    FoldOperation(const FoldOperation&) = default;
+    FoldOperation(const NewUnaryOperator& ope, const Expression& operand);
+    FoldOperation(const NewUnaryOperator& ope, Expression&& operand);
+    FoldOperation(wchar_t tag, Expression&& operand);
 
     template <std::ranges::input_range R>
-	GenericOperation(const NewOperator& ope, R operands) 
+	FoldOperation(const NewOperator& ope, R operands) 
         : ope(ope)
     {
 
@@ -37,15 +37,15 @@ public:
     }
 
     template <std::ranges::input_range R>
-	GenericOperation(wchar_t tag, R operands) 
-        : GenericOperation(NewBinaryOperator::Find(tag), std::move(operands))
+	FoldOperation(wchar_t tag, R operands) 
+        : FoldOperation(NewBinaryOperator::Find(tag), std::move(operands))
     {
     }
 
     unsigned Add(Expression&& operand);
     unsigned Add(const Expression& operand);
 
-    GenericOperation& operator=(const GenericOperation& e);
+    FoldOperation& operator=(const FoldOperation& e);
 
     // Reduce the number of operands by
     // 1) Applying the operator on any subsequent constants 
@@ -56,10 +56,10 @@ public:
     Expression Matches(const Expression& e, const Hypothesis& hypothesis) const;
     Expression Infer(const class Knowledge& knowledge, const Hypothesis& hypothesis, Trace& trace) const;
     const NewOperator& GetOperator() const;
-    GenericOperation Solve(const Expression& target, Expression&& substitute) const;
+    FoldOperation Solve(const Expression& target, Expression&& substitute) const;
     std::string Summary() const;
 
-    bool operator==(const GenericOperation& rhs) const;
+    bool operator==(const FoldOperation& rhs) const;
     explicit operator bool() const; // not none operator
 
     template<typename T> 
@@ -78,9 +78,9 @@ private:
     const NewOperator& ope; 
 };
 
-std::ostream& operator<<(std::ostream& s, const GenericOperation& e);
+std::ostream& operator<<(std::ostream& s, const FoldOperation& e);
 // This helper is needed because google test printer prioritizes begin() end() 
-void PrintTo(const GenericOperation&, ::std::ostream* os);
+void PrintTo(const FoldOperation&, ::std::ostream* os);
 
 }
 

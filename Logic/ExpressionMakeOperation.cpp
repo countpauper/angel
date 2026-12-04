@@ -79,7 +79,7 @@ ExpressionVariant make_operation(const Operator ope, Tuple&& operands)
     else if (ope.Operands()==2)
         return make_binary_operation<Item, Association>(ope, std::move(operands));
     else if (ope == MultiOperator(L'∨'))
-        return GenericOperation(Disjunction({}).GetOperator(), std::move(operands));
+        return FoldOperation(Disjunction({}).GetOperator(), std::move(operands));
     else if (ope == MultiOperator(L'∧'))
         return Conjunction(std::move(operands));
     else

@@ -1,9 +1,9 @@
 #pragma once
-#include "Logic/GenericOperation.h"
+#include "Logic/FoldOperation.h"
 
 namespace Angel::Logic
 {
 
-GenericOperation Subtraction(std::initializer_list<Expression> operands);
+FoldOperation Subtraction(std::initializer_list<Expression> operands);
 
 }

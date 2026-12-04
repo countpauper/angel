@@ -31,10 +31,10 @@ public:
 };
 
 
-GenericOperation Division(std::initializer_list<Expression> operands)
+FoldOperation Division(std::initializer_list<Expression> operands)
 {
     static const Divide div;
-    return GenericOperation(div, operands);
+    return FoldOperation(div, operands);
 }
 
 }

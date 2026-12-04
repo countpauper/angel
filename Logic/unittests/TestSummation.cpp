@@ -11,7 +11,7 @@ TEST(Summation, Construction)
     EXPECT_EQ(Summation({Integer(3)}), Summation({Integer(3)}));
     EXPECT_NE(Summation({Integer(3)}), Summation({Integer(3), Integer(2)}));
     EXPECT_EQ(Summation({Integer(1), Summation({Integer(2), Integer(3)})}).size(), 3);   // flatten same operator 
-    EXPECT_EQ(GenericOperation(L'+', Tuple{Integer(-2), Integer(-1)}), Summation({Integer(-2), Integer(-1)}));   
+    EXPECT_EQ(FoldOperation(L'+', Tuple{Integer(-2), Integer(-1)}), Summation({Integer(-2), Integer(-1)}));   
 }
 
 TEST(Summation, Summations)

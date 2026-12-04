@@ -27,16 +27,16 @@ public:
     }
 };
 
-GenericOperation Negative(Expression &&operand)
+FoldOperation Negative(Expression &&operand)
 {
     static const NegativeOp neg;
-    return GenericOperation(neg, operand);
+    return FoldOperation(neg, operand);
 }
 
-GenericOperation Negative(const Expression &operand)
+FoldOperation Negative(const Expression &operand)
 {
     static const NegativeOp neg;
-    return GenericOperation(neg, operand);
+    return FoldOperation(neg, operand);
 }
 
 }

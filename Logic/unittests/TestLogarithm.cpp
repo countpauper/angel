@@ -11,7 +11,7 @@ TEST(Logarithm, Construction)
 {
     EXPECT_EQ(Logarithm({Integer(3)}), Logarithm({Integer(3)}));
     EXPECT_NE(Logarithm({Integer(3)}), Logarithm({Integer(3), Integer(2)}));
-    EXPECT_EQ(GenericOperation(L'↓', Tuple{Integer(-2), Integer(-1)}), (Logarithm({Integer(-2), Integer(-1)})));   
+    EXPECT_EQ(FoldOperation(L'↓', Tuple{Integer(-2), Integer(-1)}), (Logarithm({Integer(-2), Integer(-1)})));   
 }
 
 TEST(Logarithm, Logarithms)

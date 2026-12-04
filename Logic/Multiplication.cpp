@@ -32,10 +32,10 @@ public:
 };
 
 
-GenericOperation Multiplication(std::initializer_list<Expression> operands)
+FoldOperation Multiplication(std::initializer_list<Expression> operands)
 {
     static const Multiply mul;
-    return GenericOperation(mul, operands);
+    return FoldOperation(mul, operands);
 }
 
 }

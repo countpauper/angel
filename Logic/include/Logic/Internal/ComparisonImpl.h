@@ -75,14 +75,14 @@ Expression Simplify(T&& container)
 }
 
 // Transpose attempts to move operations on variables to inverse operations on constants
-// TODO It only supports GenericOperation (who need it more), but the comparisons should also be GenericOperation 
+// TODO It only supports FoldOperation (who need it more), but the comparisons should also be FoldOperation 
 template<class T>
 T Transpose(const Comparison<T>& comparison)
 {
     T result(static_cast<const T&>(comparison));
     for(auto&& operand: result)
     {
-        if (auto operation = operand.template GetIf<GenericOperation>())
+        if (auto operation = operand.template GetIf<FoldOperation>())
         {
             auto assumptions = operand.Assumptions();
             if (assumptions.size()==0)

@@ -1,10 +1,10 @@
 #pragma once
-#include "Logic/GenericOperation.h"
+#include "Logic/FoldOperation.h"
 
 namespace Angel::Logic
 {
 
-GenericOperation Conjunction(std::initializer_list<Expression> operands);
-GenericOperation Conjunction(Tuple operands);
+FoldOperation Conjunction(std::initializer_list<Expression> operands);
+FoldOperation Conjunction(Tuple operands);
 
 }

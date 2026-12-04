@@ -28,16 +28,16 @@ public:
 };
 
 
-GenericOperation Negation(Expression &&operand)
+FoldOperation Negation(Expression &&operand)
 {
     static const Negate neg;
-    return GenericOperation(neg, operand);
+    return FoldOperation(neg, operand);
 }
 
-GenericOperation Negation(const Expression &operand)
+FoldOperation Negation(const Expression &operand)
 {
     static const Negate neg;
-    return GenericOperation(neg, operand);
+    return FoldOperation(neg, operand);
 }
 
 }

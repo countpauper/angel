@@ -1,9 +1,9 @@
 #pragma once
-#include "Logic/GenericOperation.h"
+#include "Logic/FoldOperation.h"
 
 namespace Angel::Logic
 {
 
-GenericOperation Logarithm(std::initializer_list<Expression> operands);
+FoldOperation Logarithm(std::initializer_list<Expression> operands);
 
 }

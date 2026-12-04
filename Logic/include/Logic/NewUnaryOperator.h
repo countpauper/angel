@@ -5,7 +5,7 @@
 namespace Angel::Logic
 {
 class Expression;
-class GenericOperation;
+class FoldOperation;
 
 class NewUnaryOperator : public NewOperator
 {
@@ -18,8 +18,8 @@ public:
     const NewUnaryOperator* Unary() const override;
     void SelfInvertible();
     bool SetInvertible(const wchar_t leftInversion);
-    GenericOperation InvertLeft(Expression&& lhs, Expression&& rhs) const override; 
-    GenericOperation InvertRight(Expression&& lhs, Expression&& rhs) const override; 
+    FoldOperation InvertLeft(Expression&& lhs, Expression&& rhs) const override; 
+    FoldOperation InvertRight(Expression&& lhs, Expression&& rhs) const override; 
     static inline const NewUnaryOperator& Find(wchar_t tag) { return static_cast<const NewUnaryOperator&>(NewOperator::Find(tag, true)); }
 protected:
     NewUnaryOperator* FindInverse(wchar_t tag) const;

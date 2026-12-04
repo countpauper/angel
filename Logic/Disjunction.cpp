@@ -28,7 +28,7 @@ public:
         return lhs.Get<Boolean>() | rhs;
     }
 
-    Expression Infer(const GenericOperation& operation, const Knowledge& knowledge,
+    Expression Infer(const FoldOperation& operation, const Knowledge& knowledge,
         const Hypothesis& hypothesis, Trace& trace) const override
     {
         Expression result;
@@ -46,10 +46,10 @@ public:
     }
 };
 
-GenericOperation Disjunction(std::initializer_list<Expression> operands)
+FoldOperation Disjunction(std::initializer_list<Expression> operands)
 {
     static const Or disjunction;
-    return GenericOperation(disjunction, operands);
+    return FoldOperation(disjunction, operands);
 }
 
 }

@@ -136,22 +136,22 @@ bool NewBinaryOperator::SetInvertible(wchar_t leftInversion, wchar_t rightInvers
     return inverseLeft && inverseRight;
 }
 
-GenericOperation NewBinaryOperator::InvertLeft(Expression&& lhs, Expression&& rhs) const
+FoldOperation NewBinaryOperator::InvertLeft(Expression&& lhs, Expression&& rhs) const
 {
     if (!rhs && unary)
         return unary->InvertLeft(std::move(lhs), std::move(rhs));
     if (!inverseLeft)
-        return GenericOperation();
-    return GenericOperation(*inverseLeft, Tuple{ std::move(lhs), std::move(rhs)});    // TODO if rhs is a generic operation of the same type, then add all the elements
+        return FoldOperation();
+    return FoldOperation(*inverseLeft, Tuple{ std::move(lhs), std::move(rhs)});    // TODO if rhs is a generic operation of the same type, then add all the elements
 } 
 
-GenericOperation NewBinaryOperator::InvertRight(Expression&& lhs, Expression&& rhs) const
+FoldOperation NewBinaryOperator::InvertRight(Expression&& lhs, Expression&& rhs) const
 {
     if (!lhs && unary)
         return unary->InvertRight(std::move(lhs), std::move(rhs));
     if (!inverseRight)
-        return GenericOperation();
-    return GenericOperation(*inverseRight, Tuple{ std::move(rhs), std::move(lhs)});    // TODO if lhs is a generic operation of the same type, then add all the elements
+        return FoldOperation();
+    return FoldOperation(*inverseRight, Tuple{ std::move(rhs), std::move(lhs)});    // TODO if lhs is a generic operation of the same type, then add all the elements
 }
 
 }

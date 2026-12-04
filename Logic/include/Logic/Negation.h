@@ -1,11 +1,11 @@
 #pragma once
-#include "Logic/GenericOperation.h"
+#include "Logic/FoldOperation.h"
 #include <iostream>
 
 namespace Angel::Logic
 {
 
-GenericOperation Negation(Expression&& operand);
-GenericOperation Negation(const Expression& operand);
+FoldOperation Negation(Expression&& operand);
+FoldOperation Negation(const Expression& operand);
 
 }

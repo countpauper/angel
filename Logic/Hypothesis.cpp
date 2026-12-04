@@ -14,7 +14,7 @@ Hypothesis Hypothesis::Antecedent(Expression&& antecedent)
     }
     
     Hypothesis hypothesis;
-    auto* conj = antecedent.GetIf<GenericOperation>();
+    auto* conj = antecedent.GetIf<FoldOperation>();
     if (conj && conj->GetOperator() == Conjunction({}).GetOperator())
     {
         for(auto& condition : *conj)

@@ -104,10 +104,10 @@ public:
 };
 
 
-GenericOperation Exponentiation(std::initializer_list<Expression> operands)
+FoldOperation Exponentiation(std::initializer_list<Expression> operands)
 {
     static const Power pow;
-    return GenericOperation(pow, operands);
+    return FoldOperation(pow, operands);
 }
 
 }

@@ -46,10 +46,10 @@ public:
 };
 
 
-GenericOperation Subtraction(std::initializer_list<Expression> operands)
+FoldOperation Subtraction(std::initializer_list<Expression> operands)
 {
     static const Subtract subtract;
-    return GenericOperation(subtract, operands);
+    return FoldOperation(subtract, operands);
 }
 
 }

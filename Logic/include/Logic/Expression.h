@@ -7,7 +7,7 @@
 #include "Logic/Internal/Number.h"
 #include "Logic/Internal/Ordering.h"
 #include "Logic/Internal/Operation.h"
-#include "Logic/GenericOperation.h"
+#include "Logic/FoldOperation.h"
 #include "Logic/Function.h"
 #include "Logic/Association.h"
 #include "Logic/Variable.h"
@@ -27,7 +27,7 @@ using ExpressionVariant = Variant<
     Container,
     Predicate,
     Operation, 
-    GenericOperation,
+    FoldOperation,
     Ordering>;  
 
 template <typename T, typename O>

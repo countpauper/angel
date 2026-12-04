@@ -85,10 +85,10 @@ public:
     }
 };
 
-GenericOperation Logarithm(std::initializer_list<Expression> operands)
+FoldOperation Logarithm(std::initializer_list<Expression> operands)
 {
     static const Log log;
-    return GenericOperation(log, operands);
+    return FoldOperation(log, operands);
 }
 
 }

@@ -74,17 +74,17 @@ bool NewUnaryOperator::SetInvertible(wchar_t inversion)
     return true;
 }
 
-GenericOperation NewUnaryOperator::InvertLeft(Expression&& lhs, Expression&& rhs) const
+FoldOperation NewUnaryOperator::InvertLeft(Expression&& lhs, Expression&& rhs) const
 {
     if (!inverse)
-        return GenericOperation();  // not invertible 
+        return FoldOperation();  // not invertible 
 
     assert(!rhs);   // Should only provide one
     assert(inverse->IsUnary());
-    return GenericOperation(*inverse, std::move(lhs));
+    return FoldOperation(*inverse, std::move(lhs));
 } 
 
-GenericOperation NewUnaryOperator::InvertRight(Expression&& lhs, Expression&& rhs) const
+FoldOperation NewUnaryOperator::InvertRight(Expression&& lhs, Expression&& rhs) const
 {
     return InvertLeft(std::move(rhs), std::move(lhs));
 }

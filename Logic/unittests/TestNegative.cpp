@@ -11,7 +11,7 @@ TEST(Negative, Construction)
     EXPECT_TRUE(bool(Negative(Integer(0))));
     EXPECT_EQ(Negative(Integer(3)), Negative(Integer(3)));
     EXPECT_NE(Negative(Integer(3)), Negative(Integer(-3)));
-    EXPECT_EQ(GenericOperation(L'-', Integer(3)), Negative(Integer(3)));
+    EXPECT_EQ(FoldOperation(L'-', Integer(3)), Negative(Integer(3)));
 }
 
 TEST(Negative, Simplify)

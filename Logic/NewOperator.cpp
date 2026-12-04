@@ -34,13 +34,13 @@ public:
         return nullptr;
     }
 
-    GenericOperation InvertLeft(Expression&&, Expression&&) const 
+    FoldOperation InvertLeft(Expression&&, Expression&&) const 
     {
-        return GenericOperation();
+        return FoldOperation();
     }
-    GenericOperation InvertRight(Expression&&, Expression&&) const 
+    FoldOperation InvertRight(Expression&&, Expression&&) const 
     {
-        return GenericOperation();
+        return FoldOperation();
     }
 };
 
@@ -118,7 +118,7 @@ bool NewOperator::NeedsBracesAround(const Expression& expression, bool first) co
         if (!first & expressionOperator.Precedence() == Precedence())
             return true; 
     }
-    if (const auto* newOperation = expression.GetIf<GenericOperation>())
+    if (const auto* newOperation = expression.GetIf<FoldOperation>())
     {
         const auto& expressionOperator = newOperation->GetOperator();
         if (!expressionOperator.IsUnary() && newOperation->size()<2)

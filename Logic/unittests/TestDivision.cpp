@@ -10,7 +10,7 @@ TEST(Division, Construction)
 {
     EXPECT_EQ(Division({Integer(3)}), Division({Integer(3)}));
     EXPECT_NE(Division({Integer(3)}), Division({Integer(3), Integer(2)}));
-    EXPECT_EQ(GenericOperation(L'÷', Tuple{Integer(-2), Integer(-1)} ), Division({Integer(-2), Integer(-1)}));   
+    EXPECT_EQ(FoldOperation(L'÷', Tuple{Integer(-2), Integer(-1)} ), Division({Integer(-2), Integer(-1)}));   
 }
 
 TEST(Division, Divisions)

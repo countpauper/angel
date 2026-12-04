@@ -11,7 +11,7 @@ TEST(Exponentiation, Construction)
 {
     EXPECT_EQ(Exponentiation({Integer(3)}), Exponentiation({Integer(3)}));
     EXPECT_NE(Exponentiation({Integer(3)}), Exponentiation({Integer(3), Integer(2)}));
-    EXPECT_EQ(GenericOperation(L'↑', Tuple{Integer(-2), Integer(-1)}), (Exponentiation({Integer(-2), Integer(-1)})));   
+    EXPECT_EQ(FoldOperation(L'↑', Tuple{Integer(-2), Integer(-1)}), (Exponentiation({Integer(-2), Integer(-1)})));   
 }
 
 TEST(Exponentiation, Exponentiations)

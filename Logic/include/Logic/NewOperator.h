@@ -9,7 +9,7 @@
 namespace Angel::Logic
 {
 class Expression;
-class GenericOperation;
+class FoldOperation;
 
 class NewOperator
 {
@@ -30,15 +30,15 @@ public:
     bool IsComparator() const;
 
     virtual Tuple operator()(const Tuple& operands) const = 0;
-    virtual Expression Infer(const GenericOperation& operation, const class Knowledge& knowledge,
+    virtual Expression Infer(const FoldOperation& operation, const class Knowledge& knowledge,
         const Hypothesis& hypothesis, class Trace& trace) const;
     std::size_t Hash() const;
     virtual void AddOperand(std::string& str, const Expression& operand) const= 0;
     static const NewOperator& Find(wchar_t tag, bool unary);
     static const NewOperator& none;
 
-    virtual GenericOperation InvertLeft(Expression&& lhs, Expression&& rhs) const = 0; 
-    virtual GenericOperation InvertRight(Expression&& lhs, Expression&& rhs) const = 0; 
+    virtual FoldOperation InvertLeft(Expression&& lhs, Expression&& rhs) const = 0; 
+    virtual FoldOperation InvertRight(Expression&& lhs, Expression&& rhs) const = 0; 
 protected:
     constexpr NewOperator(const wchar_t tag, uint8_t operands, bool postfix=false, bool comparator=false) :
         op{.sw{tag, operands, postfix, comparator, 0, 0}}

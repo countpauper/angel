@@ -18,8 +18,8 @@ public:
     const NewUnaryOperator* Unary() const override;
     bool SetCommutativeInvertible(const wchar_t inversion);
     bool SetInvertible(const wchar_t leftInversion, const wchar_t rightInversion);
-    GenericOperation InvertLeft(Expression&& lhs, Expression&& rhs) const override; 
-    GenericOperation InvertRight(Expression&& lhs, Expression&& rhs) const override; 
+    FoldOperation InvertLeft(Expression&& lhs, Expression&& rhs) const override; 
+    FoldOperation InvertRight(Expression&& lhs, Expression&& rhs) const override; 
 protected:
     NewBinaryOperator* FindInverse(wchar_t tag) const;
     

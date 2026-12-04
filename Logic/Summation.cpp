@@ -42,10 +42,10 @@ public:
 };
 
 
-GenericOperation Summation(std::initializer_list<Expression> operands)
+FoldOperation Summation(std::initializer_list<Expression> operands)
 {
     static const Sum sum;
-    return GenericOperation(sum, operands);
+    return FoldOperation(sum, operands);
 }
 
 }

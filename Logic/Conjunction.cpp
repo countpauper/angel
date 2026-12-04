@@ -28,7 +28,7 @@ public:
         return Conjunction({lhs, rhs});
     }
 
-    Expression Infer(const GenericOperation& operation, const Knowledge& knowledge,
+    Expression Infer(const FoldOperation& operation, const Knowledge& knowledge,
         const Hypothesis& hypothesis, Trace& trace) const override
     {
         Expression result;
@@ -46,15 +46,15 @@ public:
     }
 };
 
-GenericOperation Conjunction(std::initializer_list<Expression> operands)
+FoldOperation Conjunction(std::initializer_list<Expression> operands)
 {
     return Conjunction(Tuple(operands));
 }
 
-GenericOperation Conjunction(Tuple operands)
+FoldOperation Conjunction(Tuple operands)
 {
     static const And conjunction;
-    return GenericOperation(conjunction, std::move(operands));
+    return FoldOperation(conjunction, std::move(operands));
 }
 
 }
