@@ -46,7 +46,7 @@ TEST(List, Compare)
 TEST(List, Simplify)
 {
     EXPECT_EQ((List{}).Simplify(), List());
-    EXPECT_EQ((List{Conjunction{}}).Simplify(), (List{True}));
+    EXPECT_EQ((List{Conjunction({})}).Simplify(), (List{True}));
 }
 
 TEST(List, Substitute)

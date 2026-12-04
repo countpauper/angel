@@ -22,7 +22,7 @@ namespace Angel::Logic
 
 using OperationVariant = Variant<
     Variable, Item,
-    Conjunction, Exclusion>;
+    Exclusion>;
 class const_container_iterator;
 
 class Operation : public OperationVariant

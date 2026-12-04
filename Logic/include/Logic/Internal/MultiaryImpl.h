@@ -60,7 +60,7 @@ constexpr Expression operate<MultiOperator{L'∧'}>(const Expression& lhs, const
     }
     else 
     {
-        return Conjunction{lhs, rhs};
+        return Conjunction({lhs, rhs});
     }
 }
 

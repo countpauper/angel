@@ -15,7 +15,7 @@ TEST(Negation, Construction)
 
 TEST(Negation, Simplify)
 {
-    EXPECT_EQ(Negation(Negation(Conjunction{False})).Simplify(), False);
+    EXPECT_EQ(Negation(Negation(Conjunction({False}))).Simplify(), False);
     EXPECT_EQ(Negation(Disjunction({False})).Simplify(), True);
 }
 
@@ -50,7 +50,7 @@ TEST(Negation, to_string)
 {
     EXPECT_EQ(to_string(Negation(True)), "¬true");
     EXPECT_EQ(to_string(Negation(Integer(-2))), "¬-2");
-    EXPECT_EQ(to_string(Negation(Conjunction{True, False})), "¬(true∧false)");
+    EXPECT_EQ(to_string(Negation(Conjunction({True, False}))), "¬(true∧false)");
 }
 
 }

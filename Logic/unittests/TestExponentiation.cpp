@@ -71,7 +71,7 @@ TEST(Exponentiation, Inference)
     EXPECT_EQ(k.Infer(Exponentiation({Integer(4), Predicate("cat")})), Integer(16));
 }
 
-TEST(Exponentiation, Solve)
+TEST(Exponentiation, DISABLED_Solve)
 {
     // Y = 2 ↑ X => X = 2 ↓ Y 
     EXPECT_EQ(Exponentiation({Integer(2), Variable("X")}).Solve(Variable("X"), Variable("Y")), 

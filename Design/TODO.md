@@ -48,6 +48,7 @@ Converting to string depends on exact operator sometimes (especially exponent, b
 
 Plan: 
  - [*] Flatten Ordering , introducing GenericOperation  
+ - [*] Migrate Conjunction and Disjunction to GenericOperation; keep Hypothesis conversion through Antecedent/Express
  - [ ] Split off Variable 
  - [*] Flatten Computation to figure out special string output 
  - [*] Simplify assumptions when matching operations 

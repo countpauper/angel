@@ -95,7 +95,7 @@ TEST(Interpretation, Operation)
     AngelInterpreter interpreter;
     Parser::Source source("q:a&b");
     interpreter.Interpret(source, k);
-    EXPECT_EQ(k.Infer(Logic::Predicate("q")), (Logic::Conjunction{Logic::Id("a"), Logic::Id("b")}));
+    EXPECT_EQ(k.Infer(Logic::Predicate("q")), (Logic::Conjunction({Logic::Id("a"), Logic::Id("b")})));
 }
 
 TEST(Interpretation, BinaryOperation)

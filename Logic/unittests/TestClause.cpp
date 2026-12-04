@@ -24,8 +24,8 @@ namespace Angel::Logic::Test
 	TEST(Clause, Conjunction)
 	{
 		Knowledge k{ 
-			Association{Predicate("cat"), Conjunction{Predicate("fuzzy"), Predicate("noisy")}},
-			Association{Predicate("hamster"), Conjunction{Predicate("fuzzy"), Predicate("quiet")}}};
+			Association{Predicate("cat"), Conjunction({Predicate("fuzzy"), Predicate("noisy")})},
+			Association{Predicate("hamster"), Conjunction({Predicate("fuzzy"), Predicate("quiet")})}};
 		EXPECT_EQ(k.Infer(Predicate("cat")), False);
 		EXPECT_EQ(k.Infer(Predicate("hamster")), False);
 		k.Know(Predicate("fuzzy"));
@@ -50,9 +50,9 @@ namespace Angel::Logic::Test
 	{
 		Knowledge k{
 			Association(Predicate("cats", List{Id("ginny"), Id("max")}),
-				Conjunction{
+				Conjunction({
             		Predicate("cat", List{Id("ginny")}),
-					Predicate("cat", List{Id("max")}) })};
+					Predicate("cat", List{Id("max")}) }))};
 		EXPECT_EQ(k.Infer(Predicate("cats", List{Id("ginny"), Id("max")})), False);
 
 		k.Know(Predicate("cat", List{Id("ginny")}));

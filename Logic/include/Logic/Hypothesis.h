@@ -4,7 +4,6 @@
 namespace Angel::Logic 
 {
     
-class Conjunction;
 class Expression;
 class Trace;
 class Set;

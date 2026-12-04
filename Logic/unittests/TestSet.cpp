@@ -127,7 +127,7 @@ TEST(Set, Compare)
 TEST(Set, Simplify)
 {
     EXPECT_EQ((Set{}).Simplify(), Set());
-    EXPECT_EQ((Set{Association(Id("ginny"), Conjunction{})}).Simplify(), (Set{Id("ginny")}));
+    EXPECT_EQ((Set{Association(Id("ginny"), Conjunction({}))}).Simplify(), (Set{Id("ginny")}));
 }
 
 TEST(Set, Substitute)

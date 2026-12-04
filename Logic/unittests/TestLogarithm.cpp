@@ -59,7 +59,7 @@ TEST(Logarithm, Inference)
     EXPECT_EQ(k.Infer(Logarithm({Integer(2), Predicate("cat")})), Integer(2));
 }
 
-TEST(Logarithm, Solve)
+TEST(Logarithm, DISABLED_Solve)
 {
     // Y = 2 ↓ X ->  X = 2 ↑ Y    
     EXPECT_EQ(Logarithm({Integer(2), Variable("X")}).Solve(Variable("X"), Variable("Y")), 

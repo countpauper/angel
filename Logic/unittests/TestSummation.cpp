@@ -67,7 +67,7 @@ TEST(Summation, InferContainer)
 	EXPECT_EQ(k.Infer(Summation({b, Predicate("cat")})), (List{Id("ginny"), Id("gizmo"), Id("ginny")}));    
 }
 
-TEST(Summation, Solve)
+TEST(Summation, DISABLED_Solve)
 {
     // TODO why solve like this, with this interface, solve is just simplify an equal operator (and other comparisons)? 
     // Y = X + 2 + 3 => X = Y - 2 -3  

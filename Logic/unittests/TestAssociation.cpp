@@ -40,7 +40,7 @@ TEST(Association, to_string)
 
 TEST(Association, Simplify)
 {
-	EXPECT_EQ(Association(Predicate("ginny"), Conjunction{}).Simplify(), Predicate("ginny"));
+	EXPECT_EQ(Association(Predicate("ginny"), Conjunction({})).Simplify(), Predicate("ginny"));
 	EXPECT_EQ(Association(Integer(1), True).Simplify(), Association(Integer(1), True));
 }
 

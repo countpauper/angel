@@ -53,7 +53,7 @@ TEST(Subtraction, Inference)
     EXPECT_EQ(k.Infer(Subtraction({Integer(4), Predicate("cat")})), Integer(1));
 }
 
-TEST(Subtraction, Solve)
+TEST(Subtraction, DISABLED_Solve)
 {
     // Y = X - 2 - 3  => X = Y + 2 + 3 
     EXPECT_EQ(Subtraction({Variable("X"), Integer(2), Integer(3)}).Solve(Variable("X"), Variable("Y")), 

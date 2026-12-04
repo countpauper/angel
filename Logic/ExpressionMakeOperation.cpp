@@ -80,8 +80,10 @@ ExpressionVariant make_operation(const Operator ope, Tuple&& operands)
         return make_binary_operation<Item, Association>(ope, std::move(operands));
     else if (ope == MultiOperator(L'∨'))
         return GenericOperation(Disjunction({}).GetOperator(), std::move(operands));
+    else if (ope == MultiOperator(L'∧'))
+        return Conjunction(std::move(operands));
     else
-        return make_multiary_operation<Conjunction, Exclusion>(ope, std::move(operands));
+        return make_multiary_operation<Exclusion>(ope, std::move(operands));
 }
 
 

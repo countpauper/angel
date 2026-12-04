@@ -48,7 +48,7 @@ TEST(Ordering, MatchUnaryOrderingIsTrueIfMatchIsOrdered)
     EXPECT_EQ((LesserEqual{Integer(1)}).Matches(Integer(2), {}).Simplify(), False);
     EXPECT_EQ((Lesser{Integer(-1)}).Matches(Variable("X"), {}).Simplify(), (Lesser{ Variable("X"), Integer(-1) }));
     EXPECT_EQ((Lesser{Integer(2)}).Matches(Variable("X"), {Greater{Variable("X"), Integer(0)}}).Simplify(), 
-        (Conjunction{Lesser{ Variable("X"), Integer(2)}, Greater{Variable("X"), Integer(0)}}));
+        (Conjunction({Lesser{ Variable("X"), Integer(2)}, Greater{Variable("X"), Integer(0)}})));
 }
 
 

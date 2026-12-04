@@ -14,7 +14,8 @@ Hypothesis Hypothesis::Antecedent(Expression&& antecedent)
     }
     
     Hypothesis hypothesis;
-    if (Conjunction* conj = antecedent.GetIf<Conjunction>())
+    auto* conj = antecedent.GetIf<GenericOperation>();
+    if (conj && conj->GetOperator() == Conjunction({}).GetOperator())
     {
         for(auto& condition : *conj)
         {
@@ -38,7 +39,7 @@ Expression Hypothesis::Express() const
     }
     else 
     {
-        return Conjunction(*this).Simplify();
+        return Conjunction(Tuple(*this)).Simplify();
     }
 }
 
