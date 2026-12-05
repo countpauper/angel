@@ -154,9 +154,9 @@ Expression Comparison<T>::Infer(const class Knowledge& k, const Hypothesis& hypo
 }
 
 template<class T>
-std::string Comparison<T>::OperandToString(const Expression& e, bool first)
+std::string Comparison<T>::OperandToString(const Expression& e, unsigned index)
 {
-    if (T::ope.NeedsBracesAround(e, first))
+    if (T::ope.NeedsBracesAround(e, index))
         return std::format("({})", to_string(e));
     else 
         return to_string(e);
@@ -165,13 +165,12 @@ std::string Comparison<T>::OperandToString(const Expression& e, bool first)
 template<class T> 
 std::ostream& operator<<(std::ostream& os, const Comparison<T> & comparison)
 {
-    bool first = comparison.size()>1;
+    unsigned index = comparison.size()>1?0:1; // for unary comparison add operator
     for(const auto& obj: comparison)
     {
-        if (!first)
+        if (index > 0)
             os << T::ope;
-        os << Comparison<T>::OperandToString(obj, first);
-        first = false;
+        os << Comparison<T>::OperandToString(obj, index++);
     }
     return os;
 }

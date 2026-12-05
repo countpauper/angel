@@ -14,7 +14,7 @@ public:
     Tuple operator()(const Tuple& operands) const override;
     unsigned MinimumOperands() const override;
     virtual Expression operator()(const Expression& operand) const = 0;
-    void AddOperand(std::string& str, const Expression& operand) const override;
+    void AddOperand(std::string& str, unsigned index, const Expression& operand) const override;
     const NewUnaryOperator* Unary() const override;
     void SelfInvertible();
     bool SetInvertible(const wchar_t leftInversion);

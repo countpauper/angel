@@ -1,4 +1,5 @@
 #pragma once
+#include "Logic/Internal/OperationBase.h"
 #include "Logic/Expression.h"
 #include "Logic/Internal/BinaryImpl.h"
 #include "Logic/Internal/MultiaryImpl.h"
@@ -84,9 +85,9 @@ Expression OperationBase<T>::Infer(const class Knowledge& k, const Hypothesis& h
 }    
 
 template<class T>
-std::string OperationBase<T>::OperandToString(const Expression& e, bool first)
+std::string OperationBase<T>::OperandToString(const Expression& e, unsigned index)
 {
-    if (T::ope.NeedsBracesAround(e, first))
+    if (T::ope.NeedsBracesAround(e, index))
         return std::format("({})", to_string(e));
     else 
         return to_string(e);
@@ -95,14 +96,14 @@ std::string OperationBase<T>::OperandToString(const Expression& e, bool first)
 template<class T>
 std::ostream& operator<<(std::ostream& os, const OperationBase<T>& operation)
 {
-    bool first = true;
+    unsigned index = 0;
     for(const auto& obj: operation)
     {
-        auto s = OperationBase<T>::OperandToString(obj, false);
-        if (!first)
+        auto s = OperationBase<T>::OperandToString(obj, index);
+        if (index>0)
             os << T::ope;
         os << s;
-        first = false;
+        index++;
     }
     return os;
 }

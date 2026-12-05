@@ -26,10 +26,10 @@ unsigned NewUnaryOperator::MinimumOperands() const
 }
 
 
-void NewUnaryOperator::AddOperand(std::string& str, const Expression& operand) const
+void NewUnaryOperator::AddOperand(std::string& str, unsigned index, const Expression& operand) const
 {
     std::string result;
-    if (NeedsBracesAround(operand, op.sw.postfix))
+    if (NeedsBracesAround(operand, op.sw.postfix?0:index))
         result = std::format("({})", to_string(operand));
     else 
         result = to_string(operand);

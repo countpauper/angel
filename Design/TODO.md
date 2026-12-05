@@ -47,8 +47,8 @@ identity and absort. Possibly in the operator, but not in the header.
 Converting to string depends on exact operator sometimes (especially exponent, but also summation)
 
 Plan: 
- - [*] Flatten Ordering , introducing GenericOperation  
- - [*] Migrate Conjunction and Disjunction to GenericOperation; keep Hypothesis conversion through Antecedent/Express
+ - [*] Flatten Ordering , introducing FoldOperation  
+ - [*] Migrate Conjunction, Disjunction and Exclusion to FoldOperation; keep Hypothesis conversion through Antecedent/Express
  - [ ] Split off Variable 
  - [*] Flatten Computation to figure out special string output 
  - [*] Simplify assumptions when matching operations 
@@ -56,10 +56,10 @@ Plan:
     - [*] BEFORE simplifying the elements, try to move all (the) assumption to one side. 
         - [*] If one side is an Ordering (generic for now) AND has an assumption: apply the opposite operation around the other operands of the equation A+2<3 <-> A < 3-2 (then simplify A<1)
         - [ ] Each (Generic) Operator gets an inverse (unit test the inverse of negation = itself) 
-        - [ ] Make equal a GenericOperation 
-        - [ ] GenericOperation(for, with) should be Equal("Y", GenericOperation).Solve where the assumption in the operation is solved and replaced by "Y" if there is one and something bad happens when it can't be solved (two unknowns)
+        - [ ] Make equal a FoldOperation 
+        - [ ] FoldOperation(for, with) should be Equal("Y", FoldOperation).Solve where the assumption in the operation is solved and replaced by "Y" if there is one and something bad happens when it can't be solved (two unknowns)
         - [ ] Make a generic operation of subtraction and negative and unit test that inversing as well and test nested: neg(sum(2,a))=-3 =>  = sum(2,a) = neg(-3) => a = sub(neg(-3),2) (simplify) a = 3-2 = 1       
-        - GenericOperation for all and value, get rid of `make_unary_operation`
+        - FoldOperation for all and value, get rid of `make_unary_operation`
          
         - Binary comparators ... do not seem to make sense all the way
         - Logical operations? A&B <-> C: B <-> C|A  ... this does not count for <- or @(element) or @@(subset) (~{cat})@@animals   does not mean {cat}@@~animals.
@@ -68,7 +68,7 @@ Plan:
         - [ ] Handle generic operations that are not invertible, such as value of
  - [ ] Access
  - [ ] Inversion 
- - [ ] Rename GenericOperation to Operation and delete OperationBase and Impl 
+ - [ ] Rename FoldOperation to Operation and delete OperationBase and Impl 
  - [ ] Clean up FlatTuple 
  - [ ] Add Comparison (what started this all) for subset and element
 

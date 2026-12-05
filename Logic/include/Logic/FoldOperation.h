@@ -72,7 +72,7 @@ public:
     operator std::string() const;
 protected:
     using Base=Tuple;
-    void AddOperand(std::string& str, const Expression& e) const;
+    void AddOperand(std::string& str, unsigned index, const Expression& e) const;
 private:
 
     const NewOperator& ope; 

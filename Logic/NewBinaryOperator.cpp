@@ -77,13 +77,14 @@ unsigned NewBinaryOperator::MinimumOperands() const
         return 2;
 }
 
-void NewBinaryOperator::AddOperand(std::string& str, const Expression& operand) const
+void NewBinaryOperator::AddOperand(std::string& str, unsigned index, const Expression& operand) const
 {
-    bool first = str.empty();
+    bool first = index==0;
+
     if (!first)
         str += UnicodeToUtf8(op.sw.unicode);
     
-    if (NeedsBracesAround(operand, first))
+    if (NeedsBracesAround(operand, index))
         str += std::format("({})", to_string(operand));
     else 
         str += to_string(operand);

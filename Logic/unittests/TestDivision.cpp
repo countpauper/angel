@@ -2,6 +2,7 @@
 #include "Logic/Knowledge.h"
 #include "Logic/Division.h"
 #include "Logic/Expression.h"
+#include "Logic/Multiplication.h"
 
 namespace Angel::Logic::Test
 {

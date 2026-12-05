@@ -142,8 +142,9 @@ Expression Operator::Absorb() const
     return Expression();
 }
 
-bool Operator::NeedsBracesAround(const Expression& expression, bool first) const
+bool Operator::NeedsBracesAround(const Expression& expression, unsigned index) const
 {
+    bool first = index==0;
     if (const auto* operation = expression.GetIf<Operation>())
     {
         auto expressionOperator = operation->GetOperator();

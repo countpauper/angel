@@ -20,9 +20,7 @@
 namespace Angel::Logic
 {
 
-using OperationVariant = Variant<
-    Variable, Item,
-    Exclusion>;
+using OperationVariant = Variant<Variable, Item>;
 class const_container_iterator;
 
 class Operation : public OperationVariant

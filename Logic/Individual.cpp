@@ -120,7 +120,7 @@ bool Individual::operator==(const Individual& other) const
 
 std::string Individual::OperandToString(const UnaryOperator& ope, const Expression& e)
 {
-    if (ope.NeedsBracesAround(e, false))
+    if (ope.NeedsBracesAround(e, 0))
         return std::format("({})", to_string(e));
     else 
         return to_string(e);

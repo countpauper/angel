@@ -49,10 +49,10 @@ public:
         }
     } 
 
-    void AddOperand(std::string& str, const Expression& operand) const
+    void AddOperand(std::string& str, unsigned index, const Expression& operand) const
     {
         str += "e" + std::string(*this);
-        if (NeedsBracesAround(operand, str.empty()))
+        if (NeedsBracesAround(operand, index))
             str += std::format("({})", to_string(operand));
         else 
             str += to_string(operand);

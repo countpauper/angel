@@ -181,20 +181,21 @@ FoldOperation FoldOperation::Solve(const Expression& target, Expression&& substi
     }
 }
 
-void FoldOperation::AddOperand(std::string& str, const Expression& e) const
+void FoldOperation::AddOperand(std::string& str, unsigned index, const Expression& e) const
 {
     if (size() == 1 && ope.Unary())
-        return ope.Unary()->AddOperand(str, e);
-    ope.AddOperand(str, e);
+        return ope.Unary()->AddOperand(str, index, e);
+    ope.AddOperand(str, index, e);
 }
 
 
 FoldOperation::operator std::string() const
 {
     std::string result;
+    unsigned index = 0;
     for(const auto& obj: *this)
     {
-        AddOperand(result, obj);
+        AddOperand(result, index++, obj);
     }
     return result;
 }

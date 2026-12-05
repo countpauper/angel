@@ -5,6 +5,51 @@
 namespace Angel::Logic
 {
 
+bool NeedsBracesAround(std::string_view expression)
+{
+    if (expression.empty())
+        return false;
+    if (expression.front() == '-')
+        return true;
+    if (expression.starts_with("√"))
+        return true;
+    if (expression.ends_with("²"))
+        return true;
+    if (expression.ends_with("³"))
+        return true;
+    return false;
+}
+
+
+bool AddSpecialExponent(std::string& str, unsigned index, const Expression& exponent)
+{   
+    if (index && (exponent==Real(2.0) || exponent==Integer(2)))
+    {
+        if (NeedsBracesAround(str))
+            str = std::format("({})²", str);
+        else 
+            str += "²";
+        return true;
+    }
+    else if (index  && (exponent==Real(3.0) || exponent==Integer(3)))
+    {
+        if (NeedsBracesAround(str))
+            str = std::format("({})³", str);
+        else
+            str += "³";
+        return true;
+    }
+    else if (index && exponent==Real(0.5))
+    {
+        if (index > 1 || NeedsBracesAround(str))
+            str = "√(" + str + ")";
+        else
+            str = "√" + str;;
+        return true;
+    }
+    return false;
+}
+
 class Exp : public NewUnaryOperator
 {
 public:
@@ -45,13 +90,17 @@ public:
         }
     } 
 
-    void AddOperand(std::string& str, const Expression& operand) const
+    void AddOperand(std::string& str, unsigned index, const Expression& operand) const
     {
-        str += "e" + std::string(*this);
-        if (NeedsBracesAround(operand, str.empty()))
-            str += std::format("({})", to_string(operand));
-        else 
-            str += to_string(operand);
+        str += "e";
+        if (!AddSpecialExponent(str, index+1, operand))
+        {
+            str += std::string(*this);
+            if (NeedsBracesAround(operand, index))
+                str += std::format("({})", to_string(operand));
+            else 
+                str += to_string(operand);
+        }
     }
 };
 
@@ -82,23 +131,11 @@ public:
             return Exponentiation({lhs, rhs});
         }
     }
-    void AddOperand(std::string& str, const Expression& operand) const
+    void AddOperand(std::string& str, unsigned index, const Expression& operand) const
     {
-        if (!str.empty() && (operand==Real(2.0) || operand==Integer(2)))
+        if (!AddSpecialExponent(str, index, operand)) 
         {
-            str += "²";
-        }
-        else if (!str.empty() && (operand==Real(3.0) || operand==Integer(3)))
-        {
-            str += "³";
-        }
-        else if (!str.empty() && operand==Real(0.5))
-        {
-            str = "√" + str;
-        }
-        else 
-        {
-            NewBinaryOperator::AddOperand(str, operand);
+            NewBinaryOperator::AddOperand(str, index, operand);
         }
     }    
 };

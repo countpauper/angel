@@ -3,10 +3,21 @@
 	"tasks": [
         {
             "type": "cmake",
-            "label": "CMake: build",
-            "command": "build",
+            "label": "CMake: configure",
+            "command": "configure",
             "presentation": {
                 "clear": true,
+                "focus": true,
+                "reveal": "always"
+            },
+            "problemMatcher": [],
+        },
+        {
+            "type": "cmake",
+            "label": "CMake: build",
+            "command": "build",
+            "dependsOn": "CMake: configure",
+            "presentation": {
                 "focus": true,
                 "reveal": "always"
             },
@@ -26,9 +37,25 @@
             "type": "cmake",
             "label": "CMake: test",
             "command": "test",
+            "dependsOn": "build",
+            "presentation": {
+                "focus": true,
+                "reveal": "always"
+            },                
             "problemMatcher": [],
             "detail": "CMake run all tests",
             "group": "build"
-        }
+        },
+        {
+            "type": "cmake",
+            "label": "CMake: clean",
+            "command": "clean",
+            "presentation": {
+                "clear": true,
+                "focus": true,
+                "reveal": "always"
+            },            
+            "problemMatcher": []
+        }        
     ]
 }

@@ -33,10 +33,10 @@ public:
         }
     }
 
-    void AddOperand(std::string& str, const Expression& operand) const
+    void AddOperand(std::string& str, unsigned index, const Expression& operand) const
     {
         auto pos = str.size();
-        NewBinaryOperator::AddOperand(str, operand);
+        NewBinaryOperator::AddOperand(str, index, operand);
         if (str.size() > pos + 2 && str[pos+1]=='-') 
         {
             str.erase(str.begin() + pos);

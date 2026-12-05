@@ -9,9 +9,12 @@ namespace Angel::Logic
 
 std::string UnicodeToUtf8(wchar_t tag)
 {
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wdeprecated-declarations"
     static std::wstring_convert<std::codecvt_utf8_utf16<wchar_t>, wchar_t> wchar_conv;
     wchar_t wstr[2] { tag, 0};
     return wchar_conv.to_bytes(wstr);
+#pragma GCC diagnostic pop
 }
 
 class NoneOperator : public NewOperator
@@ -25,7 +28,7 @@ public:
     {
         return Tuple();
     }
-    void AddOperand(std::string& str, const Expression& operand) const
+    void AddOperand(std::string& str, unsigned index, const Expression& operand) const
     {
     }
 
@@ -106,8 +109,10 @@ unsigned NewOperator::Precedence() const
     return precedence;
 }
 
-bool NewOperator::NeedsBracesAround(const Expression& expression, bool first) const
+
+bool NewOperator::NeedsBracesAround(const Expression& expression, unsigned index) const
 {
+    bool first = index==0;
     if (const auto* operation = expression.GetIf<Operation>())
     {
         auto expressionOperator = operation->GetOperator();

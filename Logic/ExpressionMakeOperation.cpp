@@ -36,20 +36,6 @@ ExpressionVariant make_binary_operation(const Operator ope, Tuple&& operands)
 }
 
 template <typename... Ts>
-ExpressionVariant make_multiary_operation(const Operator ope, Tuple&& operands) 
-{
-    Logic::Expression result = Logic::False;
-    bool found = false;
-
-    ((!found && (found = (Ts::ope == ope)) 
-        ? result.emplace<Operation>(Ts(std::move(operands))), true 
-        : false), ...);
-    
-    if (!found) throw std::invalid_argument(std::format("Invalid multiary operator {}", std::string(ope)));
-    return result;
-}
-
-template <typename... Ts>
 ExpressionVariant make_ordering(Operator ope, Tuple&& operands) 
 {
     if (ope.Operands()==1)
@@ -82,8 +68,10 @@ ExpressionVariant make_operation(const Operator ope, Tuple&& operands)
         return FoldOperation(Disjunction({}).GetOperator(), std::move(operands));
     else if (ope == MultiOperator(L'∧'))
         return Conjunction(std::move(operands));
+    else if (ope == MultiOperator(L'⊕'))
+        return Exclusion(std::move(operands));
     else
-        return make_multiary_operation<Exclusion>(ope, std::move(operands));
+        throw std::invalid_argument(std::format("Invalid multiary operator {}", std::string(ope)));
 }
 
 

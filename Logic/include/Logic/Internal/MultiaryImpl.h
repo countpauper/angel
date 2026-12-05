@@ -107,7 +107,7 @@ constexpr Expression operate<MultiOperator{L'⊕'}>(const Expression& lhs, const
         else
             return lhs;
     }
-    return Exclusion{lhs, rhs};        
+    return Exclusion({lhs, rhs});
 }
 
 template<std::size_t N>

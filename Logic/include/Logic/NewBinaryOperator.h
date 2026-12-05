@@ -13,7 +13,7 @@ public:
     virtual Expression operator()(const Expression& lhs, const Expression& rhs) const = 0;
     Tuple operator()(const Tuple& operands) const override;
     unsigned MinimumOperands() const override;
-    void AddOperand(std::string& str, const Expression& operand) const override;
+    void AddOperand(std::string& str, unsigned index, const Expression& operand) const override;
     static inline const NewBinaryOperator& Find(wchar_t tag) { return static_cast<const NewBinaryOperator&>(NewOperator::Find(tag, false)); }
     const NewUnaryOperator* Unary() const override;
     bool SetCommutativeInvertible(const wchar_t inversion);

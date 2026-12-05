@@ -20,7 +20,7 @@ public:
     bool operator==(const NewOperator& o) const;
     operator bool() const;
     std::string_view Description() const;
-    bool NeedsBracesAround(const Expression& expresison, bool first) const;
+    bool NeedsBracesAround(const Expression& expresison, unsigned index) const;
     unsigned Precedence() const;    
     virtual unsigned MinimumOperands() const = 0;
     virtual const class NewUnaryOperator* Unary() const = 0;
@@ -33,7 +33,7 @@ public:
     virtual Expression Infer(const FoldOperation& operation, const class Knowledge& knowledge,
         const Hypothesis& hypothesis, class Trace& trace) const;
     std::size_t Hash() const;
-    virtual void AddOperand(std::string& str, const Expression& operand) const= 0;
+    virtual void AddOperand(std::string& str, unsigned index, const Expression& operand) const= 0;
     static const NewOperator& Find(wchar_t tag, bool unary);
     static const NewOperator& none;
 
