@@ -3,7 +3,6 @@
 #include "Logic/Internal/Tuple.h"
 #include <initializer_list>
 #include <ranges>
-#include <map>
 #include <format>
 
 namespace Angel::Logic
@@ -67,25 +66,6 @@ protected:
     Code op;
     std::string_view description;
     unsigned precedence;
-};
-
-
-class NewBinaryOperator;
-class NewUnaryOperator;
-
-class OperatorFactory 
-{
-public:
-    OperatorFactory();
-    static const OperatorFactory& Get();
-    const NewOperator* Find(NewOperator::Code code) const;
-    const NewUnaryOperator& FindUnary(wchar_t tag) const;
-    const NewBinaryOperator& FindBinary(wchar_t tag) const;
-    static const NewBinaryOperator& Sum();
-    static const NewBinaryOperator& Subtract();
-private:
-    std::pair<NewOperator::Code, const NewOperator*> OperatorCode(const NewOperator& op);
-    std::map<NewOperator::Code, const NewOperator*> all;
 };
 
 std::string UnicodeToUtf8(wchar_t tag);

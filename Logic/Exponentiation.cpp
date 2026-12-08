@@ -53,11 +53,10 @@ bool AddSpecialExponent(std::string& str, unsigned index, const Expression& expo
 class Exp : public NewUnaryOperator
 {
 public:
-Exp() : NewUnaryOperator(L'↑')
+    Exp() : NewUnaryOperator(L'↑')
     {
         precedence = 71; 
         description = "exponent";
-        SetInvertible(L'↓');
     }
 
     Expression operator()(const Expression& operand) const override 
@@ -104,6 +103,12 @@ Exp() : NewUnaryOperator(L'↑')
     }
 };
 
+const NewUnaryOperator& OperatorFactory::Exp() 
+{
+    static const Logic::Exp op;
+    return op;
+}
+
 class Power : public NewBinaryOperator
 {
 public:
@@ -111,13 +116,10 @@ public:
     {
         static const Expression _identity{Integer(1)};
         identity = &_identity;
-        static const Exp _exp;
-        unary = &_exp;
+        unary = &OperatorFactory::Exp();
         commutative = Commutative::No;
         precedence = 70; 
         description = "power";
-        
-        SetInvertible(L'↓', L'↑');
     }
     Expression operator()(const Expression& lhs, const Expression& rhs) const override 
     {
@@ -140,11 +142,15 @@ public:
     }    
 };
 
+const NewBinaryOperator& OperatorFactory::Power()
+{
+    static const Logic::Power power;
+    return power;
+}
 
 FoldOperation Exponentiation(std::initializer_list<Expression> operands)
 {
-    static const Power pow;
-    return FoldOperation(pow, operands);
+    return FoldOperation( OperatorFactory::Power(), operands);
 }
 
 }

@@ -16,7 +16,6 @@ public:
         commutative = Commutative::Yes;
         precedence = 60; 
         description = "multiply";
-        SetCommutativeInvertible(L'÷');
     }
     Expression operator()(const Expression& lhs, const Expression& rhs) const override 
     {
@@ -32,11 +31,15 @@ public:
     }
 };
 
+const NewBinaryOperator& OperatorFactory::Multiply()
+{
+    static const Logic::Multiply multiply;
+    return multiply;
+}
 
 FoldOperation Multiplication(std::initializer_list<Expression> operands)
 {
-    static const Multiply mul;
-    return FoldOperation(mul, operands);
+    return FoldOperation(OperatorFactory::Multiply(), operands);
 }
 
 }

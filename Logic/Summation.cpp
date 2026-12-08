@@ -14,7 +14,6 @@ public:
         commutative = Commutative::Yes;
         precedence = 50; 
         description = "add";
-        SetCommutativeInvertible(L'-');
     }
     Expression operator()(const Expression& lhs, const Expression& rhs) const override 
     {

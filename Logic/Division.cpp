@@ -15,7 +15,6 @@ public:
         precedence = 60; 
         commutative = Commutative::InvertSubsequent;
         // commutative = false;        description = "divide";
-        SetInvertible(L'⋅', L'÷');
     }
     Expression operator()(const Expression& lhs, const Expression& rhs) const override 
     {
@@ -31,11 +30,15 @@ public:
     }
 };
 
+const NewBinaryOperator& OperatorFactory::Divide()
+{
+    static const Logic::Divide divide;
+    return divide;
+}
 
 FoldOperation Division(std::initializer_list<Expression> operands)
 {
-    static const Divide div;
-    return FoldOperation(div, operands);
+    return FoldOperation(OperatorFactory::Divide(), operands);
 }
 
 }

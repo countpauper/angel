@@ -13,7 +13,6 @@ public:
     {
         precedence = 71; 
         description = "natural logarithm";
-        SetInvertible(L'↑');
     }
 
     Expression operator()(const Expression& operand) const override 
@@ -59,17 +58,23 @@ public:
     }    
 };
 
+
+const NewUnaryOperator& OperatorFactory::NaturalLog()
+{
+    static const Logic::NaturalLog log;
+    return log;
+}
+
+
 class Log : public NewBinaryOperator
 {
 public:
     Log() : NewBinaryOperator(L'↓', true)
     {
-        static NaturalLog _ln;
-        unary = &_ln;
+        unary = &OperatorFactory::NaturalLog();
         commutative = Commutative::No;
         precedence = 70; 
         description = "logarithm";
-        SetInvertible(L'↑', L'↓');
     }
     Expression operator()(const Expression& lhs, const Expression& rhs) const override 
     {
@@ -85,10 +90,16 @@ public:
     }
 };
 
+
+const NewBinaryOperator& OperatorFactory::Logarithm()
+{
+    static const Logic::Log log;
+    return log;
+}
+
 FoldOperation Logarithm(std::initializer_list<Expression> operands)
 {
-    static const Log log;
-    return FoldOperation(log, operands);
+    return FoldOperation(OperatorFactory::Logarithm(), operands);
 }
 
 }

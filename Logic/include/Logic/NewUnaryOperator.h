@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Logic/NewOperator.h"
+#include "Logic/OperatorFactory.h"
 
 namespace Angel::Logic
 {
@@ -17,12 +18,12 @@ public:
     void AddOperand(std::string& str, unsigned index, const Expression& operand) const override;
     const NewUnaryOperator* Unary() const override;
     void SelfInvertible();
-    bool SetInvertible(const wchar_t leftInversion);
+    void SetInvertible(const NewUnaryOperator& inverse);
     FoldOperation InvertLeft(Expression&& lhs, Expression&& rhs) const override; 
     FoldOperation InvertRight(Expression&& lhs, Expression&& rhs) const override; 
     static inline const NewUnaryOperator& Find(wchar_t tag) { return OperatorFactory::Get().FindUnary(tag); }
 protected:
-    mutable const NewUnaryOperator* inverse=nullptr;
+    const NewUnaryOperator* inverse=nullptr;
 
 };
 

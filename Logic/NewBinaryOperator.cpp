@@ -185,44 +185,16 @@ const NewUnaryOperator* NewBinaryOperator::Unary() const
     return unary;
 }
 
-const NewBinaryOperator* NewBinaryOperator::FindInverse(wchar_t tag) const
+void NewBinaryOperator::SetInvertible(const NewBinaryOperator& inversion)
 {
-    const NewOperator* inv_op = OperatorFactory::Get().Find(Code{.sw{tag, op.sw.operands, false, IsComparator(), 0, 0}});    
-    return dynamic_cast<const NewBinaryOperator*>(inv_op);
+    inverseLeft = &inversion;
+    inverseRight = &inversion;
 }
 
-bool NewBinaryOperator::SetCommutativeInvertible(wchar_t inversion) const
+void NewBinaryOperator::SetInvertible(const NewBinaryOperator& left, const NewBinaryOperator& right)
 {
-    auto foundInverse= FindInverse(inversion);
-
-    // it's not an error if not found. One of the inversions is constructed first. 
-    // if not found postpone and the inversion will make the circular reference
-    if (!foundInverse)
-        return false;
-    inverseLeft = foundInverse;
-    inverseRight = foundInverse;
-    if (foundInverse->inverseLeft == nullptr)
-        foundInverse->inverseLeft = this;
-    if (foundInverse->inverseRight == nullptr)
-        foundInverse->inverseRight = this;
-    return true;    
-}
-
-bool NewBinaryOperator::SetInvertible(wchar_t leftInversion, wchar_t rightInversion) const
-{
-    auto foundLeft = FindInverse(leftInversion); 
-    const NewBinaryOperator* foundRight = rightInversion ? FindInverse(rightInversion) : foundLeft;
-    inverseLeft = foundLeft;
-    inverseRight = foundRight;
-    if (foundLeft && inverseLeft->inverseLeft == nullptr)
-    {
-        foundLeft->inverseLeft = this;
-    }
-    if (foundRight && inverseRight->inverseRight == nullptr)
-    {
-        foundRight->inverseRight = this;
-    }
-    return inverseLeft && inverseRight;
+    inverseLeft = &left;
+    inverseRight = &right;
 }
 
 FoldOperation NewBinaryOperator::InvertLeft(Expression&& lhs, Expression&& rhs) const

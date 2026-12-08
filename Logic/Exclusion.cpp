@@ -46,6 +46,12 @@ public:
     }
 };
 
+const NewBinaryOperator& OperatorFactory::Xor()
+{
+    static const Logic::Xor op;
+    return op;
+}
+
 FoldOperation Exclusion(std::initializer_list<Expression> operands)
 {
     return Exclusion(Tuple(operands));
@@ -53,8 +59,7 @@ FoldOperation Exclusion(std::initializer_list<Expression> operands)
 
 FoldOperation Exclusion(Tuple operands)
 {
-    static const Xor exclusion;
-    return FoldOperation(exclusion, std::move(operands));
+    return FoldOperation(OperatorFactory::Xor(), std::move(operands));
 }
 
 }

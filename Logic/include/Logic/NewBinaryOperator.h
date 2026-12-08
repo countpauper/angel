@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Logic/NewOperator.h"
+#include "Logic/OperatorFactory.h"
 
 namespace Angel::Logic
 {
@@ -16,8 +17,8 @@ public:
     void AddOperand(std::string& str, unsigned index, const Expression& operand) const override;
     static inline const NewBinaryOperator& Find(wchar_t tag) { return OperatorFactory::Get().FindBinary(tag); }
     const NewUnaryOperator* Unary() const override;
-    bool SetCommutativeInvertible(wchar_t inversion) const;
-    bool SetInvertible(wchar_t leftInversion, wchar_t rightInversion) const;
+    void SetInvertible(const NewBinaryOperator& inverse);
+    void SetInvertible(const NewBinaryOperator& left, const NewBinaryOperator& right);
     FoldOperation InvertLeft(Expression&& lhs, Expression&& rhs) const override; 
     FoldOperation InvertRight(Expression&& lhs, Expression&& rhs) const override; 
 protected:
@@ -30,8 +31,8 @@ protected:
     Tuple RightFoldInvertSubsequent(const Tuple& operands) const; 
 
     const NewUnaryOperator* unary;
-    const mutable NewBinaryOperator* inverseLeft=nullptr;
-    const mutable NewBinaryOperator* inverseRight=nullptr;
+    const NewBinaryOperator* inverseLeft=nullptr;
+    const NewBinaryOperator* inverseRight=nullptr;
     // not used bool associative = false;   // grouping/order of operations does not matter (as long as sequential or commutative)
     bool right_fold = false;    // With >=3 operands, fold (start computing) from right to left
     bool associative = true;

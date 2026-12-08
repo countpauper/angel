@@ -27,17 +27,20 @@ public:
     }
 };
 
+const NewUnaryOperator& OperatorFactory::Negate()
+{
+    static const Logic::Negate neg;
+    return neg;
+}
 
 FoldOperation Negation(Expression &&operand)
 {
-    static const Negate neg;
-    return FoldOperation(neg, operand);
+    return FoldOperation(OperatorFactory::Negate(), operand);
 }
 
 FoldOperation Negation(const Expression &operand)
 {
-    static const Negate neg;
-    return FoldOperation(neg, operand);
+    return FoldOperation(OperatorFactory::Negate(), operand);
 }
 
 }

@@ -52,10 +52,15 @@ public:
     }
 };
 
+const NewBinaryOperator& OperatorFactory::Or()
+{
+    static const Logic::Or op;
+    return op;
+}
+
 FoldOperation Disjunction(std::initializer_list<Expression> operands)
 {
-    static const Or disjunction;
-    return FoldOperation(disjunction, operands);
+    return FoldOperation(OperatorFactory::Or(), operands);
 }
 
 }

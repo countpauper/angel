@@ -6,35 +6,6 @@
 namespace Angel::Logic
 {
 
-std::pair<NewOperator::Code, const NewOperator*> OperatorFactory::OperatorCode(const NewOperator& op)
-{
-    return std::make_pair(op.op, &op);
-}
-
-OperatorFactory::OperatorFactory() 
-: all{
-    OperatorCode(OperatorFactory::Sum()),
-    OperatorCode(OperatorFactory::Subtract())
-    }
-{
-    Subtract().SetInvertible(L'+', L'-');
-
-} 
-
-static OperatorFactory operatorFactory;
-const OperatorFactory& OperatorFactory::Get()
-{
-    return operatorFactory;
-}
-
-const NewOperator* OperatorFactory::Find(NewOperator::Code code) const
-{
-    auto it = all.find(code);
-    if (it== all.end())
-        return nullptr;
-    return it->second;
-}
-
 std::string UnicodeToUtf8(wchar_t tag)
 {
 #pragma GCC diagnostic push

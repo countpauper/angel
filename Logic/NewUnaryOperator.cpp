@@ -53,12 +53,9 @@ void NewUnaryOperator::SelfInvertible()
 }
 
 
-bool NewUnaryOperator::SetInvertible(wchar_t inversion)
+void NewUnaryOperator::SetInvertible(const NewUnaryOperator& inverse)
 {
-    const auto& foundInverse = Find(inversion);
-    inverse = &foundInverse;
-    foundInverse.inverse = this;
-    return true;
+    this->inverse = &inverse;
 }
 
 FoldOperation NewUnaryOperator::InvertLeft(Expression&& lhs, Expression&& rhs) const

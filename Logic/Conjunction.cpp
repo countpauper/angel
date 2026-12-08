@@ -56,10 +56,16 @@ FoldOperation Conjunction(std::initializer_list<Expression> operands)
     return Conjunction(Tuple(operands));
 }
 
+
+const NewBinaryOperator& OperatorFactory::And()
+{
+    static const Logic::And op;
+    return op;
+}
+
 FoldOperation Conjunction(Tuple operands)
 {
-    static const And conjunction;
-    return FoldOperation(conjunction, std::move(operands));
+    return FoldOperation(OperatorFactory::And(), std::move(operands));
 }
 
 }

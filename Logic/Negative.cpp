@@ -27,16 +27,20 @@ public:
     }
 };
 
-FoldOperation Negative(Expression &&operand)
+const NewUnaryOperator& OperatorFactory::Negative()
 {
     static const NegativeOp neg;
-    return FoldOperation(neg, operand);
+    return neg;
+}
+
+FoldOperation Negative(Expression &&operand)
+{
+    return FoldOperation(OperatorFactory::Negative(), operand);
 }
 
 FoldOperation Negative(const Expression &operand)
 {
-    static const NegativeOp neg;
-    return FoldOperation(neg, operand);
+    return FoldOperation(OperatorFactory::Negative(), operand);
 }
 
 }
