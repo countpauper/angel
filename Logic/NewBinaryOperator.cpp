@@ -15,9 +15,7 @@ NewBinaryOperator::~NewBinaryOperator() = default;
 Tuple NewBinaryOperator::LeftFoldCommutative(const Tuple& operands) const 
 {
     Tuple result;
-    auto lhs = result.begin();
     Expression constant;
-
     for(const auto &rhs: operands)
     {
         if (rhs.IsConstant())
@@ -30,13 +28,14 @@ Tuple NewBinaryOperator::LeftFoldCommutative(const Tuple& operands) const
             {
                 constant = rhs;
             }
-            if (identity && *identity == constant)
-            {
-                constant = Expression();
-            }
+
             if (absorb && *absorb == constant)
             {
                 return Tuple({constant});
+            }
+            if (!result.empty() && identity && *identity == constant)
+            {
+                constant = Expression();
             }
         }
         else 
@@ -66,8 +65,48 @@ Tuple NewBinaryOperator::RightFoldNonCommutative(const Tuple& operands) const
 
 Tuple NewBinaryOperator::LeftFoldInvertSubsequent(const Tuple& operands) const 
 {
-    assert(false);  // Not implemented
-    return operands;
+    assert(inverseLeft);    // LeftFoldInvert must have an inverse operator
+
+    Tuple result;
+    Expression constant;
+    for(const auto &rhs: operands)
+    {
+        if (rhs.IsConstant())
+        {
+            if (constant) 
+            {
+                if (result.empty())
+                    constant = (*this)(constant, rhs);
+                else 
+                    constant = (*inverseLeft)(constant, rhs);
+            }
+            else 
+            {
+                constant = rhs;
+            }
+
+            if (absorb && *absorb == constant)
+            {
+                return Tuple({constant});
+            }
+            if (identity && *identity == constant)
+            {
+                constant = Expression();
+            }
+        }
+        else 
+        {
+            if (constant)
+                result.Add(std::move(constant));
+            result.Add(Expression(rhs));
+        }
+    }
+    if (constant) 
+        result.Add(std::move(constant));
+    else if (result.empty() && identity)
+        result.Add(std::move(Expression(*identity)));
+
+    return result;
 }
 
 Tuple NewBinaryOperator::RightFoldInvertSubsequent(const Tuple& operands) const 
@@ -87,7 +126,6 @@ Tuple NewBinaryOperator::operator()(const Tuple& operands) const
         else 
             return operands;
     }
-
 
     // TODO instead of this complexity, consider if there is a class hierarchy that can deal with this
     if (commutative == Commutative::Yes) 
@@ -147,15 +185,13 @@ const NewUnaryOperator* NewBinaryOperator::Unary() const
     return unary;
 }
 
-NewBinaryOperator* NewBinaryOperator::FindInverse(wchar_t tag) const
+const NewBinaryOperator* NewBinaryOperator::FindInverse(wchar_t tag) const
 {
-    auto inv_op=all.find(Code{.sw{tag, op.sw.operands, false, IsComparator(), 0, 0}});    
-    if (inv_op==all.end())
-        return nullptr;
-    return static_cast<NewBinaryOperator*>(inv_op->second);
+    const NewOperator* inv_op = OperatorFactory::Get().Find(Code{.sw{tag, op.sw.operands, false, IsComparator(), 0, 0}});    
+    return dynamic_cast<const NewBinaryOperator*>(inv_op);
 }
 
-bool NewBinaryOperator::SetCommutativeInvertible(wchar_t inversion)
+bool NewBinaryOperator::SetCommutativeInvertible(wchar_t inversion) const
 {
     auto foundInverse= FindInverse(inversion);
 
@@ -172,10 +208,10 @@ bool NewBinaryOperator::SetCommutativeInvertible(wchar_t inversion)
     return true;    
 }
 
-bool NewBinaryOperator::SetInvertible(wchar_t leftInversion, wchar_t rightInversion)
+bool NewBinaryOperator::SetInvertible(wchar_t leftInversion, wchar_t rightInversion) const
 {
     auto foundLeft = FindInverse(leftInversion); 
-    auto foundRight = FindInverse(rightInversion);
+    const NewBinaryOperator* foundRight = rightInversion ? FindInverse(rightInversion) : foundLeft;
     inverseLeft = foundLeft;
     inverseRight = foundRight;
     if (foundLeft && inverseLeft->inverseLeft == nullptr)

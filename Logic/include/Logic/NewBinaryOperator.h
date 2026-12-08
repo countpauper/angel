@@ -14,14 +14,14 @@ public:
     Tuple operator()(const Tuple& operands) const override;
     unsigned MinimumOperands() const override;
     void AddOperand(std::string& str, unsigned index, const Expression& operand) const override;
-    static inline const NewBinaryOperator& Find(wchar_t tag) { return static_cast<const NewBinaryOperator&>(NewOperator::Find(tag, false)); }
+    static inline const NewBinaryOperator& Find(wchar_t tag) { return OperatorFactory::Get().FindBinary(tag); }
     const NewUnaryOperator* Unary() const override;
-    bool SetCommutativeInvertible(const wchar_t inversion);
-    bool SetInvertible(const wchar_t leftInversion, const wchar_t rightInversion);
+    bool SetCommutativeInvertible(wchar_t inversion) const;
+    bool SetInvertible(wchar_t leftInversion, wchar_t rightInversion) const;
     FoldOperation InvertLeft(Expression&& lhs, Expression&& rhs) const override; 
     FoldOperation InvertRight(Expression&& lhs, Expression&& rhs) const override; 
 protected:
-    NewBinaryOperator* FindInverse(wchar_t tag) const;
+    const NewBinaryOperator* FindInverse(wchar_t tag) const;
 
     Tuple LeftFoldCommutative(const Tuple& operands) const;
     Tuple LeftFoldNonCommutative(const Tuple& operands) const; 
@@ -30,8 +30,8 @@ protected:
     Tuple RightFoldInvertSubsequent(const Tuple& operands) const; 
 
     const NewUnaryOperator* unary;
-    const NewBinaryOperator* inverseLeft=nullptr;
-    const NewBinaryOperator* inverseRight=nullptr;
+    const mutable NewBinaryOperator* inverseLeft=nullptr;
+    const mutable NewBinaryOperator* inverseRight=nullptr;
     // not used bool associative = false;   // grouping/order of operations does not matter (as long as sequential or commutative)
     bool right_fold = false;    // With >=3 operands, fold (start computing) from right to left
     bool associative = true;

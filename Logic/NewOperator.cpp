@@ -6,6 +6,34 @@
 namespace Angel::Logic
 {
 
+std::pair<NewOperator::Code, const NewOperator*> OperatorFactory::OperatorCode(const NewOperator& op)
+{
+    return std::make_pair(op.op, &op);
+}
+
+OperatorFactory::OperatorFactory() 
+: all{
+    OperatorCode(OperatorFactory::Sum()),
+    OperatorCode(OperatorFactory::Subtract())
+    }
+{
+    Subtract().SetInvertible(L'+', L'-');
+
+} 
+
+static OperatorFactory operatorFactory;
+const OperatorFactory& OperatorFactory::Get()
+{
+    return operatorFactory;
+}
+
+const NewOperator* OperatorFactory::Find(NewOperator::Code code) const
+{
+    auto it = all.find(code);
+    if (it== all.end())
+        return nullptr;
+    return it->second;
+}
 
 std::string UnicodeToUtf8(wchar_t tag)
 {
@@ -136,34 +164,32 @@ bool NewOperator::NeedsBracesAround(const Expression& expression, unsigned index
     return false;
 }
 
-const NewOperator& NewOperator::Find(wchar_t tag, bool unary)
+const NewUnaryOperator& OperatorFactory::FindUnary(wchar_t tag) const
 {
-    if (unary)
-    {
-        auto it = all.find(Code{.sw{.unicode=tag, .operands=1, .postfix=false}});
-        if (it!= all.end())
-            return *it->second;
-        it = all.find(Code{.sw{.unicode=tag, .operands=1, .postfix=true}});
-        if (it!= all.end())
-            return *it->second;
-        throw std::invalid_argument(std::format("Unknown unary operator {}", UnicodeToUtf8(tag) ));
-    } 
-    else 
-    {
-        auto it = all.find(Code{.sw{.unicode=tag, .operands=2, .comparison=false}});
-        if (it!= all.end())
-            return *it->second;
-        it = all.find(Code{.sw{.unicode=tag, .operands=3, .comparison=false}});
-        if (it!= all.end())
-            return *it->second;
-        it = all.find(Code{.sw{.unicode=tag, .operands=2, .comparison=true}});
-        if (it!= all.end())
-            return *it->second;
-        it = all.find(Code{.sw{.unicode=tag, .operands=3, .comparison=true}});
-        if (it!= all.end())
-            return *it->second;   
-        throw std::invalid_argument(std::format("Unknown binary operator {}", UnicodeToUtf8(tag) ));                    
-    }
+    auto op = Find(NewOperator::Code{.sw{.unicode=tag, .operands=1, .postfix=false}});
+    if (op)
+        return dynamic_cast<const NewUnaryOperator&>(*op);
+    op = Find(NewOperator::Code{.sw{.unicode=tag, .operands=1, .postfix=true}});
+    if (op)
+        return dynamic_cast<const NewUnaryOperator&>(*op);
+    throw std::invalid_argument(std::format("Unknown unary operator {}", UnicodeToUtf8(tag) ));
+}
+
+const NewBinaryOperator& OperatorFactory::FindBinary(wchar_t tag) const
+{
+    auto op = Find(NewOperator::Code{.sw{.unicode=tag, .operands=2, .comparison=false}});
+    if (op)
+        return dynamic_cast<const NewBinaryOperator&>(*op);
+    op = Find(NewOperator::Code{.sw{.unicode=tag, .operands=3, .comparison=false}});
+    if (op)
+        return dynamic_cast<const NewBinaryOperator&>(*op);
+    op = Find(NewOperator::Code{.sw{.unicode=tag, .operands=2, .comparison=true}});
+    if (op)
+        return dynamic_cast<const NewBinaryOperator&>(*op);
+    op = Find(NewOperator::Code{.sw{.unicode=tag, .operands=3, .comparison=true}});
+    if (op)
+        return dynamic_cast<const NewBinaryOperator&>(*op);
+    throw std::invalid_argument(std::format("Unknown binary operator {}", UnicodeToUtf8(tag) ));                    
 }
 
 std::ostream& operator<<(std::ostream& os, const NewOperator& op)

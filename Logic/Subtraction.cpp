@@ -15,7 +15,6 @@ public:
         commutative = Commutative::InvertSubsequent;
         precedence = 50; 
         description = "subtract";
-        SetInvertible(L'+', L'-');
     }
     Expression operator()(const Expression& lhs, const Expression& rhs) const override 
     {
@@ -47,10 +46,15 @@ public:
 };
 
 
+const NewBinaryOperator& OperatorFactory::Subtract()
+{
+    static const Logic::Subtract subtract;
+    return subtract;
+}
+
 FoldOperation Subtraction(std::initializer_list<Expression> operands)
 {
-    static const Subtract subtract;
-    return FoldOperation(subtract, operands);
+    return FoldOperation(OperatorFactory::Subtract(), operands);
 }
 
 }

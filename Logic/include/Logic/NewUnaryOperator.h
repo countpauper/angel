@@ -20,10 +20,9 @@ public:
     bool SetInvertible(const wchar_t leftInversion);
     FoldOperation InvertLeft(Expression&& lhs, Expression&& rhs) const override; 
     FoldOperation InvertRight(Expression&& lhs, Expression&& rhs) const override; 
-    static inline const NewUnaryOperator& Find(wchar_t tag) { return static_cast<const NewUnaryOperator&>(NewOperator::Find(tag, true)); }
+    static inline const NewUnaryOperator& Find(wchar_t tag) { return OperatorFactory::Get().FindUnary(tag); }
 protected:
-    NewUnaryOperator* FindInverse(wchar_t tag) const;
-    const NewUnaryOperator* inverse=nullptr;
+    mutable const NewUnaryOperator* inverse=nullptr;
 
 };
 

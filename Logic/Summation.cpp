@@ -42,11 +42,16 @@ public:
     }
 };
 
+const NewBinaryOperator& OperatorFactory::Sum()
+{
+    static const Logic::Sum sum;
+    return sum;
+}
 
 FoldOperation Summation(std::initializer_list<Expression> operands)
 {
-    static const Sum sum;
-    return FoldOperation(sum, operands);
+    return FoldOperation(OperatorFactory::Sum(), operands);
 }
+
 
 }

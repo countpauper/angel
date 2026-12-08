@@ -11,6 +11,8 @@ namespace Angel::Logic
 class Expression;
 class FoldOperation;
 
+class NewOperator;
+
 class NewOperator
 {
 public:
@@ -34,7 +36,6 @@ public:
         const Hypothesis& hypothesis, class Trace& trace) const;
     std::size_t Hash() const;
     virtual void AddOperand(std::string& str, unsigned index, const Expression& operand) const= 0;
-    static const NewOperator& Find(wchar_t tag, bool unary);
     static const NewOperator& none;
 
     virtual FoldOperation InvertLeft(Expression&& lhs, Expression&& rhs) const = 0; 
@@ -43,7 +44,6 @@ protected:
     constexpr NewOperator(const wchar_t tag, uint8_t operands, bool postfix=false, bool comparator=false) :
         op{.sw{tag, operands, postfix, comparator, 0, 0}}
     {
-       all.insert(std::make_pair(op, this));
     }
     void SetRightInvertible(NewOperator& inverse);
     void SetLeftInveritible(NewOperator& inverse);
@@ -63,12 +63,30 @@ protected:
         } sw;
         bool operator<(const Code& other) const { return id < other.id; }
     };
+    friend class OperatorFactory;
     Code op;
     std::string_view description;
     unsigned precedence;
-    static std::map<Code, NewOperator*> all;
 };
 
+
+class NewBinaryOperator;
+class NewUnaryOperator;
+
+class OperatorFactory 
+{
+public:
+    OperatorFactory();
+    static const OperatorFactory& Get();
+    const NewOperator* Find(NewOperator::Code code) const;
+    const NewUnaryOperator& FindUnary(wchar_t tag) const;
+    const NewBinaryOperator& FindBinary(wchar_t tag) const;
+    static const NewBinaryOperator& Sum();
+    static const NewBinaryOperator& Subtract();
+private:
+    std::pair<NewOperator::Code, const NewOperator*> OperatorCode(const NewOperator& op);
+    std::map<NewOperator::Code, const NewOperator*> all;
+};
 
 std::string UnicodeToUtf8(wchar_t tag);
 

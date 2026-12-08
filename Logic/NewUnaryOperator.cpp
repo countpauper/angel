@@ -4,8 +4,6 @@
 namespace Angel::Logic
 {
 
-std::map<NewOperator::Code, NewOperator*> NewOperator::all;
-
 NewUnaryOperator::NewUnaryOperator(wchar_t c) 
     : NewOperator(c, 1) 
 {
@@ -54,23 +52,12 @@ void NewUnaryOperator::SelfInvertible()
     inverse = this;
 }
 
-NewUnaryOperator* NewUnaryOperator::FindInverse(wchar_t tag) const
-{
-    auto inv_op=all.find(Code{.sw{tag, 1, IsPostfix(), IsComparator(), 0, 0}});    
-    if (inv_op==all.end())
-        inv_op=all.find(Code{.sw{tag, 1, !IsPostfix(), IsComparator(), 0, 0}});    
-    if (inv_op==all.end())
-        return nullptr;
-    return static_cast<NewUnaryOperator*>(inv_op->second);
-}
 
 bool NewUnaryOperator::SetInvertible(wchar_t inversion)
 {
-    auto foundInverse = FindInverse(inversion);
-    if (!foundInverse) 
-        return false;
-    inverse = foundInverse;
-    foundInverse->inverse = this;
+    const auto& foundInverse = Find(inversion);
+    inverse = &foundInverse;
+    foundInverse.inverse = this;
     return true;
 }
 
