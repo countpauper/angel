@@ -5,7 +5,7 @@
 namespace Angel::Logic
 {
 
-class NewBinaryOperator : public NewOperator 
+class NewBinaryOperator: public NewOperator 
 {
 public:
     NewBinaryOperator(wchar_t code, bool multiary=false);
@@ -22,11 +22,26 @@ public:
     FoldOperation InvertRight(Expression&& lhs, Expression&& rhs) const override; 
 protected:
     NewBinaryOperator* FindInverse(wchar_t tag) const;
-    
+
+    Tuple LeftFoldCommutative(const Tuple& operands) const;
+    Tuple LeftFoldNonCommutative(const Tuple& operands) const; 
+    Tuple RightFoldNonCommutative(const Tuple& operands) const; 
+    Tuple LeftFoldInvertSubsequent(const Tuple& operands) const;
+    Tuple RightFoldInvertSubsequent(const Tuple& operands) const; 
+
     const NewUnaryOperator* unary;
     const NewBinaryOperator* inverseLeft=nullptr;
     const NewBinaryOperator* inverseRight=nullptr;
-    bool right_associative = false;
+    // not used bool associative = false;   // grouping/order of operations does not matter (as long as sequential or commutative)
+    bool right_fold = false;    // With >=3 operands, fold (start computing) from right to left
+    bool associative = true;
+    enum class Commutative
+    {
+        No=0,   // not commutative. order of operands can't be changed
+        Yes,    // All operands can be swapped
+        InvertSubsequent // commutative for multiary, by inverting the operator for operands after the first 
+    };
+    Commutative commutative = Commutative::No;   // order of operations doesn't matter. operations can be done in any order 
     const Expression* identity;
     const Expression* absorb;
 };

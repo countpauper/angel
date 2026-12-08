@@ -12,6 +12,7 @@ public:
     {
         static const Expression _identity{Integer(0)};
         identity = &_identity;
+        commutative = Commutative::InvertSubsequent;
         precedence = 50; 
         description = "subtract";
         SetInvertible(L'+', L'-');

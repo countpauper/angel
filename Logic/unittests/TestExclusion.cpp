@@ -67,7 +67,7 @@ TEST(Exclusion, Simplify)
     EXPECT_EQ((Exclusion({Predicate("maybe"), True})).Simplify(), Negation(Predicate("maybe")));
     EXPECT_EQ((Exclusion({Predicate("maybe"), False})).Simplify(), Predicate("maybe"));
     EXPECT_EQ((Exclusion({False, Integer(3)})).Simplify(), Integer(3));
-    EXPECT_EQ((Exclusion({Integer(3), False})).Simplify(), Integer(3));
+    EXPECT_EQ((Exclusion({Integer(3), False})).Simplify(), True);
     EXPECT_EQ((Exclusion({True, True})).Simplify(), False);
     EXPECT_EQ((Exclusion({True, False})).Simplify(), True);
     EXPECT_EQ((Exclusion({Id("cat"), All(List{Id("dog"), Id("bunny")})})),

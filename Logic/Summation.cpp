@@ -11,6 +11,7 @@ public:
     {
         static const Expression _identity{Integer(0)};
         identity = &_identity;
+        commutative = Commutative::Yes;
         precedence = 50; 
         description = "add";
         SetCommutativeInvertible(L'-');

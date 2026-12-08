@@ -12,59 +12,112 @@ NewBinaryOperator::NewBinaryOperator(wchar_t code, bool multiary)
 
 NewBinaryOperator::~NewBinaryOperator() = default;
 
+Tuple NewBinaryOperator::LeftFoldCommutative(const Tuple& operands) const 
+{
+    Tuple result;
+    auto lhs = result.begin();
+    Expression constant;
+
+    for(const auto &rhs: operands)
+    {
+        if (rhs.IsConstant())
+        {
+            if (constant) 
+            {
+                constant = (*this)(constant, rhs);
+            }
+            else 
+            {
+                constant = rhs;
+            }
+            if (identity && *identity == constant)
+            {
+                constant = Expression();
+            }
+            if (absorb && *absorb == constant)
+            {
+                return Tuple({constant});
+            }
+        }
+        else 
+        {
+            result.Add(std::move(Expression(rhs)));
+        }
+    }
+    if (constant) 
+        result.Add(std::move(constant));
+    else if (result.empty() && identity)
+        result.Add(std::move(Expression(*identity)));
+
+    return result;
+}
+
+Tuple NewBinaryOperator::LeftFoldNonCommutative(const Tuple& operands) const 
+{
+    assert(false);  // Not implemented
+    return operands;
+}
+
+Tuple NewBinaryOperator::RightFoldNonCommutative(const Tuple& operands) const 
+{
+    assert(false);  // Not implemented
+    return operands;
+}
+
+Tuple NewBinaryOperator::LeftFoldInvertSubsequent(const Tuple& operands) const 
+{
+    assert(false);  // Not implemented
+    return operands;
+}
+
+Tuple NewBinaryOperator::RightFoldInvertSubsequent(const Tuple& operands) const 
+{
+    assert(false);  // Not implemented
+    return operands;
+}
+
+
 
 Tuple NewBinaryOperator::operator()(const Tuple& operands) const
 {
-    if ((operands.size()==1) && (unary))
+    if (operands.size()==1)
     {
-        return (*unary)(operands);
+        if (unary)
+            return (*unary)(operands);
+        else 
+            return operands;
     }
-    Expression constant;
-    Tuple result;
-    if (right_associative) 
-        result = Tuple(std::ranges::reverse_view(operands));
-    else
-        result = operands;
 
-    auto it = result.begin();
-    while(it!=result.end())
+
+    // TODO instead of this complexity, consider if there is a class hierarchy that can deal with this
+    if (commutative == Commutative::Yes) 
     {
-        if (it->IsConstant())
+        assert(associative);    // if commutative and associative, left or right fold doesn't matter
+        return LeftFoldCommutative(operands);
+    } 
+    else if (commutative == Commutative::No)
+    {
+        if (right_fold)
+            return RightFoldNonCommutative(operands);
+        else 
+            return LeftFoldNonCommutative(operands);
+    }
+    else if (commutative == Commutative::InvertSubsequent) 
+    {
+        if (right_fold)
         {
-            if (absorb)
-            {
-                if (*it == *absorb)
-                    return Tuple{*absorb};
-            }
-            if (identity) 
-            {
-                if (*it == *identity)
-                {
-                    it = result.erase(it);
-                    continue;
-                }
-            }
-            if (constant)
-                if (right_associative)
-                    constant = (*this)(*it, constant);
-                else 
-                    constant = (*this)(constant, *it);
-            else
-                constant = *it;
-            it = result.erase(it);
+            return RightFoldInvertSubsequent(operands);
         }
         else 
-            ++it;
+        {
+            return LeftFoldInvertSubsequent(operands);
+        }
     }
-    if (constant) 
+    else 
     {
-        result.AddAt(result.cbegin(), std::move(constant));
+        assert(false); // unimplemented type
+        return operands;
     }
-    if (identity && result.empty())
-    {
-        return Tuple{*identity};
-    }
-    return result;
 }
 
 unsigned NewBinaryOperator::MinimumOperands() const 
@@ -80,7 +133,6 @@ unsigned NewBinaryOperator::MinimumOperands() const
 void NewBinaryOperator::AddOperand(std::string& str, unsigned index, const Expression& operand) const
 {
     bool first = index==0;
-
     if (!first)
         str += UnicodeToUtf8(op.sw.unicode);
     

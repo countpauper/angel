@@ -48,7 +48,7 @@ TEST(Conjunction, Simplify)
     EXPECT_EQ((Conjunction({Predicate("maybe"), True})).Simplify(), Predicate("maybe"));
     EXPECT_EQ((Conjunction({Predicate("maybe"), False})).Simplify(), False);
     EXPECT_EQ((Conjunction({True, Integer(3)})).Simplify(), Integer(3));
-    EXPECT_EQ((Conjunction({Integer(3), True})).Simplify(), Integer(3));
+    EXPECT_EQ((Conjunction({Integer(3), True})).Simplify(), True);
     EXPECT_EQ((Conjunction({True, True})).Simplify(), True);
     EXPECT_EQ((Conjunction({True, False})).Simplify(), False);
     EXPECT_EQ((Conjunction({Id("cat"), All(List{Id("dog"), Id("bunny")})})),

@@ -13,19 +13,25 @@ public:
         static const Expression _absorb{True};
         identity = &_identity;
         absorb = &_absorb;
+        commutative = Commutative::Yes;
         precedence = 20;
         description = "or";
+
     }
 
     Expression operator()(const Expression& lhs, const Expression& rhs) const override
     {
         if (const auto* container = lhs.GetIf<Container>())
             return *container | rhs.Get<Container>();
-        if (rhs == False)
-            return lhs;
+        if (rhs == True)
+            return True;
         if (lhs == False)
             return rhs;
-        return lhs.Get<Boolean>() | rhs;
+        if (const auto boolean = lhs.TryCast<Boolean>())
+            return *boolean | rhs;
+        if (rhs == False)
+            return lhs;
+        return Disjunction({lhs, rhs});
     }
 
     Expression Infer(const FoldOperation& operation, const Knowledge& knowledge,

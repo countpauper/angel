@@ -13,6 +13,7 @@ public:
         identity = &_identity;
         static const Expression _absorb{Integer(0)};
         absorb = &_absorb;
+        commutative = Commutative::Yes;
         precedence = 60; 
         description = "multiply";
         SetCommutativeInvertible(L'÷');

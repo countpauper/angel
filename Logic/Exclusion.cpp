@@ -12,6 +12,7 @@ public:
         static const Expression _identity{False};
         identity = &_identity;
         absorb = nullptr;
+        commutative = Commutative::Yes;
         precedence = 20;
         description = "xor";
     }
@@ -27,6 +28,8 @@ public:
         return Exclusion({lhs, rhs});
     }
 
+
+    
     Expression Infer(const FoldOperation& operation, const Knowledge& knowledge,
         const Hypothesis& hypothesis, Trace& trace) const override
     {

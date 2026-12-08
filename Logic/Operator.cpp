@@ -34,11 +34,15 @@ static constexpr Definition opdef[]{
     {Order(L'='),           10, "",   "equal"},
     {Order(L'≠'),           10, "!=", "not equal"},
     {Order(L'>'),           10, "",   "greater"},
-    {Order(L'<'),           10, "",   "lesser"},
+{Order(L'<'),           10, "",   "lesser"},
     {Order(L'≥'),           10, ">=", "greater or equal"},
     {Order(L'≤'),           10, "<=", "lesser or equal"},
-    {Comparator(L'∈'),      10, "@",  "element of"},    // TODO Element although it is a lot like item
-    {Comparator(L'⊆'),      10, "@@", "subset"},        // TODO basically alias for and(*A ∈ B)
+    {Comparator(L'∈'),      10, "@",  "element of"},
+    {Comparator(L'∉'),      10, "!@",  "not element of"},
+    {Comparator(L'⊆'),      10, "!@@", "subset"},
+    {Comparator(L'⊈'),      10, "!@@", "not subset"},
+    {Comparator(L'⊇'),      10, "",    "superset"},
+    {Comparator(L'⊉'),      10, "",    "not superset"},
     {MultiOperator(L'⊕'),  20, "^",   "xor"},
     {MultiOperator(L'∨'),   20, "|",   "or"},
     {MultiOperator(L'∧'),   30, "&",   "and"},
@@ -84,7 +88,7 @@ static const Definition& FindDefinition(uint32_t id)
     }
     return opdef[i];
 }
-static std::wstring_convert<std::codecvt_utf8_utf16<wchar_t>, wchar_t> wchar_conv;
+
 
 uint32_t Operator::FindId(const std::string_view tag, unsigned operands)
 {
@@ -123,8 +127,12 @@ const std::string_view Operator::Description() const
 
 Operator::operator std::string() const
 {
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wdeprecated-declarations"
+    static std::wstring_convert<std::codecvt_utf8_utf16<wchar_t>, wchar_t> wchar_conv;
     wchar_t wstr[2] { op.sw.unicode, 0};
     return wchar_conv.to_bytes(wstr);
+#pragma GCC diagnostic pop
 }
 
 unsigned Operator::Precedence() const

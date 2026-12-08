@@ -66,10 +66,10 @@ public:
     {
         static NaturalLog _ln;
         unary = &_ln;
+        commutative = Commutative::No;
         precedence = 70; 
         description = "logarithm";
         SetInvertible(L'↑', L'↓');
-        right_associative = true;
     }
     Expression operator()(const Expression& lhs, const Expression& rhs) const override 
     {

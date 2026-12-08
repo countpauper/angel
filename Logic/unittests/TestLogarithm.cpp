@@ -22,7 +22,7 @@ TEST(Logarithm, Logarithms)
     EXPECT_EQ(k.Infer(Logarithm({Integer(2), Integer(8)})), Integer(3));
     // TODO complex EXPECT_EQ(k.Infer(Logarithm({Integer(2), Integer(-3)})), Integer(-1));
     EXPECT_EQ(k.Infer(Logarithm({Integer(2), True})), Integer(0));
-    // NB logarithm operands are right associative so 2↓(3↓81) = 2↓4 = 2  
+    // NB logarithm operands are right-fold so 2↓(3↓81) = 2↓4 = 2  
     EXPECT_EQ(k.Infer(Logarithm({Integer(2), Integer(3), Integer(81)})), Integer(2));
 }
 

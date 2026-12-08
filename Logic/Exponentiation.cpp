@@ -53,7 +53,7 @@ bool AddSpecialExponent(std::string& str, unsigned index, const Expression& expo
 class Exp : public NewUnaryOperator
 {
 public:
-    Exp() : NewUnaryOperator(L'↑')
+Exp() : NewUnaryOperator(L'↑')
     {
         precedence = 71; 
         description = "exponent";
@@ -113,11 +113,11 @@ public:
         identity = &_identity;
         static const Exp _exp;
         unary = &_exp;
+        commutative = Commutative::No;
         precedence = 70; 
         description = "power";
         
         SetInvertible(L'↓', L'↑');
-        right_associative = true;
     }
     Expression operator()(const Expression& lhs, const Expression& rhs) const override 
     {

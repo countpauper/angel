@@ -13,6 +13,7 @@ public:
         static const Expression _absorb{False};
         identity = &_identity;
         absorb = &_absorb;
+        commutative = Commutative::Yes;
         precedence = 30;
         description = "and";
     }
@@ -21,10 +22,14 @@ public:
     {
         if (const auto* container = lhs.GetIf<Container>())
             return *container & rhs.Get<Container>();
-        if (const auto* boolean = lhs.GetIf<Boolean>())
+        if (rhs == False)
+            return False;
+        if (lhs == True)
+            return rhs;
+        if (const auto boolean = lhs.TryCast<Boolean>())
             return *boolean & rhs;
         if (rhs == True)
-            return True;
+            return lhs;
         return Conjunction({lhs, rhs});
     }
 
