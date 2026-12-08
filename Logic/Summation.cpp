@@ -1,17 +1,17 @@
 #include "Logic/Summation.h"
 #include "Logic/Expression.h"
+#include "Logic/Internal/FoldStrategies.h"
 
 namespace Angel::Logic
 {
 
-class Sum : public NewBinaryOperator
+class Sum : public CommutativeLeft
 {
 public:
-    Sum() : NewBinaryOperator(L'+', true)
+    Sum() : CommutativeLeft(L'+', true)
     {
         static const Expression _identity{Integer(0)};
         identity = &_identity;
-        commutative = Commutative::Yes;
         precedence = 50; 
         description = "add";
     }

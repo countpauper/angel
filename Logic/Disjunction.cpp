@@ -1,19 +1,19 @@
 #include "Logic/Disjunction.h"
 #include "Logic/Expression.h"
+#include "Logic/Internal/FoldStrategies.h"
 
 namespace Angel::Logic
 {
 
-class Or : public NewBinaryOperator
+class Or : public CommutativeLeft
 {
 public:
-    Or() : NewBinaryOperator(L'∨', true)
+    Or() : CommutativeLeft(L'∨', true)
     {
         static const Expression _identity{False};
         static const Expression _absorb{True};
         identity = &_identity;
         absorb = &_absorb;
-        commutative = Commutative::Yes;
         precedence = 20;
         description = "or";
 

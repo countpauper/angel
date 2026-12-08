@@ -1,19 +1,19 @@
 #include "Logic/Multiplication.h"
 #include "Logic/Expression.h"
+#include "Logic/Internal/FoldStrategies.h"
 
 namespace Angel::Logic
 {
 
-class Multiply : public NewBinaryOperator
+class Multiply : public CommutativeLeft
 {
 public:
-    Multiply() : NewBinaryOperator(L'⋅', true)
+    Multiply() : CommutativeLeft(L'⋅', true)
     {
         static const Expression _identity{Integer(1)};
         identity = &_identity;
         static const Expression _absorb{Integer(0)};
         absorb = &_absorb;
-        commutative = Commutative::Yes;
         precedence = 60; 
         description = "multiply";
     }

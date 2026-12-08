@@ -23,12 +23,6 @@ TEST(Exponentiation, Exponentiations)
     EXPECT_EQ(k.Infer(Exponentiation({Integer(2), Integer(-3)})), Real(1.0/8.0));
     EXPECT_DOUBLE_EQ(double(k.Infer(Exponentiation({Integer(-256), Integer(11)})).Get<Real>()), -3.09485009821345e26);
     EXPECT_EQ(k.Infer(Exponentiation({True, Integer(2)})), Integer(1));
-    // TODO: identities are not that simple. For multiplication (0) if any operator is the identity then the result is 
-    // for exponentiation is not commutative. If the left hand side of the operation is identity (1) then the right hand (chain) no longer matters
-    // at the same time exponentation is right associative so it starts from the back and a bunch of operations are done only to find out they were wasted and it's 1
-    // so: 
-    // 1) at the transitive property to operators and base the identity on that. If it is then just return the identit, if it isn't look at the associative 
-    // 2) for NOT transitive and right associative, scan forwards first and if it's found, truncate the list (or anyway scan backwards)
     EXPECT_EQ(k.Infer(Exponentiation({Integer(3), Integer(2), Integer(1), Integer(2)})), Integer(9));
     EXPECT_EQ(k.Infer(Exponentiation({Integer(2), Exponentiation({Integer(2), Integer(2)})})), Integer(16));
 }

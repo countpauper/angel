@@ -1,5 +1,7 @@
 #include "Logic/Logarithm.h"
 #include "Logic/Expression.h"
+#include "Logic/Internal/FoldStrategies.h"
+
 #include <cmath>
 #include <bit>
 
@@ -66,13 +68,12 @@ const NewUnaryOperator& OperatorFactory::NaturalLog()
 }
 
 
-class Log : public NewBinaryOperator
+class Log : public NonCommutativeRight
 {
 public:
-    Log() : NewBinaryOperator(L'↓', true)
+    Log() : NonCommutativeRight(L'↓', true)
     {
         unary = &OperatorFactory::NaturalLog();
-        commutative = Commutative::No;
         precedence = 70; 
         description = "logarithm";
     }

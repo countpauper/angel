@@ -1,5 +1,6 @@
 #include "Logic/Exponentiation.h"
 #include "Logic/Expression.h"
+#include "Logic/Internal/FoldStrategies.h"
 #include <cmath>
 
 namespace Angel::Logic
@@ -109,15 +110,14 @@ const NewUnaryOperator& OperatorFactory::Exp()
     return op;
 }
 
-class Power : public NewBinaryOperator
+class Power : public NonCommutativeRight
 {
 public:
-    Power() : NewBinaryOperator(L'↑', true)
+    Power() : NonCommutativeRight(L'↑', true)
     {
         static const Expression _identity{Integer(1)};
         identity = &_identity;
         unary = &OperatorFactory::Exp();
-        commutative = Commutative::No;
         precedence = 70; 
         description = "power";
     }

@@ -1,20 +1,18 @@
 #include "Logic/Division.h"
 #include "Logic/Expression.h"
+#include "Logic/Internal/FoldStrategies.h"
 
 namespace Angel::Logic
 {
 
-class Divide : public NewBinaryOperator
+class Divide : public InvertSubsequentLeft
 {
 public:
-    Divide() : NewBinaryOperator(L'÷', true)
+    Divide() : InvertSubsequentLeft(L'÷', true)
     {
         static const Expression _identity{Integer(1)};
         identity = &_identity;
-        // TODO 0 is left absorbing 
         precedence = 60; 
-        commutative = Commutative::InvertSubsequent;
-        // commutative = false;        description = "divide";
     }
     Expression operator()(const Expression& lhs, const Expression& rhs) const override 
     {

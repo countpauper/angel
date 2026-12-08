@@ -4,15 +4,14 @@
 namespace Angel::Logic
 {
 
-class Xor : public NewBinaryOperator
+class Xor : public CommutativeLeft
 {
 public:
-    Xor() : NewBinaryOperator(L'⊕', true)
+    Xor() : CommutativeLeft(L'⊕', true)
     {
         static const Expression _identity{False};
         identity = &_identity;
         absorb = nullptr;
-        commutative = Commutative::Yes;
         precedence = 20;
         description = "xor";
     }

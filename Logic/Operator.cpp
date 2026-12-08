@@ -58,9 +58,9 @@ static constexpr Definition opdef[]{
     {PrefixOperator(L'√'),  75, "",   "square root"},
     {PostfixOperator(L'²'), 80, "",   "squared"},
     {PostfixOperator(L'³'), 80, "",   "cubed"},
- //   {PostfixOperator(L'!'), 85, "",   "factorial"}, // TODO 
+    {PostfixOperator(L'!'), 85, "",   "factorial"},
     {PrefixOperator(L'∀'),  90, "*",  "all of"},
-    {PrefixOperator(L'∃'),  90, "@",  "any of"},    // TODO Any
+    {PrefixOperator(L'∃'),  90, "@",  "any of"},    
     {BinaryOperator(L'.'),  95, "",   "item"},
     {PrefixOperator(L'$'), 100, "",   "value of"},
     {Operator(),             0, "",   "none"} // 0 terminated

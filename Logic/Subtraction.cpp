@@ -1,18 +1,18 @@
 #include "Logic/Summation.h"
 #include "Logic/Expression.h"
+#include "Logic/Internal/FoldStrategies.h"
 
 namespace Angel::Logic
 {
 
-class Subtract : public NewBinaryOperator
+class Subtract : public InvertSubsequentLeft
 {
 
 public:
-    Subtract() : NewBinaryOperator(L'-', true)
+    Subtract() : InvertSubsequentLeft(L'-', true)
     {
         static const Expression _identity{Integer(0)};
         identity = &_identity;
-        commutative = Commutative::InvertSubsequent;
         precedence = 50; 
         description = "subtract";
     }

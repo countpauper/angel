@@ -12,111 +12,6 @@ NewBinaryOperator::NewBinaryOperator(wchar_t code, bool multiary)
 
 NewBinaryOperator::~NewBinaryOperator() = default;
 
-Tuple NewBinaryOperator::LeftFoldCommutative(const Tuple& operands) const 
-{
-    Tuple result;
-    Expression constant;
-    for(const auto &rhs: operands)
-    {
-        if (rhs.IsConstant())
-        {
-            if (constant) 
-            {
-                constant = (*this)(constant, rhs);
-            }
-            else 
-            {
-                constant = rhs;
-            }
-
-            if (absorb && *absorb == constant)
-            {
-                return Tuple({constant});
-            }
-            if (!result.empty() && identity && *identity == constant)
-            {
-                constant = Expression();
-            }
-        }
-        else 
-        {
-            result.Add(std::move(Expression(rhs)));
-        }
-    }
-    if (constant) 
-        result.Add(std::move(constant));
-    else if (result.empty() && identity)
-        result.Add(std::move(Expression(*identity)));
-
-    return result;
-}
-
-Tuple NewBinaryOperator::LeftFoldNonCommutative(const Tuple& operands) const 
-{
-    assert(false);  // Not implemented
-    return operands;
-}
-
-Tuple NewBinaryOperator::RightFoldNonCommutative(const Tuple& operands) const 
-{
-    assert(false);  // Not implemented
-    return operands;
-}
-
-Tuple NewBinaryOperator::LeftFoldInvertSubsequent(const Tuple& operands) const 
-{
-    assert(inverseLeft);    // LeftFoldInvert must have an inverse operator
-
-    Tuple result;
-    Expression constant;
-    for(const auto &rhs: operands)
-    {
-        if (rhs.IsConstant())
-        {
-            if (constant) 
-            {
-                if (result.empty())
-                    constant = (*this)(constant, rhs);
-                else 
-                    constant = (*inverseLeft)(constant, rhs);
-            }
-            else 
-            {
-                constant = rhs;
-            }
-
-            if (absorb && *absorb == constant)
-            {
-                return Tuple({constant});
-            }
-            if (identity && *identity == constant)
-            {
-                constant = Expression();
-            }
-        }
-        else 
-        {
-            if (constant)
-                result.Add(std::move(constant));
-            result.Add(Expression(rhs));
-        }
-    }
-    if (constant) 
-        result.Add(std::move(constant));
-    else if (result.empty() && identity)
-        result.Add(std::move(Expression(*identity)));
-
-    return result;
-}
-
-Tuple NewBinaryOperator::RightFoldInvertSubsequent(const Tuple& operands) const 
-{
-    assert(false);  // Not implemented
-    return operands;
-}
-
-
-
 Tuple NewBinaryOperator::operator()(const Tuple& operands) const
 {
     if (operands.size()==1)
@@ -127,35 +22,7 @@ Tuple NewBinaryOperator::operator()(const Tuple& operands) const
             return operands;
     }
 
-    // TODO instead of this complexity, consider if there is a class hierarchy that can deal with this
-    if (commutative == Commutative::Yes) 
-    {
-        assert(associative);    // if commutative and associative, left or right fold doesn't matter
-        return LeftFoldCommutative(operands);
-    } 
-    else if (commutative == Commutative::No)
-    {
-        if (right_fold)
-            return RightFoldNonCommutative(operands);
-        else 
-            return LeftFoldNonCommutative(operands);
-    }
-    else if (commutative == Commutative::InvertSubsequent) 
-    {
-        if (right_fold)
-        {
-            return RightFoldInvertSubsequent(operands);
-        }
-        else 
-        {
-            return LeftFoldInvertSubsequent(operands);
-        }
-    }
-    else 
-    {
-        assert(false); // unimplemented type
-        return operands;
-    }
+    return Fold(operands);
 }
 
 unsigned NewBinaryOperator::MinimumOperands() const 
