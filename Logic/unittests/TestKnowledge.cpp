@@ -61,10 +61,10 @@ TEST(Knowledge, MatchVariables)
     EXPECT_EQ(k.Knows(Predicate("fuzzy", {All("args")})),
         (Bag{
             Association(Predicate("cat", {Variable("X")}), 
-                        Equal{Variable("args"), List{Variable("X")}})
+                        Equation({Variable("args"), List{Variable("X")}}))
         }));    
     EXPECT_EQ(k.Matches(Predicate("fuzzy",{Id("ginny")})).front(), 
-        (Association(Predicate("cat", {Variable("X")}), Equal{Id("ginny"), Variable("X")})));
+        (Association(Predicate("cat", {Variable("X")}), Equation({Id("ginny"), Variable("X")}))));
 }
 
 TEST(Knowledge, MultipleMatches)
@@ -75,12 +75,12 @@ TEST(Knowledge, MultipleMatches)
     
     EXPECT_EQ(k.Knows(Predicate("cat", {All("args")})),
         (Bag{
-            Association(True, Equal{Variable("args"), List{Id("gizmo")}}),
-            Association(True, Equal{Variable("args"), List{Id("ginny")}})
+            Association(True, Equation({Variable("args"), List{Id("gizmo")}})),
+            Association(True, Equation({Variable("args"), List{Id("ginny")}}))
         }));
     EXPECT_EQ(k.Matches(Predicate("cat",{Variable("X")})),
-        (Bag{Association(True, Equal{Variable("X"), Id("gizmo")}),
-            Association(True, Equal{Variable("X"), Id("ginny")})}));
+        (Bag{Association(True, Equation({Variable("X"), Id("gizmo")})),
+            Association(True, Equation({Variable("X"), Id("ginny")}))}));
 
     
 }

@@ -46,7 +46,7 @@ Item Item::Substitute(const Hypothesis& hypothesis) const
 Expression Item::Matches(const Expression& expression, const Hypothesis& hypothesis) const
 {
     Item substituted = Substitute(hypothesis);
-    return Equal{std::move(substituted), Expression(expression)};
+    return Equation({std::move(substituted), Expression(expression)});
 }
 
 

@@ -24,7 +24,7 @@ Expression Association::Simplify() const
 {
     auto lhSimple = lhs->Simplify();
     auto rhSimple = rhs->Simplify();
-    if (rhSimple.GetOperator().IsComparator() && rhSimple.size()==1)
+    if (rhSimple.IsComparison() && rhSimple.size()==1)
     {
         rhSimple = rhSimple.Matches(lhSimple, {}).Simplify();
     }

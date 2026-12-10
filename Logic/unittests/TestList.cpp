@@ -51,21 +51,21 @@ TEST(List, Simplify)
 
 TEST(List, Substitute)
 {
-	EXPECT_EQ((List{True, Variable("I")}).Substitute(Hypothesis{Equal{Variable("I"), Integer(3)}}),
+	EXPECT_EQ((List{True, Variable("I")}).Substitute(Hypothesis{Equation({Variable("I"), Integer(3)})}),
 		(List{True, Integer(3)}));
 }
 
 TEST(List, SubstiteAll)
 {
 	EXPECT_EQ((List{True, All("T")}).Substitute(Hypothesis{
-		Equal{Variable("T"), List{Integer(2), Id("three")}}}),
+		Equation({Variable("T"), List{Integer(2), Id("three")}})}),
 		(List{True, Integer(2), Id("three")}));
 }
 
 TEST(List, SubstiteAllFiltered)
 {
 	List original{Integer(0), Association(All("T"), LesserEqual{Integer(2)})};
-	Hypothesis substitution{Equal{Variable("T"), List{True, Integer(2), Integer(3)}}};
+	Hypothesis substitution{Equation({Variable("T"), List{True, Integer(2), Integer(3)}})};
 	EXPECT_EQ(original.Substitute(substitution).Simplify(),
 		(List{Integer(0), True, Integer(2)}));
 }
@@ -82,11 +82,11 @@ TEST(List, Matches)
 TEST(List, MatchesVariable)
 {
 	EXPECT_EQ((List{Integer(2),Integer(3)}).Matches(List{Variable("X"), Integer(3)}, {}).Simplify(), 
-		(Equal{Variable("X"), Integer(2)}));	
+		(Equation({Variable("X"), Integer(2)})));	
 	EXPECT_EQ((List{All("L")}).Matches(List{True, Id("ginny")}, {}).Simplify(), 
-		(Equal{List{True, Id("ginny")}, Variable("L")}));	
+		(Equation({Variable("L"), List{True, Id("ginny")}})));	
 	EXPECT_EQ((List{Integer(0),All("L")}).Matches(List{Integer(0), False}, {}).Simplify(), 
-		(Equal{List{False}, Variable("L")}));	
+		(Equation({Variable("L"), List{False}})));	
 }
 TEST(List, Infer)
 {

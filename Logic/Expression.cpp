@@ -20,26 +20,21 @@ Expression& Expression::operator=(const Expression& e)
     return *this;
 }
 
-Operator Expression::GetOperator() const
-{
-    return std::visit(overloaded_visit{
-        [](const Operation& operation) -> Operator 
-        {
-            return operation.GetOperator();
-        },
-        [](const Ordering& ordering) -> Operator 
-        {
-            return ordering.GetOrder();
-        },        
-        [this](const auto& obj)
-        {
-            return Operator();
-        }}, *this);   
-}
-
 bool Expression::IsComparison() const 
 {
-    return Is<Ordering>();
+    return std::visit(overloaded_visit{
+        [](const OldOrdering& ordering) -> bool 
+        {
+            return true;
+        },        
+        [](const FoldOperation& fold) -> bool
+        {
+            return fold.GetOperator().IsComparator();
+        },
+        [this](const auto& obj)
+        {
+            return false;
+        }}, *this);   
 }
 
 std::size_t Expression::size() const
@@ -53,7 +48,7 @@ std::size_t Expression::size() const
         {
             return operation.size();
         },  
-        [this](const Ordering& ordering)
+        [this](const OldOrdering& ordering)
         {
             return ordering.size();
         },                     
@@ -247,7 +242,7 @@ std::string Expression::Summary() const
         {
             return operation.Summary(); 
         },
-        [](const Ordering& ordering) -> std::string 
+        [](const OldOrdering& ordering) -> std::string 
         {
             return ordering.Summary();
         },          

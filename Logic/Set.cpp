@@ -215,9 +215,9 @@ Expression Set::MakeHypothesis(const Set& constants, bool reversed) const
         return Boolean(constants.empty());
     if (size()>1)
         if (reversed)
-            return Equal{constants, *this};
+            return Equation({constants, *this});
         else
-            return Equal{*this, constants};
+            return Equation({*this, constants});
     assert(items.begin()->second == True);
     const auto& var = items.begin()->first;
     if (const auto* singleVar = var.GetIf<Variable>()) 
@@ -226,18 +226,18 @@ Expression Set::MakeHypothesis(const Set& constants, bool reversed) const
             return False;  // too many
         else 
             if (reversed)
-                return Equal{*constants.begin(), var};
+                return Equation({*constants.begin(), var});
             else 
-                return Equal{var, *constants.begin()};
+                return Equation({var, *constants.begin()});
     }
     else if (const auto* all = var.GetIf<All>())
     {
         if (auto allVar = all->GetVariable())
         {
             if (reversed)
-                return Equal{constants, *allVar};
+                return Equation({constants, *allVar});
             else 
-                return Equal{*allVar, constants};
+                return Equation({*allVar, constants});
         }
     }
     assert(false); // MakeHypothesis should only be called on a set of variable expressions

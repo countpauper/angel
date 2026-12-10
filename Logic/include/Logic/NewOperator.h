@@ -19,6 +19,7 @@ public:
     virtual ~NewOperator() = default;
     operator std::string() const;
     bool operator==(const NewOperator& o) const;
+    inline bool operator!=(const NewOperator& rhs) const { return !(*this == rhs); }
     operator bool() const;
     std::string_view Description() const;
     bool NeedsBracesAround(const Expression& expresison, unsigned index) const;

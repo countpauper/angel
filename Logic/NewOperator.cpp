@@ -59,11 +59,6 @@ NewOperator::operator std::string() const
     return UnicodeToUtf8(op.sw.unicode);
 }
 
-bool NewOperator::operator==(const NewOperator& o) const
-{
-    return op.id == o.op.id;
-}
-
 NewOperator::operator bool() const
 {
     return op.id!=0;
@@ -74,6 +69,10 @@ std::size_t NewOperator::Hash() const
     return op.id;
 }
 
+bool NewOperator::operator==(const NewOperator& rhs) const
+{
+    return (op.id == rhs.op.id);
+}
 
 bool NewOperator::IsUnary() const
 {

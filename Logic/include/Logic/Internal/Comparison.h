@@ -28,7 +28,7 @@ public:
     bool operator==(const Comparison<T>& rhs) const { return FlatTuple<T>::operator==(rhs); }
     bool HasLeftAssumption() const;
     static std::string OperandToString(const Expression& e, unsigned index);    
-    using Pariant = class Ordering;
+    using Pariant = class OldOrdering;
 };
 
 

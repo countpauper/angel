@@ -47,13 +47,13 @@ TEST(Association, Simplify)
 TEST(Association, SimplifyComparison)
 {
 	EXPECT_EQ(Association(Variable("X"), Lesser{Integer(0)}).Simplify(), Association(Variable("X"), Lesser{Variable("X"), Integer(0)}));
-	EXPECT_EQ(Association(Integer(3), Equal{Integer(3)}).Simplify(), Association(Integer(3), True));
+	EXPECT_EQ(Association(Integer(3), Equation({Integer(3)})).Simplify(), Association(Integer(3), True));
 }
 
 
 TEST(Association, Substitute)
 {
-	EXPECT_EQ(Association(Predicate("ginny"), Variable("C")).Substitute(Hypothesis{Equal{Variable("C"), Id("gizmo")}}),
+	EXPECT_EQ(Association(Predicate("ginny"), Variable("C")).Substitute(Hypothesis{Equation({Variable("C"), Id("gizmo")})}),
 		Association(Predicate("ginny"), Id("gizmo")));
 }
 
@@ -61,7 +61,7 @@ TEST(Association, Matches)
 {
 	EXPECT_EQ(Association(Id("legs"), Integer(4)).Matches(Id("legs"),{}), Integer(4));
 	EXPECT_EQ(Association(Predicate("legs", {Variable("C")}), Integer(4)).Matches(
-			Predicate("legs", {Id("ginny")}), {Equal{Variable("C"), Id("ginny")}}), 
+			Predicate("legs", {Id("ginny")}), {Equation({Variable("C"), Id("ginny")})}), 
 			Integer(4));
 	EXPECT_EQ(Association(Id("ginny"), Integer(1)).Matches(Association(Id("ginny"), Integer(1)),{}), True);	
 	EXPECT_EQ(Association(Id("gizmo"), Integer(2)).Matches(Association(Id("ginny"), Integer(1)),{}), False);	

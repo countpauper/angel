@@ -43,7 +43,7 @@ Expression Variable::Substitute(const Hypothesis& hypothesis) const
 
     for(const auto& condition : hypothesis)
     {
-        if (const auto* equation = condition.GetIf<Equal>())
+        if (const auto* equation = AsEquation(condition))
         {
             if (equation->front() == *this)
             {   
@@ -66,9 +66,9 @@ Expression Variable::Matches(const Expression& e, const Hypothesis& hypothesis, 
         if (stillVar->empty())
             return True;   // anonymous
         if (reverse)
-            return Equal{*stillVar, e};
+            return Equation({*stillVar, e});
         else
-            return Equal{e, *stillVar};
+            return Equation({e, *stillVar});
     }
     else 
     {
@@ -81,7 +81,7 @@ Expression Variable::Infer(const class Knowledge& k, const Hypothesis& hypothesi
 {
     for(const auto& substitution : hypothesis)
     {
-        if (const auto* equation = substitution.GetIf<Equal>())
+        if (const auto* equation = AsEquation(substitution))
         {
             // not determined what to do with long equations or unequations 
             // if any item in the equation is the variable another can be inferred.

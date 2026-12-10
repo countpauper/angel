@@ -62,14 +62,14 @@ TEST(Disjunction, DISABLED_Solve)
 
 TEST(Disjunction, Substitute)
 {
-	EXPECT_EQ((Disjunction({Integer(3), Variable("B")})).Substitute(Hypothesis{Equal{Variable("B"), False}}),
+	EXPECT_EQ((Disjunction({Integer(3), Variable("B")})).Substitute(Hypothesis{Equation({Variable("B"), False})}),
 		(Disjunction({Integer(3), False})));
 }
 
 TEST(Disjunction, Match)
 {
     EXPECT_EQ(Disjunction({Variable("B"), False}).Matches(True,
-        {Equal{Variable("B"), True}}).Simplify(), True);
+        {Equation({Variable("B"), True})}).Simplify(), True);
 }
 
 TEST(Disjunction, Inference)

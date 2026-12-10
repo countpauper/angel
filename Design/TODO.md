@@ -57,7 +57,7 @@ Plan:
         - [*] If one side is an Ordering (generic for now) AND has an assumption: apply the opposite operation around the other operands of the equation A+2<3 <-> A < 3-2 (then simplify A<1)
         - [ ] Each (Generic) Operator gets an inverse (unit test the inverse of negation = itself) 
         - [ ] Make equal a FoldOperation 
-        - [ ] FoldOperation(for, with) should be Equal("Y", FoldOperation).Solve where the assumption in the operation is solved and replaced by "Y" if there is one and something bad happens when it can't be solved (two unknowns)
+        - [ ] FoldOperation(for, with) should be Equation("Y", FoldOperation).Solve where the assumption in the operation is solved and replaced by "Y" if there is one and something bad happens when it can't be solved (two unknowns)
         - [ ] Make a generic operation of subtraction and negative and unit test that inversing as well and test nested: neg(sum(2,a))=-3 =>  = sum(2,a) = neg(-3) => a = sub(neg(-3),2) (simplify) a = 3-2 = 1       
         - FoldOperation for all and value, get rid of `make_unary_operation`
          

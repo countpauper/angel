@@ -47,7 +47,7 @@ TEST(Item, Simplify)
 
 TEST(Item, Substitute)
 {
-	EXPECT_EQ(Item(Variable("C"), Id("ginny")).Substitute(Hypothesis{Equal{Variable("C"), List{Id("cat")}}}),
+	EXPECT_EQ(Item(Variable("C"), Id("ginny")).Substitute(Hypothesis{Equation({Variable("C"), List{Id("cat")}})}),
 		Item(List{Id("cat")}, Id("ginny")));
 }
 
@@ -56,7 +56,7 @@ TEST(Item, Matches)
 
     // $V.x, $V=[x:3] matches 3  
     EXPECT_EQ(Item(Variable("V"),Id("x")).Matches(Integer(3), 
-                                {Equal{Variable("V"), Set{Association(Id("x"), Integer(3))}}}).Simplify(), 
+                                {Equation({Variable("V"), Set{Association(Id("x"), Integer(3))}})}).Simplify(), 
                                 True);
     // TODO [x:3].$X, matches 3 if x=$X
     // TODO $V.x, matches 3 if x:3@$V

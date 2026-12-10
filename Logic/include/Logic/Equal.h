@@ -1,15 +1,10 @@
 #pragma once
-#include "Logic/Comparator.h"
-#include "Logic/Internal/Comparison.h"
+#include "Logic/FoldOperation.h"
 
 namespace Angel::Logic
 {
 
-class Equal : public Comparison<Equal>
-{
-public:
-    using Comparison<Equal>::Comparison;
-    constexpr static Order ope{L'='};
-};
+FoldOperation Equation(std::initializer_list<Expression> operands);
+const FoldOperation* AsEquation(const Expression& e);
 
 }

@@ -5,8 +5,8 @@ namespace Angel::Logic
 {
 
 
-NewBinaryOperator::NewBinaryOperator(wchar_t code, bool multiary) 
-    : NewOperator(code, multiary?3:2) 
+NewBinaryOperator::NewBinaryOperator(wchar_t code, bool multiary, bool comparator) 
+    : NewOperator(code, multiary?3:2, false, comparator) 
 {
 }
 

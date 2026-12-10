@@ -87,7 +87,7 @@ Expression FoldOperation::Substitute(const Hypothesis& hypothesis) const
 
 Expression FoldOperation::Matches(const Expression& e, const Hypothesis& hypothesis) const 
 {
-    return Equal{Substitute(hypothesis), e.Substitute(hypothesis)};
+    return Equation({Substitute(hypothesis), e.Substitute(hypothesis)});
 }
 
 Expression FoldOperation::Infer(const class Knowledge& knowledge, const Hypothesis& hypothesis, Trace& trace) const

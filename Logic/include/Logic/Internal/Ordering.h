@@ -14,21 +14,21 @@ namespace Angel::Logic
 {
 
 using OrderingVariant = Variant<
-    Equal, Unequal, Lesser, LesserEqual, Greater, GreaterEqual>;  
+    Unequal, Lesser, LesserEqual, Greater, GreaterEqual>;  
 
-class Ordering : public OrderingVariant
+class OldOrdering : public OrderingVariant
 {
 public:
-    Ordering(const Ordering&) = default;
+    OldOrdering(const OldOrdering&) = default;
     using OrderingVariant::OrderingVariant;
     
-    Ordering& operator=(const Ordering& e);
+    OldOrdering& operator=(const OldOrdering& e);
 
     std::size_t size() const;
     Expression Simplify() const;
     Set Assumptions() const;
     bool HasLeftAssumption() const;
-    Ordering Substitute(const Hypothesis& hypothesis) const;
+    OldOrdering Substitute(const Hypothesis& hypothesis) const;
     Expression Matches(const Expression& e, const Hypothesis& hypothesis) const;
     Expression Infer(const class Knowledge& knowledge, const Hypothesis& hypothesis, Trace& trace) const;
     Order GetOrder() const;
@@ -46,7 +46,7 @@ public:
             [](const auto&) { return false; }   
             },*this);
     }
-    bool operator==(const Ordering& rhs) const;
+    bool operator==(const OldOrdering& rhs) const;
     operator bool() const;
     template<typename T> 
     bool operator<(const T& rhs) const
@@ -55,9 +55,9 @@ public:
         return this->Hash() < hasher(rhs);
     }
 
-    bool operator<(const Ordering& o) const;
+    bool operator<(const OldOrdering& o) const;
 };
 
-std::ostream& operator<<(std::ostream& s, const Ordering& e);
+std::ostream& operator<<(std::ostream& s, const OldOrdering& e);
 
 }

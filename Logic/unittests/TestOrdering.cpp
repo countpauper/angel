@@ -17,14 +17,14 @@ TEST(Ordering, Construction)
 
 	static_assert(Logic::is_operation<GreaterEqual>);
 	static_assert(Logic::is_comparison<GreaterEqual>);
-	static_assert(sizeof(Ordering(Lesser{}))<=32);
+	static_assert(sizeof(OldOrdering(Lesser{}))<=32);
 }
 
 TEST(Ordering, Order)
 {
     Knowledge k;
-    EXPECT_EQ(k.Infer(Equal{Integer(1), Integer(2)}), False);
-    EXPECT_EQ(k.Infer(Equal{Integer(1), True}), True);
+    EXPECT_EQ(k.Infer(Equation({Integer(1), Integer(2)})), False);
+    EXPECT_EQ(k.Infer(Equation({Integer(1), True})), True);
 }
 
 TEST(Ordering, Simplify)
@@ -54,7 +54,7 @@ TEST(Ordering, MatchUnaryOrderingIsTrueIfMatchIsOrdered)
 
 TEST(Ordering, Substitute)
 {
-	EXPECT_EQ((Lesser{Integer(3), Variable("S")}).Substitute(Hypothesis{Equal{Variable("S"), String("three")}}),
+	EXPECT_EQ((Lesser{Integer(3), Variable("S")}).Substitute(Hypothesis{Equation({Variable("S"), String("three")})}),
 		(Lesser{Integer(3), String("three")}));
 }
 

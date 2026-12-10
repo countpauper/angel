@@ -62,7 +62,7 @@ Expression OperationBase<T>::Simplify() const
 template<class T>
 Expression OperationBase<T>::Matches(const Expression& expression, const Hypothesis& hypothesis) const
 {
-    return Equal{Substitute(hypothesis), expression.Substitute(hypothesis)};
+    return Equation({Substitute(hypothesis), expression.Substitute(hypothesis)});
 }
 
 template<class T>

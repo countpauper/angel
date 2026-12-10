@@ -50,7 +50,7 @@ TEST(Exclusion, InferAllOperands)
 TEST(Exclusion, Match)
 {
     EXPECT_EQ(Exclusion({Variable("B"), True}).Matches(False,
-        {Equal{Variable("B"), True}}).Simplify(), True);
+        {Equation({Variable("B"), True})}).Simplify(), True);
 }
 
 TEST(Exclusion, Nest)
@@ -86,7 +86,7 @@ TEST(Exclusion, DISABLED_Solve)
 
 TEST(Exclusion, Substitute)
 {
-	EXPECT_EQ((Exclusion({Id("ginny"), Variable("C")})).Substitute(Hypothesis{Equal{Variable("C"), Id("gizmo")}}),
+	EXPECT_EQ((Exclusion({Id("ginny"), Variable("C")})).Substitute(Hypothesis{Equation({Variable("C"), Id("gizmo")})}),
 		(Exclusion({Id("ginny"), Id("gizmo")})));
 }
 

@@ -43,7 +43,7 @@ ExpressionVariant make_ordering(Operator ope, Tuple&& operands)
     Logic::Expression result = Logic::False;
     bool found = false;
     ((!found && (found = (Ts::ope == ope)) 
-        ? result.emplace<Ordering>(Ts(std::move(operands))), true 
+        ? result.emplace<OldOrdering>(Ts(std::move(operands))), true 
         : false), ...);    
     if (!found) throw std::invalid_argument(std::format("Invalid comparator {}", std::string(ope)));
     return result;
@@ -59,7 +59,7 @@ ExpressionVariant make_operation(const Operator ope, Tuple&& operands)
         return std::move(operands[0]);
     }
     if (ope.IsComparator())
-        return make_ordering<Equal, Unequal, Lesser, LesserEqual,Greater, GreaterEqual>(ope, std::move(operands));
+        return make_ordering<Unequal, Lesser, LesserEqual,Greater, GreaterEqual>(ope, std::move(operands));
     else if (ope.Operands()==1)
         return make_unary_operation<All, Variable>(ope, std::move(operands[0]));
     else if (ope.Operands()==2)

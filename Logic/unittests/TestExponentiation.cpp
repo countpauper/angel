@@ -39,14 +39,14 @@ TEST(Exponentiation, Simplify)
 
 TEST(Exponentiation, Substitute)
 {
-	EXPECT_EQ((Exponentiation({Integer(-2), Variable("I")}).Substitute(Hypothesis{Equal{Variable("I"), Integer(3)}})),
+	EXPECT_EQ((Exponentiation({Integer(-2), Variable("I")}).Substitute(Hypothesis{Equation({Variable("I"), Integer(3)})})),
 		(Exponentiation({Integer(-2), Integer(3)})));
 }
 
 TEST(Exponentiation, Match)
 {
 	EXPECT_EQ((Exponentiation({Integer(2), Integer(2)}).Matches(Integer(4), {})).Simplify(), True);
-	EXPECT_EQ((Exponentiation({Variable("Three"), Integer(2)}).Matches(Integer(9), {Equal{Variable("Three"), Integer(3)}})).Simplify(), True);
+	EXPECT_EQ((Exponentiation({Variable("Three"), Integer(2)}).Matches(Integer(9), {Equation({Variable("Three"), Integer(3)})})).Simplify(), True);
 }
 
 TEST(Exponentiation, MatchArgument)

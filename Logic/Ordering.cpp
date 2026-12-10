@@ -6,13 +6,13 @@
 namespace Angel::Logic
 {
 
-Ordering& Ordering::operator=(const Ordering& e)
+OldOrdering& OldOrdering::operator=(const OldOrdering& e)
 {
     OrderingVariant::operator=(e);
     return *this;
 }
 
-std::size_t Ordering::size() const
+std::size_t OldOrdering::size() const
 {
     return std::visit(
         [this](const auto& obj)
@@ -21,16 +21,15 @@ std::size_t Ordering::size() const
         }, *this);   
 }
 
-Expression Ordering::Simplify() const
+Expression OldOrdering::Simplify() const
 {
     return std::visit(
         [this](const auto& obj) -> Expression
         {
-            return obj.Simplify();
         }, *this);      
 }
 
-Set Ordering::Assumptions() const
+Set OldOrdering::Assumptions() const
 {
     return std::visit(
         [this](const auto& obj)
@@ -39,7 +38,7 @@ Set Ordering::Assumptions() const
         }, *this);
 }
 
-bool Ordering::HasLeftAssumption() const
+bool OldOrdering::HasLeftAssumption() const
 {
     return std::visit(    
         [this](const auto& obj)
@@ -49,17 +48,17 @@ bool Ordering::HasLeftAssumption() const
 }
 
 
-Ordering Ordering::Substitute(const Hypothesis& hypothesis) const
+OldOrdering OldOrdering::Substitute(const Hypothesis& hypothesis) const
 {
     return std::visit(
-        [&hypothesis](const auto& obj) -> Ordering
+        [&hypothesis](const auto& obj) -> OldOrdering
         {
-            return Ordering(obj.Substitute(hypothesis));
+            return OldOrdering(obj.Substitute(hypothesis));
         },   *this);      
 }
 
 
-Expression Ordering::Matches(const Expression& e, const Hypothesis& hypothesis) const 
+Expression OldOrdering::Matches(const Expression& e, const Hypothesis& hypothesis) const 
 {
     return std::visit(
         [&e, &hypothesis](const auto& obj) 
@@ -68,7 +67,7 @@ Expression Ordering::Matches(const Expression& e, const Hypothesis& hypothesis) 
         },   *this);    
 }
 
-Expression Ordering::Infer(const class Knowledge& knowledge, const Hypothesis& hypothesis, Trace& trace) const
+Expression OldOrdering::Infer(const class Knowledge& knowledge, const Hypothesis& hypothesis, Trace& trace) const
 {
     return std::visit(
         [&knowledge, &hypothesis, &trace](const auto& obj) -> Expression {
@@ -76,12 +75,12 @@ Expression Ordering::Infer(const class Knowledge& knowledge, const Hypothesis& h
         }, *this);
 }
 
-Ordering::operator bool() const
+OldOrdering::operator bool() const
 {
     return size()!=0;
 }
 
-Order Ordering::GetOrder() const
+Order OldOrdering::GetOrder() const
 {
     return std::visit(
         [](const auto& obj) 
@@ -90,12 +89,12 @@ Order Ordering::GetOrder() const
         },   *this);    
 }
 
-std::string Ordering::Summary() const
+std::string OldOrdering::Summary() const
 {
     return std::format("{} with {} operands", GetOrder().Description(), size());
 }    
 
-bool Ordering::operator==(const Ordering& rhs) const
+bool OldOrdering::operator==(const OldOrdering& rhs) const
 {
     return std::visit(
         [this](const auto& rho)
@@ -105,19 +104,19 @@ bool Ordering::operator==(const Ordering& rhs) const
 }
 
 
-bool Ordering::operator<(const Ordering& o) const
+bool OldOrdering::operator<(const OldOrdering& o) const
 {
     return Hash() < o.Hash();
 }
 
-std::string to_string(const Ordering& c)
+std::string to_string(const OldOrdering& c)
 {
     std::stringstream ss;
     ss << c;
     return ss.str();
 }
 
-std::ostream& operator<<(std::ostream& s, const Ordering& c)
+std::ostream& operator<<(std::ostream& s, const OldOrdering& c)
 {
 
     std::visit(

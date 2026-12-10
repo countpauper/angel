@@ -21,7 +21,7 @@ TEST(Negation, Simplify)
 
 TEST(Negation, Substitute)
 {
-	EXPECT_EQ(Negation(Variable("P")).Substitute(Hypothesis{Equal{Variable("P"), Integer(3)}}),
+	EXPECT_EQ(Negation(Variable("P")).Substitute(Hypothesis{Equation({Variable("P"), Integer(3)})}),
 		Negation(Integer(3)));
 }
 
@@ -29,8 +29,8 @@ TEST(Negation, Matches)
 {
     EXPECT_EQ(Negation(True).Matches(False, {}).Simplify(), True);
     EXPECT_EQ(Negation(False).Matches(False, {}).Simplify(), False);
-    EXPECT_EQ(Negation(Variable("B")).Matches(False, {}).Simplify(), (Equal{Variable("B"), True}));
-    EXPECT_EQ(Negation(True).Matches(Variable("B"), {}).Simplify(), (Equal{False, Variable("B")}));
+    EXPECT_EQ(Negation(Variable("B")).Matches(False, {}).Simplify(), (Equation({Variable("B"), True})));
+    EXPECT_EQ(Negation(True).Matches(Variable("B"), {}).Simplify(), (Equation({Variable("B"), False})));
 }
 
 TEST(Negation, Solve)

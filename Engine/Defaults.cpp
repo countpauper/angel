@@ -32,10 +32,10 @@ Logic::String HelpList(const Logic::Knowledge& k)
 
 Logic::Predicate MakeSignature(const Logic::Id& id, const Logic::Expression& args)
 {
-    if (const auto* equals = args.GetIf<Logic::Equal>())
+    if (AsEquation(args))
     {
         Logic::Variable var("args");
-        Logic::List arglist = var.Substitute(Logic::Hypothesis{*equals}).Get<Logic::List>();
+        Logic::List arglist = var.Substitute(Logic::Hypothesis{args}).Get<Logic::List>();
         return Logic::Predicate(id, std::move(arglist));
     }
     else 

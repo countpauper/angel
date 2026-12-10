@@ -1,5 +1,6 @@
 #include "Logic/Exclusion.h"
 #include "Logic/Expression.h"
+#include "Logic/Internal/FoldStrategies.h"
 
 namespace Angel::Logic
 {

@@ -31,4 +31,13 @@ protected:
     Tuple Fold(const Tuple& operands) const override;
 };
 
+class Ordering : public NewBinaryOperator
+{
+public:
+    using NewBinaryOperator::NewBinaryOperator;
+
+protected:
+    bool commutative = false;
+    Tuple Fold(const Tuple& operands) const override;
+};
 }

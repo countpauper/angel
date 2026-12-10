@@ -86,10 +86,14 @@ Predicate Predicate::Substitute(const Hypothesis& hypothesis) const
 bool IsQueryHypothesis(const Expression& e)
 {
 	return std::visit(overloaded_visit{
-        [](const Ordering& comparison)
+        [](const OldOrdering& comparison)
 		{
 			return comparison.HasLeftAssumption();
 		}, 
+		[](const FoldOperation& fold)
+		{
+			return fold.GetOperator().IsComparator();
+		},
 		[](const auto&) { return false; }   
 		}, e);
 

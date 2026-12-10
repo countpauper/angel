@@ -73,7 +73,7 @@ TEST(Conjunction, DISABLED_Solve)
 
 TEST(Conjunction, Substitute)
 {
-	EXPECT_EQ((Conjunction({Id("ginny"), Variable("C")})).Substitute(Hypothesis{Equal{Variable("C"), Id("gizmo")}}),
+	EXPECT_EQ((Conjunction({Id("ginny"), Variable("C")})).Substitute(Hypothesis{Equation({Variable("C"), Id("gizmo")})}),
 		(Conjunction({Id("ginny"), Id("gizmo")})));
 }
 
@@ -87,7 +87,7 @@ TEST(Conjunction, Inference)
 TEST(Conjunction, Match)
 {
     EXPECT_EQ(Conjunction({Variable("B"), True}).Matches(False,
-        {Equal{Variable("B"), False}}).Simplify(), True);
+        {Equation({Variable("B"), False})}).Simplify(), True);
 }
 
 TEST(Conjunction, InferShortCircuits)
@@ -105,8 +105,8 @@ TEST(Conjunction, InferShortCircuits)
 
 TEST(Hypothesis, ConjunctionRoundTrip)
 {
-    const Expression first = Equal{Variable("X"), Integer(3)};
-    const Expression second = Equal{Variable("Y"), Integer(4)};
+    const Expression first = Equation({Variable("X"), Integer(3)});
+    const Expression second = Equation({Variable("Y"), Integer(4)});
     const auto hypothesis = Hypothesis::Antecedent(Conjunction({first, second}));
     EXPECT_EQ(hypothesis.size(), 2);
     EXPECT_EQ(Variable("X").Substitute(hypothesis), Integer(3));
@@ -121,8 +121,8 @@ TEST(Hypothesis, ConjunctionRoundTrip)
 
 TEST(Hypothesis, AntecedentPreservesOtherOperations)
 {
-    const Expression alternative = Disjunction({Equal{Variable("X"), Integer(3)},
-        Equal{Variable("X"), Integer(4)}});
+    const Expression alternative = Disjunction({Equation({Variable("X"), Integer(3)}),
+        Equation({Variable("X"), Integer(4)})});
     const auto hypothesis = Hypothesis::Antecedent(Expression(alternative));
     ASSERT_EQ(hypothesis.size(), 1);
     EXPECT_EQ(hypothesis.Express(), alternative);

@@ -41,9 +41,9 @@ Expression MatchVariable(const Variable& var, const Expression& expression, cons
     if (var.empty())
         return True;   // anonymous
     if (reverse)
-        return Equal{var, expression};
+        return Equation({var, expression});
     else
-        return Equal{expression, var};
+        return Equation({expression, var});
 }
 
 Expression All::Matches(Tuple_subrange range, const Hypothesis& hypothesis, bool reverse) const
@@ -68,9 +68,9 @@ Expression All::Matches(Tuple_subrange range, const Hypothesis& hypothesis, bool
         if (var->empty())
             return True;   // anonymous
         if (reverse)
-            return Equal{*var, List(range)};
+            return Equation({*var, List(range)});
         else
-            return Equal{List(range), *var};
+            return Equation({List(range), *var});
     }
     else 
     {

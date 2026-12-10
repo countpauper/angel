@@ -10,12 +10,6 @@ template<Order OP>
 bool order(const Expression& lhs, const Expression& rhs);
 
 template<> 
-constexpr bool order<Order{L'='}>(const Expression& lhs, const Expression& rhs)
-{
-    return lhs == rhs;
-}
- 
-template<> 
 constexpr bool order<Order{L'≠'}>(const Expression& lhs, const Expression& rhs)
 {
     return lhs != rhs;
@@ -60,7 +54,7 @@ constexpr bool dispatch_order(Operator op, const Expression& lhs, const Expressi
 
 constexpr bool Order::operator()(const Expression& lhs, const Expression& rhs) const
 {
-    return dispatch_order<L"=≠<≤≥>">(*this, lhs, rhs);
+    return dispatch_order<L"≠<≤≥>">(*this, lhs, rhs);
 }
 
 }

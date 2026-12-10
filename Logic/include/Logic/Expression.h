@@ -28,7 +28,7 @@ using ExpressionVariant = Variant<
     Predicate,
     Operation, 
     FoldOperation,
-    Ordering>;  
+    OldOrdering>;  
 
 template <typename T, typename O>
 concept is_ordered = requires(const T& a, const O& b) {
@@ -46,8 +46,8 @@ public:
     Expression(const T& v) : Expression(Container(v)) {} 
     template<is_alternative<Operation> T>
     Expression(const T& v) : Expression(Operation(v)) {} 
-    template<is_alternative<Ordering> T>
-    Expression(const T& v) : Expression(Ordering(v)) {} 
+    template<is_alternative<OldOrdering> T>
+    Expression(const T& v) : Expression(OldOrdering(v)) {} 
     template<is_alternative<Number> T>
     Expression(const T& v) : Expression(Number(v)) {} 
 
@@ -78,9 +78,9 @@ public:
             auto sub = GetIf<Operation>();
             return (sub) && sub->template Is<CT>();
         }
-        else if constexpr (is_alternative<CT, Ordering>)
+        else if constexpr (is_alternative<CT, OldOrdering>)
         {
-            auto sub = GetIf<Ordering>();
+            auto sub = GetIf<OldOrdering>();
             return (sub) && sub->template Is<CT>();
         }
         else
@@ -141,19 +141,19 @@ public:
         return sub->template GetIf<T>();
     }
 
-    template<is_alternative<Ordering> T>
+    template<is_alternative<OldOrdering> T>
     const T* GetIf() const 
     {
-        auto sub = GetIf<Ordering>();
+        auto sub = GetIf<OldOrdering>();
         if (!sub)
             return nullptr;
         return sub->template GetIf<T>();
     }
 
-    template<is_alternative<Ordering> T>
+    template<is_alternative<OldOrdering> T>
     T* GetIf() 
     {
-        auto sub = GetIf<Ordering>();
+        auto sub = GetIf<OldOrdering>();
         if (!sub)
             return nullptr;
         return sub->template GetIf<T>();
@@ -177,10 +177,10 @@ public:
         return Get<Operation>().template Get<T>();
     }
 
-    template<is_alternative<Ordering> T>
+    template<is_alternative<OldOrdering> T>
     const T& Get() const 
     {
-        return Get<Ordering>().template Get<T>();
+        return Get<OldOrdering>().template Get<T>();
     }
 
     template<is_alternative<Container> CT>
@@ -225,7 +225,7 @@ public:
     Expression TryCast(const std::type_info& rtt) const;
     Expression Cast(const std::type_info& rtt) const;
     const std::type_info& AlternativeTypeId() const;
-    Operator GetOperator() const;
+    // Operator GetOperator() const;
     bool IsComparison() const;
     std::size_t size() const;   // 0 for non containers and non operations
 

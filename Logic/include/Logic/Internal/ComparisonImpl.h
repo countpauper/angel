@@ -99,7 +99,7 @@ T Transpose(const Comparison<T>& comparison)
                     }
                     else 
                     {
-                        subsituteOperand = inversion.Substitute(Hypothesis{Equal{subst, subsituteOperand}});
+                        subsituteOperand = inversion.Substitute(Hypothesis{Equation({subst, subsituteOperand})});
                     }
                 }
             }

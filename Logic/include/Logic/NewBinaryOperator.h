@@ -9,7 +9,7 @@ namespace Angel::Logic
 class NewBinaryOperator: public NewOperator 
 {
 public:
-    NewBinaryOperator(wchar_t code, bool multiary=false);
+    NewBinaryOperator(wchar_t code, bool multiary=false, bool comparator=false);
     ~NewBinaryOperator();
     virtual Expression operator()(const Expression& lhs, const Expression& rhs) const = 0;
     Tuple operator()(const Tuple& operands) const override;

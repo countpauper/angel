@@ -35,7 +35,7 @@ TEST(Multiplication, Simplify)
 
 TEST(Multiplication, Substitute)
 {
-	EXPECT_EQ((Multiplication({Integer(-2), Variable("I")}).Substitute(Hypothesis{Equal{Variable("I"), Integer(3)}})),
+	EXPECT_EQ((Multiplication({Integer(-2), Variable("I")}).Substitute(Hypothesis{Equation({Variable("I"), Integer(3)})})),
 		(Multiplication({Integer(-2), Integer(3)})));
 }
 

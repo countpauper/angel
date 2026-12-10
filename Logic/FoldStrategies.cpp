@@ -111,5 +111,53 @@ Tuple InvertSubsequentLeft::Fold(const Tuple& operands) const
     return result;
 }
 
+Tuple Ordering::Fold(const Tuple& operands) const 
+{
+    Tuple result;
+    Tuple::const_iterator last_constant = operands.end();
+    bool lastConstantAdded = false;
+    for(auto rhs = operands.begin(); rhs != operands.end(); ++rhs)
+    {
+        if (rhs->IsConstant())
+        {
+            
+            if (last_constant == operands.end())
+            {
+                last_constant = rhs;
+                lastConstantAdded = false;
+            }
+            else
+            {
+                auto truth = (*this)(*last_constant, *rhs);
+                if (truth == False)
+                    return Tuple({truth});
+                last_constant = rhs;
+                lastConstantAdded = false;
+            }
+            // if (absorb && *absorb == constant)
+            //     return Tuple({constant});
+            // if (!result.empty() && identity && *identity == constant)
+            //     constant = Expression();
+        }
+        else
+        {   
+            if (last_constant!=operands.end() && !lastConstantAdded)
+            {
+                result.Add(std::move(Expression(*last_constant)));
+                lastConstantAdded = true;
+            }
+            if (commutative)    // prefer to put non constant first
+                result.AddAt(result.begin(), Expression(*rhs));
+            else 
+                result.Add(Expression(*rhs));
+
+        }
+    }
+    if (result.empty())
+        return Tuple({True});   // all in order and all constant
+    else if (!lastConstantAdded)
+        result.Add(std::move(Expression(*last_constant)));
+    return result;
+}
 
 }

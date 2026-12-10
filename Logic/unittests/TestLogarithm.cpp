@@ -34,15 +34,15 @@ TEST(Logarithm, Simplify)
 
 TEST(Logarithm, Substitute)
 {
-	EXPECT_EQ((Logarithm({Integer(2), Variable("I")}).Substitute(Hypothesis{Equal{Variable("I"), Integer(3)}})),
+	EXPECT_EQ((Logarithm({Integer(2), Variable("I")}).Substitute(Hypothesis{Equation({Variable("I"), Integer(3)})})),
 		(Logarithm({Integer(2), Integer(3)})));
 }
 
 TEST(Logarithm, Match)
 {
 	EXPECT_EQ(Logarithm({Integer(2), Integer(2)}).Matches(Integer(1), {}).Simplify(), True);
-	EXPECT_EQ(Logarithm({Variable("Three"), Integer(9)}).Matches(Integer(2), {Equal{Variable("Three"), Integer(3)}}).Simplify(), True);
-	EXPECT_EQ(Logarithm({Integer(2), Variable("Eight")}).Matches(Integer(3), {Equal{Variable("Eight"), Integer(8)}}).Simplify(), True);
+	EXPECT_EQ(Logarithm({Variable("Three"), Integer(9)}).Matches(Integer(2), {Equation({Variable("Three"), Integer(3)})}).Simplify(), True);
+	EXPECT_EQ(Logarithm({Integer(2), Variable("Eight")}).Matches(Integer(3), {Equation({Variable("Eight"), Integer(8)})}).Simplify(), True);
 }
 
 TEST(Logarithm, MatchArgument)
