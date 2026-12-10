@@ -187,7 +187,7 @@ Tuple Ordering::Fold(const Tuple& operands) const
     }
     if (result.empty())
         return Tuple({True});   // all in order and all constant
-    else if (!lastConstantAdded)
+    else if (last_constant != operands.end() && !lastConstantAdded)
         result.Add(std::move(Expression(*last_constant)));
     Transpose(result);
     return result;

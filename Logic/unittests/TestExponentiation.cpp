@@ -50,6 +50,10 @@ TEST(Exponentiation, Match)
         {Equation({Variable("Three"), Integer(3)})}).Simplify(), True);
 	EXPECT_EQ(Exponentiation({Integer(2), Variable("Four")}).Matches(Integer(16), {}).Simplify(), 
         Equation({Variable("Four"), Integer(4)}));
+
+    // TODO Left Inverse of Power on the left should be 1/power, not just Power() 
+    // EXPECT_EQ(Exponentiation({Variable("Three"), Integer(2)}).Matches(Integer(9), {}).Simplify(), 
+    //     Equation({Variable("Three"), Integer(3)}));        
 }
 
 TEST(Exponentiation, MatchArgument)

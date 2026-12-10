@@ -37,21 +37,25 @@ Expression Variable::Substitute(const Hypothesis& hypothesis) const
     if (empty())
         return *this;   // anonymous
 
-    const auto* id = (*this)->Substitute(hypothesis).GetIf<Id>();
+    const auto substitutedName = (*this)->Substitute(hypothesis);
+    const auto* id = substitutedName.GetIf<Id>();
     if (!id)
         return *this;   // variable variable 
 
-    for(const auto& condition : hypothesis)
+    for (auto frame = &hypothesis; frame; frame = frame->Parent())
     {
-        if (const auto* equation = AsEquation(condition))
+        for(const auto& condition : frame->Local())
         {
-            if (equation->front() == *this)
-            {   
-                return equation->back().Substitute(hypothesis);
-            }
-            if (equation->back() == *this)
+            if (const auto* equation = AsEquation(condition))
             {
-                return equation->front().Substitute(hypothesis);
+                if (equation->front() == *this)
+                {
+                    return equation->back().Substitute(*frame);
+                }
+                if (equation->back() == *this)
+                {
+                    return equation->front().Substitute(*frame);
+                }
             }
         }
     }
@@ -79,21 +83,22 @@ Expression Variable::Matches(const Expression& e, const Hypothesis& hypothesis, 
 
 Expression Variable::Infer(const class Knowledge& k, const Hypothesis& hypothesis, Trace& trace) const
 {
-    for(const auto& substitution : hypothesis)
+    for (auto frame = &hypothesis; frame; frame = frame->Parent())
     {
-        if (const auto* equation = AsEquation(substitution))
+        for(const auto& substitution : frame->Local())
         {
-            // not determined what to do with long equations or unequations 
-            // if any item in the equation is the variable another can be inferred.
-            // this could have a preference: elements highest, oprations middle, variables last
-            assert(equation->size()==2); 
-            if (equation->front() == *this)
+            if (const auto* equation = AsEquation(substitution))
             {
-                return equation->back().Infer(k, hypothesis, trace);
-            }
-            if (equation->back() == *this)
-            {
-                return equation->front().Infer(k, hypothesis, trace);
+                // Long equations are not yet supported as variable bindings.
+                assert(equation->size()==2);
+                if (equation->front() == *this)
+                {
+                    return equation->back().Infer(k, *frame, trace);
+                }
+                if (equation->back() == *this)
+                {
+                    return equation->front().Infer(k, *frame, trace);
+                }
             }
         }
     }

@@ -84,7 +84,7 @@ Bag Knowledge::Matches(const Predicate& query) const
         if (hypothesis.size() < bestMatch)
         {
             bestMatch = assumptions;
-            hypotheses = Bag(); // clear worse hypotheses
+            hypotheses = Bag();
         }
 
         auto valueResult =  clause.Right().Simplify();
@@ -95,6 +95,55 @@ Bag Knowledge::Matches(const Predicate& query) const
         else
             hypotheses.emplace_back(Association(std::move(valueResult), hypothesis.Express()));
     } 
+    return hypotheses;
+}
+
+Bag Knowledge::Matches(const Predicate& query, const Hypothesis& parent, Trace& trace) const
+{
+    auto hypotheses = Matches(query);
+    Set queryAssumptions;
+    for (auto assumption : query.Assumptions())
+    {
+        if (const auto* all = assumption.GetIf<All>())
+        {
+            if (auto variable = all->GetVariable())
+                queryAssumptions.Add(Expression(*variable));
+        }
+        else
+            queryAssumptions.Add(std::move(assumption));
+    }
+
+    for (auto& option : hypotheses)
+    {
+        Expression value;
+        auto queryHypothesis = parent.Child();
+        Hypothesis localHypothesis;
+        if (const auto* association = option.GetIf<Association>())
+        {
+            value = association->Left();
+            auto conditions = Hypothesis::Antecedent(Expression(association->Right()));
+            for (auto condition : conditions)
+            {
+                const auto assumptions = condition.Assumptions();
+                const bool belongsToQuery = std::ranges::any_of(assumptions,
+                    [&queryAssumptions](const Expression& assumption)
+                    {
+                        return queryAssumptions.Get(assumption) == True;
+                    });
+                if (belongsToQuery)
+                    queryHypothesis.Add(std::move(condition));
+                else
+                    localHypothesis.Add(std::move(condition));
+            }
+        }
+        else
+            value = option;
+        auto clauseHypothesis = queryHypothesis.Child();
+        for (auto condition : localHypothesis)
+            clauseHypothesis.Add(std::move(condition));
+        value = value.Infer(*this, clauseHypothesis, trace);
+        option = Association(std::move(value), queryHypothesis.Express());
+    }
     return hypotheses;
 }
 

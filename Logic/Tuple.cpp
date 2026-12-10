@@ -206,7 +206,7 @@ Expression Tuple::Matches(Tuple_subrange range, const Hypothesis& hypothesis) co
 {
     auto range_it = range.begin();
     const_iterator it = begin();
-    Hypothesis vars;
+    auto vars = hypothesis.Child();
     while(it!=end() || range_it!=range.end())
     {
         Expression itemMatch;

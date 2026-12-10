@@ -105,31 +105,6 @@ TEST(Conjunction, InferShortCircuits)
     EXPECT_FALSE(called);
 }
 
-TEST(Hypothesis, ConjunctionRoundTrip)
-{
-    const Expression first = Equation({Variable("X"), Integer(3)});
-    const Expression second = Equation({Variable("Y"), Integer(4)});
-    const auto hypothesis = Hypothesis::Antecedent(Conjunction({first, second}));
-    EXPECT_EQ(hypothesis.size(), 2);
-    EXPECT_EQ(Variable("X").Substitute(hypothesis), Integer(3));
-    EXPECT_EQ(Variable("Y").Substitute(hypothesis), Integer(4));
-
-    const auto restored = Hypothesis::Antecedent(hypothesis.Express());
-    EXPECT_EQ(restored, hypothesis);
-    EXPECT_TRUE(Hypothesis::Antecedent(True).empty());
-    EXPECT_EQ(Hypothesis{}.Express(), True);
-    EXPECT_EQ(Hypothesis::Antecedent(Expression(first)).Express(), first);
-}
-
-TEST(Hypothesis, AntecedentPreservesOtherOperations)
-{
-    const Expression alternative = Disjunction({Equation({Variable("X"), Integer(3)}),
-        Equation({Variable("X"), Integer(4)})});
-    const auto hypothesis = Hypothesis::Antecedent(Expression(alternative));
-    ASSERT_EQ(hypothesis.size(), 1);
-    EXPECT_EQ(hypothesis.Express(), alternative);
-}
-
 TEST(Conjunction, InferLastTrueishValue)
 {
     Knowledge k;

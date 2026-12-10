@@ -266,7 +266,7 @@ Expression Set::Matches(const Expression& e, const Hypothesis& hypothesis) const
     simplified -= simplifiedAssumptions;
     other -= otherAssumptions;
 
-    Hypothesis newHypothesis;
+    auto newHypothesis = hypothesis.Child();
     newHypothesis.Add(simplifiedAssumptions.MakeHypothesis(other, false));
     newHypothesis.Add(otherAssumptions.MakeHypothesis(simplified, true));
     return newHypothesis.Express();

@@ -4,7 +4,30 @@
 
 namespace Angel::Logic {
 
+Hypothesis Hypothesis::Child(std::initializer_list<Expression> conditions) const &
+{
+    Hypothesis child(conditions);
+    child.parent = this;
+    return child;
+}
 
+const Hypothesis* Hypothesis::Parent() const
+{
+    return parent;
+}
+
+const Set& Hypothesis::Local() const
+{
+    return *this;
+}
+
+Set Hypothesis::Visible() const
+{
+    Set conditions = parent ? parent->Visible() : Set();
+    for (auto condition : Local())
+        conditions.Add(std::move(condition));
+    return conditions;
+}
 
 Hypothesis Hypothesis::Antecedent(Expression&& antecedent)
 {
@@ -41,6 +64,11 @@ Expression Hypothesis::Express() const
     {
         return Conjunction(Tuple(*this)).Simplify();
     }
+}
+
+Expression Hypothesis::ExpressVisible() const
+{
+    return Conjunction(Tuple(Visible())).Simplify();
 }
 
 }

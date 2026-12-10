@@ -51,7 +51,11 @@ std::size_t Expression::size() const
         [this](const OldOrdering& ordering)
         {
             return ordering.size();
-        },                     
+        },       
+        [this](const FoldOperation& fold)
+        {
+            return fold.size();
+        },                           
         [this](const auto& obj)
         {
             return 0ULL;

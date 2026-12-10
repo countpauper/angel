@@ -22,6 +22,8 @@ public:
 	const Bag& Root() const;
 	Knowledge& Lock() const;
 private:
+    friend class Predicate;
+    Bag Matches(const Predicate& query, const Hypothesis& parent, Trace& trace) const;
 	void AddDefaults();
 	Bag root;
 };
