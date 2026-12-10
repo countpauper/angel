@@ -40,7 +40,7 @@ OperatorFactory::OperatorFactory()
     const_cast<NewBinaryOperator&>(Subtract()).SetInvertible(Sum(), Subtract());
     const_cast<NewBinaryOperator&>(Multiply()).SetInvertible(Divide());
     const_cast<NewBinaryOperator&>(Divide()).SetInvertible(Multiply(), Divide());
-    const_cast<NewBinaryOperator&>(Power()).SetInvertible(Logarithm());
+    const_cast<NewBinaryOperator&>(Power()).SetInvertible(Power(), Logarithm());    // TODO left (Power()) should be Power(1/X). Have some sort of lambda inverse? 
     const_cast<NewBinaryOperator&>(Logarithm()).SetInvertible(Power());
 } 
 

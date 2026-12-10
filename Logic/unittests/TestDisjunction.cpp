@@ -70,6 +70,9 @@ TEST(Disjunction, Match)
 {
     EXPECT_EQ(Disjunction({Variable("B"), False}).Matches(True,
         {Equation({Variable("B"), True})}).Simplify(), True);
+    EXPECT_EQ(Disjunction({Variable("B"), False}).Matches(False,
+        {}).Simplify(), Equation({Variable("B"), False}));
+
 }
 
 TEST(Disjunction, Inference)

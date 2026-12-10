@@ -88,6 +88,8 @@ TEST(Conjunction, Match)
 {
     EXPECT_EQ(Conjunction({Variable("B"), True}).Matches(False,
         {Equation({Variable("B"), False})}).Simplify(), True);
+    EXPECT_EQ(Conjunction({Variable("B"), True}).Matches(True, {}).Simplify(), 
+        Equation({Variable("B"), True}));
 }
 
 TEST(Conjunction, InferShortCircuits)

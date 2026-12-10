@@ -51,6 +51,8 @@ TEST(Exclusion, Match)
 {
     EXPECT_EQ(Exclusion({Variable("B"), True}).Matches(False,
         {Equation({Variable("B"), True})}).Simplify(), True);
+    EXPECT_EQ(Exclusion({Variable("B"), True}).Matches(True,
+        {}).Simplify(), Equation({Variable("B"), False}));
 }
 
 TEST(Exclusion, Nest)

@@ -15,6 +15,7 @@ public:
         absorb = nullptr;
         precedence = 20;
         description = "xor";
+        this->SetInvertible(*this);
     }
 
     Expression operator()(const Expression& lhs, const Expression& rhs) const override

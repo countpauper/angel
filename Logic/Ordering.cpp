@@ -26,6 +26,7 @@ Expression OldOrdering::Simplify() const
     return std::visit(
         [this](const auto& obj) -> Expression
         {
+            return obj.Simplify();
         }, *this);      
 }
 

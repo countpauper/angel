@@ -76,10 +76,10 @@ FoldOperation NewBinaryOperator::InvertLeft(Expression&& lhs, Expression&& rhs) 
 FoldOperation NewBinaryOperator::InvertRight(Expression&& lhs, Expression&& rhs) const
 {
     if (!lhs && unary)
-        return unary->InvertRight(std::move(lhs), std::move(rhs));
+        return unary->InvertRight(std::move(rhs), std::move(lhs));
     if (!inverseRight)
         return FoldOperation();
-    return FoldOperation(*inverseRight, Tuple{ std::move(rhs), std::move(lhs)});    // TODO if lhs is a generic operation of the same type, then add all the elements
+    return FoldOperation(*inverseRight, Tuple{ std::move(lhs), std::move(rhs)});    // TODO if lhs is a generic operation of the same type, then add all the elements
 }
 
 }

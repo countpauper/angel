@@ -45,8 +45,11 @@ TEST(Exponentiation, Substitute)
 
 TEST(Exponentiation, Match)
 {
-	EXPECT_EQ((Exponentiation({Integer(2), Integer(2)}).Matches(Integer(4), {})).Simplify(), True);
-	EXPECT_EQ((Exponentiation({Variable("Three"), Integer(2)}).Matches(Integer(9), {Equation({Variable("Three"), Integer(3)})})).Simplify(), True);
+	EXPECT_EQ(Exponentiation({Integer(2), Integer(2)}).Matches(Integer(4), {}).Simplify(), True);
+	EXPECT_EQ(Exponentiation({Variable("Three"), Integer(2)}).Matches(Integer(9), 
+        {Equation({Variable("Three"), Integer(3)})}).Simplify(), True);
+	EXPECT_EQ(Exponentiation({Integer(2), Variable("Four")}).Matches(Integer(16), {}).Simplify(), 
+        Equation({Variable("Four"), Integer(4)}));
 }
 
 TEST(Exponentiation, MatchArgument)

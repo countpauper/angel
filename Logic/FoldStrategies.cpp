@@ -111,6 +111,38 @@ Tuple InvertSubsequentLeft::Fold(const Tuple& operands) const
     return result;
 }
 
+
+// Transpose attempts to move operations on variables to inverse operations on constants
+// TODO It only supports FoldOperation 
+void Transpose(Tuple& operands)
+{
+    for(auto& operand: operands)
+    {
+        if (auto operation = operand.template GetIf<FoldOperation>())
+        {
+            auto assumptions = operand.Assumptions();
+            if (assumptions.size()==0)
+                continue;
+            assert(assumptions.size()==1);  // not sure what to do with multiple assumptions yet
+            Variable subst("___");  // TODO: truely unique (illegal char/anonymous)?
+            if ( auto inversion = operation->Solve(*assumptions.begin(), subst))
+            {
+                for (auto&& subsituteOperand: operands)
+                {
+                    if (&subsituteOperand == &operand) 
+                    {
+                        subsituteOperand = *assumptions.begin();
+                    }
+                    else 
+                    {
+                        subsituteOperand = inversion.Substitute(Hypothesis{Equation({subst, subsituteOperand})}).Simplify();
+                    }
+                }
+            }
+        }
+    }
+}
+
 Tuple Ordering::Fold(const Tuple& operands) const 
 {
     Tuple result;
@@ -157,6 +189,7 @@ Tuple Ordering::Fold(const Tuple& operands) const
         return Tuple({True});   // all in order and all constant
     else if (!lastConstantAdded)
         result.Add(std::move(Expression(*last_constant)));
+    Transpose(result);
     return result;
 }
 
