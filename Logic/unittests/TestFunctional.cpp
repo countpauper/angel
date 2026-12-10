@@ -23,7 +23,7 @@ TEST(Functional, Sort)
         Association(Predicate("sort", {}), List{}),
         Association(Predicate("sort", {Variable("H"), All("T")}), 
             Summation({
-                Predicate("sort", {Association(All("T"), Lesser{Variable("H")})}),
+                Predicate("sort", {Association(All("T"), Lesser({Variable("H")}))}),
                 List{Variable("H")},
                 Predicate("sort", {Association(All("T"), GreaterEqual{Variable("H")})})
             }))

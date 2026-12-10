@@ -97,4 +97,14 @@ TEST(Variable, InferVariable)
 	EXPECT_EQ(Variable("").Infer(k, subs, trace), Variable(""));	
 }
 
+TEST(Variable, InequalityIsNotAValueBinding)
+{
+    Knowledge k;
+    Trace trace;
+    Hypothesis bounds{Lesser({Variable("X"), Integer(2)})};
+
+    EXPECT_EQ(Variable("X").Substitute(bounds), Variable("X"));
+    EXPECT_EQ(Variable("X").Infer(k, bounds, trace), Variable("X"));
+}
+
 }

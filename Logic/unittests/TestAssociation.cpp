@@ -46,7 +46,7 @@ TEST(Association, Simplify)
 
 TEST(Association, SimplifyComparison)
 {
-	EXPECT_EQ(Association(Variable("X"), Lesser{Integer(0)}).Simplify(), Association(Variable("X"), Lesser{Variable("X"), Integer(0)}));
+	EXPECT_EQ(Association(Variable("X"), Lesser({Integer(0)})).Simplify(), Association(Variable("X"), Lesser({Variable("X"), Integer(0)})));
 	EXPECT_EQ(Association(Integer(3), Equation({Integer(3)})).Simplify(), Association(Integer(3), True));
 }
 

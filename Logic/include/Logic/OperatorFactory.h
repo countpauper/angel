@@ -34,8 +34,10 @@ public:
     static const NewBinaryOperator& Xor();
 
     static const NewUnaryOperator& IfEqual();
+    static const NewUnaryOperator& IfSmaller();
 
     static const NewBinaryOperator& Equal();
+    static const NewBinaryOperator& Smaller();
 private:
     std::pair<NewOperator::Code, const NewOperator*> OperatorCode(const NewOperator& op);
     std::map<NewOperator::Code, const NewOperator*> all;

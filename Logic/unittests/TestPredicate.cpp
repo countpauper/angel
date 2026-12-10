@@ -58,7 +58,7 @@ TEST(Predicate, Valence1IsFalseIfArgumentUnknown)
 
 TEST(Predicate, ArgumentInequality)
 {
-	Knowledge k { Predicate("one", List{Lesser{Integer(2)}}) };
+	Knowledge k { Predicate("one", List{Lesser({Integer(2)})}) };
 	EXPECT_EQ(k.Infer(Predicate("one", List{Integer(2)})), False);
 	EXPECT_EQ(k.Infer(Predicate("one", List{Integer(1)})), True);
 }
