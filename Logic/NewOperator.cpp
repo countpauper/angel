@@ -74,6 +74,11 @@ bool NewOperator::operator==(const NewOperator& rhs) const
     return (op.id == rhs.op.id);
 }
 
+Expression NewOperator::Matches(const Expression& lhs, const Expression& rhs, const Hypothesis& hypothesis) const
+{
+    return Equation({lhs.Substitute(hypothesis), rhs.Substitute(hypothesis)});
+}
+
 bool NewOperator::IsUnary() const
 {
     return op.sw.operands == 1;

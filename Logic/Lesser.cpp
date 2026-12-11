@@ -1,14 +1,15 @@
 #include "Logic/Lesser.h"
 #include "Logic/Expression.h"
 #include "Logic/Internal/FoldStrategies.h"
+#include "Logic/Internal/Filter.h"
 
 namespace Angel::Logic
 {
 
-class IfSmaller : public NewUnaryOperator
+class IfSmaller : public Filter
 {
 public:
-    IfSmaller() : NewUnaryOperator(L'<')
+    IfSmaller() : Filter(L'<')
     {
         precedence = 5;
         description = "if smaller";

@@ -60,7 +60,7 @@ ExpressionVariant make_operation(const Operator ope, Tuple&& operands)
     }
     if (ope.IsComparator())
     {
-        if (ope == Order(L'<') || ope == Filter(L'<'))
+        if (ope == Order(L'<') || ope == OldFilter(L'<'))
             return FoldOperation(OperatorFactory::Smaller(), std::move(operands));
         return make_ordering<Unequal, LesserEqual, Greater, GreaterEqual>(ope, std::move(operands));
     }

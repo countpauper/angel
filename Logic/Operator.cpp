@@ -25,12 +25,12 @@ struct Definition
 
 static constexpr Definition opdef[]{
     {BinaryOperator(L'←'),  0, ":",  "with/if"},
-    {Filter(L'='),          5, "",   "equal"},
-    {Filter(L'≠'),          5, "!=", "not equal"},
-    {Filter(L'>'),          5, "",   "greater"},
-    {Filter(L'<'),          5, "",   "lesser"},
-    {Filter(L'≥'),          5, ">=", "greater or equal"},
-    {Filter(L'≤'),          5, "<=", "lesser or equal"},
+    {OldFilter(L'='),       5, "",   "equal"},
+    {OldFilter(L'≠'),       5, "!=", "not equal"},
+    {OldFilter(L'>'),       5, "",   "greater"},
+    {OldFilter(L'<'),       5, "",   "lesser"},
+    {OldFilter(L'≥'),       5, ">=", "greater or equal"},
+    {OldFilter(L'≤'),       5, "<=", "lesser or equal"},
     {Order(L'='),           10, "",   "equal"},
     {Order(L'≠'),           10, "!=", "not equal"},
     {Order(L'>'),           10, "",   "greater"},

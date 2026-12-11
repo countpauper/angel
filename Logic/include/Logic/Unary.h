@@ -29,11 +29,11 @@ public:
 };
 
 
-class Filter : public UnaryOperator 
+class OldFilter : public UnaryOperator 
 {
 public:
-    constexpr explicit Filter(const wchar_t tag) : UnaryOperator(tag, false, true)  {}
-    Filter(const std::string_view tag) : UnaryOperator(tag) {} 
+    constexpr explicit OldFilter(const wchar_t tag) : UnaryOperator(tag, false, true)  {}
+    OldFilter(const std::string_view tag) : UnaryOperator(tag) {} 
 };
 
 }

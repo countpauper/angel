@@ -11,7 +11,7 @@ class FoldOperation;
 class NewUnaryOperator : public NewOperator
 {
 public:
-    explicit NewUnaryOperator(wchar_t c);
+    explicit NewUnaryOperator(wchar_t c, bool comparator=false);
     Tuple operator()(const Tuple& operands) const override;
     unsigned MinimumOperands() const override;
     virtual Expression operator()(const Expression& operand) const = 0;

@@ -87,17 +87,10 @@ Expression FoldOperation::Substitute(const Hypothesis& hypothesis) const
 
 Expression FoldOperation::Matches(const Expression& e, const Hypothesis& hypothesis) const 
 {
-    if (ope.IsComparator() && ope != OperatorFactory::Equal() && size() == 1)
-    {
-        auto comparison = Substitute(hypothesis).Get<FoldOperation>();
-        comparison.AddAt(comparison.begin(), e.Substitute(hypothesis));
-        Hypothesis conditions;
-        for (auto condition : hypothesis.Visible())
-            conditions.Add(std::move(condition));
-        conditions.Add(std::move(comparison));
-        return conditions.Express();
-    }
-    return Equation({Substitute(hypothesis), e.Substitute(hypothesis)});
+    if (ope.Unary() && size() == 1)
+        return ope.Unary()->Matches(*this, e, hypothesis);
+    else 
+        return ope.Matches(*this, e, hypothesis);
 }
 
 Expression FoldOperation::Infer(const class Knowledge& knowledge, const Hypothesis& hypothesis, Trace& trace) const

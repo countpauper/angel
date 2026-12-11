@@ -161,7 +161,7 @@ std::pair<Logic::Expression, ParseState> GenerateValue(Parser::SymbolStream& par
         parse >> input;
         if (input.symbol == Parser::Symbol("prefix-operator"))
         {
-            unary_ops.push(Logic::Operator::Find<Logic::PrefixOperator, Logic::Filter>(
+            unary_ops.push(Logic::Operator::Find<Logic::PrefixOperator, Logic::OldFilter>(
                                                                 input.location.extract()));
         }        
         if (input.symbol == Parser::Symbol("braced-expression"))

@@ -1,4 +1,5 @@
 #include "Logic/Equal.h"
+#include "Logic/Internal/Filter.h"
 #include "Logic/Expression.h"
 #include "Logic/Internal/FoldStrategies.h"
 
@@ -8,7 +9,7 @@ namespace Angel::Logic
 class IfEqual : public NewUnaryOperator
 {
 public:
-    IfEqual() : NewUnaryOperator(L'=')
+    IfEqual() : NewUnaryOperator(L'=', true)
     {
         precedence = 5; 
         description = "if equal";

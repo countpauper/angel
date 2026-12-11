@@ -4,8 +4,8 @@
 namespace Angel::Logic
 {
 
-NewUnaryOperator::NewUnaryOperator(wchar_t c) 
-    : NewOperator(c, 1) 
+NewUnaryOperator::NewUnaryOperator(wchar_t c, bool comparator) 
+    : NewOperator(c, 1, false, comparator) 
 {
 }
 
@@ -22,7 +22,6 @@ unsigned NewUnaryOperator::MinimumOperands() const
 { 
     return 1; 
 }
-
 
 void NewUnaryOperator::AddOperand(std::string& str, unsigned index, const Expression& operand) const
 {

@@ -11,12 +11,15 @@ TEST(Ordering, Construction)
     EXPECT_THROW(Lesser({}), std::invalid_argument);
     EXPECT_EQ(Expression(Order(L'<'), {Integer(1), Integer(2)}),
         Lesser({Integer(1), Integer(2)}));
-    EXPECT_EQ(Expression(Filter(L'<'), {Integer(2)}), Lesser({Integer(2)}));
+    EXPECT_EQ(Expression(OldFilter(L'<'), {Integer(2)}), Lesser({Integer(2)}));
     EXPECT_EQ(LesserEqual{Integer(1)}.size(), 1);
     EXPECT_EQ(Expression(Order(L'>'), {Integer(1), False}), 
         (Greater{Integer(1), False}));   
-    EXPECT_EQ(Expression(Filter(L'≠'), {Integer(0)}), 
+    EXPECT_EQ(Expression(OldFilter(L'≠'), {Integer(0)}), 
         (Unequal{Integer(0)}));   
+
+    EXPECT_TRUE(Lesser({Integer(1), Integer(2)}).GetOperator().IsComparator());
+    EXPECT_TRUE(Lesser({Integer(1)}).GetOperator().Unary()->IsComparator());
 
 	static_assert(Logic::is_operation<GreaterEqual>);
 	static_assert(Logic::is_comparison<GreaterEqual>);
