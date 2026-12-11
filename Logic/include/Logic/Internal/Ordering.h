@@ -14,7 +14,7 @@ namespace Angel::Logic
 {
 
 using OrderingVariant = Variant<
-    Unequal, LesserEqual, Greater, GreaterEqual>;
+    Unequal>;
 
 class OldOrdering : public OrderingVariant
 {

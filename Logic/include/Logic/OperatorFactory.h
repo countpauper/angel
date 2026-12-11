@@ -35,9 +35,15 @@ public:
 
     static const NewUnaryOperator& IfEqual();
     static const NewUnaryOperator& IfSmaller();
+    static const NewUnaryOperator& IfSmallerEqual();
+    static const NewUnaryOperator& IfGreater();
+    static const NewUnaryOperator& IfGreaterEqual();
 
     static const NewBinaryOperator& Equal();
     static const NewBinaryOperator& Smaller();
+    static const NewBinaryOperator& SmallerEqual();
+    static const NewBinaryOperator& Greater();
+    static const NewBinaryOperator& GreaterEqual();
 private:
     std::pair<NewOperator::Code, const NewOperator*> OperatorCode(const NewOperator& op);
     std::map<NewOperator::Code, const NewOperator*> all;

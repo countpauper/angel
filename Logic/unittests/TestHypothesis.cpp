@@ -116,12 +116,12 @@ TEST(Hypothesis, MatchingUsesInheritedBindings)
 
 TEST(Hypothesis, MatchingPreservesInheritedOrderingConstraints)
 {
-    const Hypothesis root{Greater{Variable("X"), Integer(0)}};
+    const Hypothesis root{Greater({Variable("X"), Integer(0)})};
     const auto child = root.Child();
 
     auto match = Lesser({Integer(2)}).Matches(Variable("X"), child).Simplify();
     EXPECT_EQ(Hypothesis::Antecedent(std::move(match)).Local(),
-        Set({Lesser({Variable("X"), Integer(2)}), Greater{Variable("X"), Integer(0)}}));
+        Set({Lesser({Variable("X"), Integer(2)}), Greater({Variable("X"), Integer(0)})}));
 }
 
 TEST(Hypothesis, NestedInferenceRetainsCallerConditions)

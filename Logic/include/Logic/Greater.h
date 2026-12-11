@@ -1,15 +1,9 @@
 #pragma once
-#include "Logic/Comparator.h"
-#include "Logic/Internal/Comparison.h"
+#include "Logic/FoldOperation.h"
 
 namespace Angel::Logic
 {
 
-class Greater : public Comparison<Greater>
-{
-public:
-    using Comparison<Greater>::Comparison;
-    constexpr static Order ope{L'>'};
-};
+FoldOperation Greater(std::initializer_list<Expression> operands);
 
 }

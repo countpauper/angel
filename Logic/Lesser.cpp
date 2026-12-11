@@ -27,10 +27,10 @@ const NewUnaryOperator& OperatorFactory::IfSmaller()
     return op;
 }
 
-class Smaller : public Ordering
+class Smaller : public NonCommutativeOrdering
 {
 public:
-    Smaller() : Ordering(L'<', true, true)
+    Smaller() : NonCommutativeOrdering(L'<', true, true)
     {
         unary = &OperatorFactory::IfSmaller();
         precedence = 10;

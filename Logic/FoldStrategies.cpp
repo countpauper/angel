@@ -143,7 +143,45 @@ void Transpose(Tuple& operands)
     }
 }
 
-Tuple Ordering::Fold(const Tuple& operands) const 
+Tuple NonCommutativeOrdering::Fold(const Tuple& operands) const
+{
+    Tuple result;
+    auto first = operands.end();
+    auto last = operands.end();
+    auto previous = operands.end();
+    for (auto it = operands.begin(); it != operands.end(); ++it)
+    {
+        if (it->IsConstant())
+        {
+            if (previous != operands.end() && (*this)(*previous, *it) == False)
+                return Tuple({False});
+            previous = it;
+            if (first == operands.end())
+                first = it;
+            last = it;
+        }
+        else
+        {
+            if (first != operands.end())
+            {
+                if (!result.empty())
+                    result.Add(Expression(*first));
+                if (result.empty() || *first != *last)
+                    result.Add(Expression(*last));
+                first = operands.end();
+            }
+            result.Add(Expression(*it));
+        }
+    }
+    if (result.empty())
+        return Tuple({True});
+    if (first != operands.end())
+        result.Add(Expression(*first));
+    Transpose(result);
+    return result;
+}
+
+Tuple CommutativeOrdering::Fold(const Tuple& operands) const
 {
     Tuple result;
     Tuple::const_iterator last_constant = operands.end();
@@ -166,10 +204,6 @@ Tuple Ordering::Fold(const Tuple& operands) const
                 last_constant = rhs;
                 lastConstantAdded = false;
             }
-            // if (absorb && *absorb == constant)
-            //     return Tuple({constant});
-            // if (!result.empty() && identity && *identity == constant)
-            //     constant = Expression();
         }
         else
         {   
@@ -178,10 +212,7 @@ Tuple Ordering::Fold(const Tuple& operands) const
                 result.Add(std::move(Expression(*last_constant)));
                 lastConstantAdded = true;
             }
-            if (commutative)    // prefer to put non constant first
-                result.AddAt(result.begin(), Expression(*rhs));
-            else 
-                result.Add(Expression(*rhs));
+            result.AddAt(result.begin(), Expression(*rhs));
 
         }
     }

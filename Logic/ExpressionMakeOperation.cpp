@@ -62,7 +62,13 @@ ExpressionVariant make_operation(const Operator ope, Tuple&& operands)
     {
         if (ope == Order(L'<') || ope == OldFilter(L'<'))
             return FoldOperation(OperatorFactory::Smaller(), std::move(operands));
-        return make_ordering<Unequal, LesserEqual, Greater, GreaterEqual>(ope, std::move(operands));
+        if (ope == Order(L'≤') || ope == OldFilter(L'≤'))
+            return FoldOperation(OperatorFactory::SmallerEqual(), std::move(operands));
+        if (ope == Order(L'>') || ope == OldFilter(L'>'))
+            return FoldOperation(OperatorFactory::Greater(), std::move(operands));
+        if (ope == Order(L'≥') || ope == OldFilter(L'≥'))
+            return FoldOperation(OperatorFactory::GreaterEqual(), std::move(operands));
+        return make_ordering<Unequal>(ope, std::move(operands));
     }
     else if (ope.Operands()==1)
         return make_unary_operation<All, Variable>(ope, std::move(operands[0]));

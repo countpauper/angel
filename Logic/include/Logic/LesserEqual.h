@@ -1,15 +1,9 @@
 #pragma once
-#include "Logic/Comparator.h"
-#include "Logic/Internal/Comparison.h"
+#include "Logic/FoldOperation.h"
 
 namespace Angel::Logic
 {
 
-class LesserEqual : public Comparison<LesserEqual>
-{
-public:
-    using Comparison<LesserEqual>::Comparison;
-    constexpr static Order ope{L'≤'};
-};
+FoldOperation LesserEqual(std::initializer_list<Expression> operands);
 
 }

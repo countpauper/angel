@@ -27,13 +27,12 @@ const NewUnaryOperator& OperatorFactory::IfEqual()
     return op;
 }
 
-class Equal : public Ordering
+class Equal : public CommutativeOrdering
 {
 public:
-    Equal() : Ordering(L'=', true, true)
+    Equal() : CommutativeOrdering(L'=', true, true)
     {
         unary = &OperatorFactory::IfEqual();
-        commutative = true;
         precedence = 10;
         description = "equal";
     }

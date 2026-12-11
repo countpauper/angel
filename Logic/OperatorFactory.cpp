@@ -30,9 +30,15 @@ OperatorFactory::OperatorFactory()
         
         OperatorCode(OperatorFactory::IfEqual()),
         OperatorCode(OperatorFactory::IfSmaller()),
+        OperatorCode(OperatorFactory::IfSmallerEqual()),
+        OperatorCode(OperatorFactory::IfGreater()),
+        OperatorCode(OperatorFactory::IfGreaterEqual()),
         
         OperatorCode(OperatorFactory::Equal()),
         OperatorCode(OperatorFactory::Smaller()),
+        OperatorCode(OperatorFactory::SmallerEqual()),
+        OperatorCode(OperatorFactory::Greater()),
+        OperatorCode(OperatorFactory::GreaterEqual()),
     }
 {
     const_cast<NewUnaryOperator&>(Exp()).SetInvertible(NaturalLog());

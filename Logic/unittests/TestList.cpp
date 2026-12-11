@@ -64,7 +64,7 @@ TEST(List, SubstiteAll)
 
 TEST(List, SubstiteAllFiltered)
 {
-	List original{Integer(0), Association(All("T"), LesserEqual{Integer(2)})};
+	List original{Integer(0), Association(All("T"), LesserEqual({Integer(2)}))};
 	Hypothesis substitution{Equation({Variable("T"), List{True, Integer(2), Integer(3)}})};
 	EXPECT_EQ(original.Substitute(substitution).Simplify(),
 		(List{Integer(0), True, Integer(2)}));

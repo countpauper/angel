@@ -8,7 +8,7 @@ namespace Angel::Logic::Test
 TEST(Functional, Factorial)
 {
     Knowledge factorial {
-        Association(Predicate("factorial", {LesserEqual{Integer(1)}}), Integer(1)),
+        Association(Predicate("factorial", {LesserEqual({Integer(1)})}), Integer(1)),
         Association(Predicate("factorial", {Variable("n")}), 
             Multiplication({Variable("n"), Predicate("factorial", {Subtraction({Variable("n"), Integer(1)})})}))
     };
@@ -25,7 +25,7 @@ TEST(Functional, Sort)
             Summation({
                 Predicate("sort", {Association(All("T"), Lesser({Variable("H")}))}),
                 List{Variable("H")},
-                Predicate("sort", {Association(All("T"), GreaterEqual{Variable("H")})})
+                Predicate("sort", {Association(All("T"), GreaterEqual({Variable("H")}))})
             }))
     };
     EXPECT_EQ(sort.Infer(Predicate("sort", {Integer(2), Integer(1)})), (List{Integer(1), Integer(2)}));

@@ -31,13 +31,21 @@ protected:
     Tuple Fold(const Tuple& operands) const override;
 };
 
-class Ordering : public NewBinaryOperator
+class CommutativeOrdering : public NewBinaryOperator
 {
 public:
     using NewBinaryOperator::NewBinaryOperator;
 
 protected:
-    bool commutative = false;
+    Tuple Fold(const Tuple& operands) const override;
+};
+
+class NonCommutativeOrdering : public NewBinaryOperator
+{
+public:
+    using NewBinaryOperator::NewBinaryOperator;
+
+protected:
     Tuple Fold(const Tuple& operands) const override;
 };
 }
