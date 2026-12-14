@@ -5,7 +5,12 @@
 #include "Logic/Negative.h"
 #include "Logic/Internal/Container.h"
 #include "Logic/Internal/Number.h"
-#include "Logic/Internal/Ordering.h"
+#include "Logic/Equation.h"
+#include "Logic/Inequality.h"
+#include "Logic/Lesser.h"
+#include "Logic/LesserEqual.h"
+#include "Logic/Greater.h"
+#include "Logic/GreaterEqual.h"
 #include "Logic/Internal/Operation.h"
 #include "Logic/FoldOperation.h"
 #include "Logic/Function.h"
@@ -27,8 +32,7 @@ using ExpressionVariant = Variant<
     Container,
     Predicate,
     Operation, 
-    FoldOperation,
-    OldOrdering>;  
+    FoldOperation>;
 
 template <typename T, typename O>
 concept is_ordered = requires(const T& a, const O& b) {
@@ -46,8 +50,6 @@ public:
     Expression(const T& v) : Expression(Container(v)) {} 
     template<is_alternative<Operation> T>
     Expression(const T& v) : Expression(Operation(v)) {} 
-    template<is_alternative<OldOrdering> T>
-    Expression(const T& v) : Expression(OldOrdering(v)) {} 
     template<is_alternative<Number> T>
     Expression(const T& v) : Expression(Number(v)) {} 
 
@@ -76,11 +78,6 @@ public:
         else if constexpr (is_alternative<CT, Operation>)
         {
             auto sub = GetIf<Operation>();
-            return (sub) && sub->template Is<CT>();
-        }
-        else if constexpr (is_alternative<CT, OldOrdering>)
-        {
-            auto sub = GetIf<OldOrdering>();
             return (sub) && sub->template Is<CT>();
         }
         else
@@ -141,24 +138,6 @@ public:
         return sub->template GetIf<T>();
     }
 
-    template<is_alternative<OldOrdering> T>
-    const T* GetIf() const 
-    {
-        auto sub = GetIf<OldOrdering>();
-        if (!sub)
-            return nullptr;
-        return sub->template GetIf<T>();
-    }
-
-    template<is_alternative<OldOrdering> T>
-    T* GetIf() 
-    {
-        auto sub = GetIf<OldOrdering>();
-        if (!sub)
-            return nullptr;
-        return sub->template GetIf<T>();
-    }
-
     template<is_alternative<Number> T>
     const T& Get() const 
     {
@@ -175,12 +154,6 @@ public:
     const T& Get() const 
     {
         return Get<Operation>().template Get<T>();
-    }
-
-    template<is_alternative<OldOrdering> T>
-    const T& Get() const 
-    {
-        return Get<OldOrdering>().template Get<T>();
     }
 
     template<is_alternative<Container> CT>

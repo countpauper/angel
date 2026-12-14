@@ -23,6 +23,10 @@ public:
     {
         return 0;
     }
+    unsigned MaximumOperands() const override
+    {
+        return 0;
+    }    
     Tuple operator()(const Tuple& operands) const override
     {
         return Tuple();

@@ -1,15 +1,9 @@
 #pragma once
-#include "Logic/Comparator.h"
-#include "Logic/Internal/Comparison.h"
+#include "Logic/FoldOperation.h"
 
 namespace Angel::Logic
 {
 
-class Inequality : public Comparison<Inequality>
-{
-public:
-    using Comparison<Inequality>::Comparison;
-    constexpr static Order ope{L'≠'};
-};
+FoldOperation Inequality(std::initializer_list<Expression> operands);
 
 }

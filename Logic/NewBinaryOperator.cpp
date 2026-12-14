@@ -35,6 +35,15 @@ unsigned NewBinaryOperator::MinimumOperands() const
         return 2;
 }
 
+
+unsigned NewBinaryOperator::MaximumOperands() const 
+{ 
+    if (IsMultiary())
+        return std::numeric_limits<unsigned>::max();
+    else 
+        return 2;
+}
+
 void NewBinaryOperator::AddOperand(std::string& str, unsigned index, const Expression& operand) const
 {
     bool first = index==0;

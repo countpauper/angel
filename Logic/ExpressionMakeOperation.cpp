@@ -36,20 +36,6 @@ ExpressionVariant make_binary_operation(const Operator ope, Tuple&& operands)
     return result;
 }
 
-template <typename... Ts>
-ExpressionVariant make_ordering(Operator ope, Tuple&& operands) 
-{
-    if (ope.Operands()==1)
-        ope=Order(ope.op.sw.unicode);  // Find operator defined with Order, also for Filters
-    Logic::Expression result = Logic::False;
-    bool found = false;
-    ((!found && (found = (Ts::ope == ope)) 
-        ? result.emplace<OldOrdering>(Ts(std::move(operands))), true 
-        : false), ...);    
-    if (!found) throw std::invalid_argument(std::format("Invalid comparator {}", std::string(ope)));
-    return result;
-}
-
 ExpressionVariant make_operation(const Operator ope, Tuple&& operands)
 {
     if (operands.empty())
@@ -69,7 +55,9 @@ ExpressionVariant make_operation(const Operator ope, Tuple&& operands)
             return FoldOperation(OperatorFactory::Greater(), std::move(operands));
         if (ope == Order(L'≥') || ope == OldFilter(L'≥'))
             return FoldOperation(OperatorFactory::GreaterEqual(), std::move(operands));
-        return make_ordering<Inequality>(ope, std::move(operands));
+        if (ope == Order(L'≠') || ope == OldFilter(L'≠'))
+            return FoldOperation(OperatorFactory::Unequal(), std::move(operands));
+        throw std::invalid_argument(std::format("Invalid comparator {}", std::string(ope)));
     }
     else if (ope.Operands()==1)
         return make_unary_operation<All, Variable>(ope, std::move(operands[0]));

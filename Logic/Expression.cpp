@@ -23,10 +23,6 @@ Expression& Expression::operator=(const Expression& e)
 bool Expression::IsComparison() const 
 {
     return std::visit(overloaded_visit{
-        [](const OldOrdering& ordering) -> bool 
-        {
-            return true;
-        },        
         [](const FoldOperation& fold) -> bool
         {
             return fold.GetOperator().IsComparator();
@@ -48,10 +44,6 @@ std::size_t Expression::size() const
         {
             return operation.size();
         },  
-        [this](const OldOrdering& ordering)
-        {
-            return ordering.size();
-        },       
         [this](const FoldOperation& fold)
         {
             return fold.size();
@@ -246,10 +238,6 @@ std::string Expression::Summary() const
         {
             return operation.Summary(); 
         },
-        [](const OldOrdering& ordering) -> std::string 
-        {
-            return ordering.Summary();
-        },          
         [](const Container& container) -> std::string 
         {
             return container.Summary();

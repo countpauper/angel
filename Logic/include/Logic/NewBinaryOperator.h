@@ -14,6 +14,8 @@ public:
     virtual Expression operator()(const Expression& lhs, const Expression& rhs) const = 0;
     Tuple operator()(const Tuple& operands) const override;
     unsigned MinimumOperands() const override;
+    unsigned MaximumOperands() const override;
+
     void AddOperand(std::string& str, unsigned index, const Expression& operand) const override;
     static inline const NewBinaryOperator& Find(wchar_t tag) { return OperatorFactory::Get().FindBinary(tag); }
     const NewUnaryOperator* Unary() const override;

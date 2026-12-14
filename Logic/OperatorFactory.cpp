@@ -29,12 +29,14 @@ OperatorFactory::OperatorFactory()
         OperatorCode(OperatorFactory::Xor()),
         
         OperatorCode(OperatorFactory::IfEqual()),
+        OperatorCode(OperatorFactory::IfUnequal()),
         OperatorCode(OperatorFactory::IfSmaller()),
         OperatorCode(OperatorFactory::IfSmallerEqual()),
         OperatorCode(OperatorFactory::IfGreater()),
         OperatorCode(OperatorFactory::IfGreaterEqual()),
         
         OperatorCode(OperatorFactory::Equal()),
+        OperatorCode(OperatorFactory::Unequal()),
         OperatorCode(OperatorFactory::Smaller()),
         OperatorCode(OperatorFactory::SmallerEqual()),
         OperatorCode(OperatorFactory::Greater()),

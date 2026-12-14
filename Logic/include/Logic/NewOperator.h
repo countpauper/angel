@@ -24,6 +24,7 @@ public:
     bool NeedsBracesAround(const Expression& expresison, unsigned index) const;
     unsigned Precedence() const;    
     virtual unsigned MinimumOperands() const = 0;
+    virtual unsigned MaximumOperands() const = 0;
     virtual const class NewUnaryOperator* Unary() const = 0;
     virtual Expression Matches(const Expression& lhs, const Expression& rhs, const Hypothesis& hypothesis) const;
 

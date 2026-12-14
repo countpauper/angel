@@ -23,6 +23,11 @@ unsigned NewUnaryOperator::MinimumOperands() const
     return 1; 
 }
 
+unsigned NewUnaryOperator::MaximumOperands() const
+{
+    return 1;
+}
+
 void NewUnaryOperator::AddOperand(std::string& str, unsigned index, const Expression& operand) const
 {
     std::string result;

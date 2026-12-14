@@ -34,12 +34,14 @@ public:
     static const NewBinaryOperator& Xor();
 
     static const NewUnaryOperator& IfEqual();
+    static const NewUnaryOperator& IfUnequal();
     static const NewUnaryOperator& IfSmaller();
     static const NewUnaryOperator& IfSmallerEqual();
     static const NewUnaryOperator& IfGreater();
     static const NewUnaryOperator& IfGreaterEqual();
 
     static const NewBinaryOperator& Equal();
+    static const NewBinaryOperator& Unequal();
     static const NewBinaryOperator& Smaller();
     static const NewBinaryOperator& SmallerEqual();
     static const NewBinaryOperator& Greater();

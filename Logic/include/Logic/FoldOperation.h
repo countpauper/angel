@@ -29,7 +29,8 @@ public:
 
         if (operands.size() < ope.MinimumOperands())
             throw std::invalid_argument(std::format("{} needs at least {} operands, not {}", ope.Description(), ope.MinimumOperands(), operands.size()));
- 
+        if (operands.size() > ope.MaximumOperands())
+            throw std::invalid_argument(std::format("{} allows at most {} operands, not {}", ope.Description(), ope.MaximumOperands(), operands.size()));
         for(auto& operand: operands) 
         {
             Add(std::move(operand));

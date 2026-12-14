@@ -27,7 +27,6 @@ TEST(Ordering, Construction)
     EXPECT_TRUE(Lesser({Integer(1), Integer(2)}).GetOperator().IsComparator());
     EXPECT_TRUE(Lesser({Integer(1)}).GetOperator().Unary()->IsComparator());
 
-	static_assert(sizeof(OldOrdering(Inequality{}))<=32);
 }
 
 TEST(Ordering, Order)
