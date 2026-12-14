@@ -92,6 +92,18 @@ TEST(Operator, Precedence)
     // EXPECT_LT(MultiOperator{L'⋅'}.Precedence(), PostfixOperator{L'²'}.Precedence());
 }
 
+TEST(Operator, AssociativeOperationsFlatten)
+{
+    for (const BinaryOperator* op : {&OperatorFactory::Sum(), &OperatorFactory::Multiply(),
+                                     &OperatorFactory::And(), &OperatorFactory::Or(), &OperatorFactory::Xor()})
+    {
+        const FoldOperation inner(*op, Tuple{Id("b"), Id("c")});
+        const FoldOperation outer(*op, Tuple{Id("a"), inner});
+        EXPECT_EQ(outer.size(), 3) << std::string(*op);
+        EXPECT_EQ(outer.back(), Id("c")) << std::string(*op);
+    }
+}
+
 TEST(Operator, FactoryIteration)
 {
     const auto& factory = OperatorFactory::Get();

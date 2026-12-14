@@ -42,7 +42,7 @@ unsigned FoldOperation::Add(Expression&& operand)
 {
     if (const auto* op = operand.GetIf<FoldOperation>())
     {
-        if (ope.IsMultiary() && op->ope == ope) 
+        if (ope.IsMultiary() && ope.IsAssociative() && op->ope == ope)
         {
             unsigned total = 0;
             for(auto& item: *op)

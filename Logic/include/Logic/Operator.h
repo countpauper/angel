@@ -33,6 +33,7 @@ public:
     bool IsMultiary() const;
     bool IsPostfix() const;
     bool IsComparator() const;
+    bool IsAssociative() const;
     bool MatchesTag(std::string_view tag) const;
 
     virtual Tuple operator()(const Tuple& operands) const = 0;
@@ -69,6 +70,7 @@ protected:
     };
     friend class OperatorFactory;
     Code op;
+    bool associative = false;
     std::string_view altTag;
     std::string_view description;
     unsigned precedence;

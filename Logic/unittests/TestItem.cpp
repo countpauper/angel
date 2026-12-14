@@ -19,8 +19,7 @@ TEST(Item, Construction)
     EXPECT_THROW(Expression(L'.', (Tuple{List{}})), std::invalid_argument);
     EXPECT_EQ(Expression(L'.', (Tuple{List{}, Integer(1), Integer(2)})),
         Item({List{}, Integer(1), Integer(2)}));
-    EXPECT_EQ(Item(Item(Variable("C"), Id("first")), Id("second")),
-        Item({Variable("C"), Id("first"), Id("second")}));
+    EXPECT_EQ(Item(Id("a"), Item(Id("b"), Id("c"))).back(), Item(Id("b"), Id("c")));    // Item access is a non-associative operation and therefore not flattened
 }
 
 

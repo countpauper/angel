@@ -10,6 +10,7 @@ class And : public CommutativeLeft
 public:
     And() : CommutativeLeft(L'∧', true)
     {
+        associative = true;
         static const Expression _identity{True};
         static const Expression _absorb{False};
         identity = &_identity;

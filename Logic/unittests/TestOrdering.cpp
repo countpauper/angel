@@ -36,6 +36,15 @@ TEST(Ordering, Order)
     EXPECT_EQ(k.Infer(Equation({Integer(1), True})), True);
 }
 
+TEST(Ordering, NestedOrderingKeepsGrouping)
+{
+    const auto inner = Lesser({Integer(1), Integer(2)});
+    const auto nested = Lesser({Integer(2), inner});
+    ASSERT_EQ(nested.size(), 2);
+    EXPECT_EQ(nested.back(), inner);
+    EXPECT_EQ(nested.Simplify(), False);
+}
+
 TEST(Ordering, Simplify)
 {
     EXPECT_EQ(Lesser({Integer(0)}).Simplify(), Lesser({Integer(0)}));

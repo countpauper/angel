@@ -11,6 +11,7 @@ class Multiply : public CommutativeLeft
 public:
     Multiply() : CommutativeLeft(L'⋅', true)
     {
+        associative = true;
         static const Expression _identity{Integer(1)};
         identity = &_identity;
         static const Expression _absorb{Integer(0)};

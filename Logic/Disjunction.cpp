@@ -10,6 +10,7 @@ class Or : public CommutativeLeft
 public:
     Or() : CommutativeLeft(L'∨', true)
     {
+        associative = true;
         static const Expression _identity{False};
         static const Expression _absorb{True};
         identity = &_identity;

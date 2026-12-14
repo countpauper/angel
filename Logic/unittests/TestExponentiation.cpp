@@ -31,6 +31,13 @@ TEST(Exponentiation, Exponentiations)
     EXPECT_EQ(k.Infer(Exponentiation({Integer(2), Exponentiation({Integer(2), Integer(2)})})), Integer(16));
 }
 
+TEST(Exponentiation, NestedPowerKeepsGrouping)
+{
+    const auto nested = Exponentiation({Exponentiation({Integer(2), Integer(3)}), Integer(2)});
+    ASSERT_EQ(nested.size(), 2);
+    EXPECT_EQ(nested.Simplify(), Integer(64));
+}
+
 TEST(Exponentiation, Simplify)
 {
     EXPECT_EQ((Exponentiation({Integer(-3), Integer(3)})).Simplify(), 

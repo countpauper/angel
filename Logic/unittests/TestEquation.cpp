@@ -12,7 +12,7 @@ TEST(Equal, Construction)
     EXPECT_EQ(Equation({Integer(1)}).size(), 1);
     EXPECT_EQ(Equation({Integer(3)}), Equation({Integer(3)}));
     EXPECT_NE(Equation({Integer(3)}), Equation({Integer(3), Integer(2)}));
-    EXPECT_EQ(Equation({Integer(1), Equation({Integer(2), Integer(3)})}).size(), 3);   // flatten same operator 
+    EXPECT_EQ(Equation({Integer(1), Equation({Integer(2), Integer(3)})}).back(), Equation({Integer(2), Integer(3)}));   // Equations are non-associative and therefore not flattened
     EXPECT_EQ(FoldOperation(L'=', Tuple{Integer(-2), Integer(-1)}), Equation({Integer(-2), Integer(-1)}));   
 
     EXPECT_TRUE(Equation({Integer(1), Integer(2)}).GetOperator().IsComparator());

@@ -6,10 +6,10 @@
 namespace Angel::Logic
 {
 
-class IfEqual : public UnaryOperator
+class IfEqual : public Filter
 {
 public:
-    IfEqual() : UnaryOperator(L'=', true)
+    IfEqual() : Filter(L'=')
     {
         precedence = 5; 
         description = "if equal";

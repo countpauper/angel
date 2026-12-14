@@ -10,6 +10,7 @@ class Xor : public CommutativeLeft
 public:
     Xor() : CommutativeLeft(L'⊕', true)
     {
+        associative = true;
         static const Expression _identity{False};
         identity = &_identity;
         absorb = nullptr;

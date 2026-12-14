@@ -25,6 +25,13 @@ TEST(Subtraction, Subtractions)
     EXPECT_EQ(k.Infer(Subtraction({Subtraction({Integer(2)})})), Integer(2));
 }
 
+TEST(Subtraction, NestedSubtractionKeepsGrouping)
+{
+    const auto nested = Subtraction({Integer(10), Subtraction({Integer(5), Integer(2)})});
+    ASSERT_EQ(nested.size(), 2);
+    EXPECT_EQ(nested.Simplify(), Integer(7));
+}
+
 TEST(Subtraction, Simplify)
 {
     EXPECT_EQ((Subtraction({Integer(2)})).Simplify(), Integer(2));

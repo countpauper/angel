@@ -108,6 +108,11 @@ bool Operator::IsComparator() const
     return op.sw.comparison;
 }
 
+bool Operator::IsAssociative() const
+{
+    return associative;
+}
+
 std::string_view Operator::Description() const
 {
     if (!description.empty())
@@ -130,7 +135,7 @@ bool Operator::NeedsBracesAround(const Expression& expression, unsigned index) c
         const auto& expressionOperator = variable->GetOperator();
         if (expressionOperator.Precedence() < Precedence())
             return true;
-        if (!first & expressionOperator.Precedence() == Precedence())
+        if (!first && expressionOperator.Precedence() == Precedence())
             return true; 
     }
     if (const auto* newOperation = expression.GetIf<FoldOperation>())
@@ -140,7 +145,8 @@ bool Operator::NeedsBracesAround(const Expression& expression, unsigned index) c
             return false;
         if (expressionOperator.Precedence() < Precedence())
             return true;
-        if (!first & expressionOperator.Precedence() == Precedence())
+        if (expressionOperator.Precedence() == Precedence() &&
+            (!first || (!IsAssociative() && expressionOperator == *this)))
             return true; 
     }
     return false;

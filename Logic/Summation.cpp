@@ -11,6 +11,7 @@ class Sum : public CommutativeLeft
 public:
     Sum() : CommutativeLeft(L'+', true)
     {
+        associative = true;
         static const Expression _identity{Integer(0)};
         identity = &_identity;
         precedence = 50; 
