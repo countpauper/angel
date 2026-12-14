@@ -1,5 +1,6 @@
 #include "Logic/Knowledge.h"
 #include "Logic/Conjunction.h"
+#include "Logic/Disjunction.h"
 #include "Logic/Expression.h"
 #include "Logic/In.h"
 #include <gtest/gtest.h>

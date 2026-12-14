@@ -2,8 +2,8 @@
 #include "Logic/Comparator.h"
 #include "Logic/Internal/Comparison.h"
 #include "Logic/Internal/Variant.h"
-#include "Logic/Equal.h"
-#include "Logic/Unequal.h"
+#include "Logic/Equation.h"
+#include "Logic/Inequality.h"
 #include "Logic/Lesser.h"
 #include "Logic/LesserEqual.h"
 #include "Logic/Greater.h"
@@ -14,7 +14,7 @@ namespace Angel::Logic
 {
 
 using OrderingVariant = Variant<
-    Unequal>;
+    Inequality>;
 
 class OldOrdering : public OrderingVariant
 {

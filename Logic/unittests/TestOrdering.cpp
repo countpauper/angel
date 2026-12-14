@@ -24,12 +24,12 @@ TEST(Ordering, Construction)
     EXPECT_EQ(Expression(Order(L'>'), {Integer(1), False}), 
         Greater({Integer(1), False}));
     EXPECT_EQ(Expression(OldFilter(L'≠'), {Integer(0)}), 
-        (Unequal{Integer(0)}));   
+        (Inequality{Integer(0)}));
 
     EXPECT_TRUE(Lesser({Integer(1), Integer(2)}).GetOperator().IsComparator());
     EXPECT_TRUE(Lesser({Integer(1)}).GetOperator().Unary()->IsComparator());
 
-	static_assert(sizeof(OldOrdering(Unequal{}))<=32);
+	static_assert(sizeof(OldOrdering(Inequality{}))<=32);
 }
 
 TEST(Ordering, Order)

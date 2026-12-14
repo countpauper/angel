@@ -3,6 +3,7 @@
 #include "Logic/Boolean.h"
 #include "Logic/Knowledge.h"
 #include "Logic/Expression.h"
+#include "Logic/Disjunction.h"
 #include "Logic/Trace.h"
 #include <cassert>
 

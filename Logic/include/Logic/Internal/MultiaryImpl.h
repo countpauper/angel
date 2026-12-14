@@ -2,6 +2,9 @@
 
 #include "Logic/Expression.h"
 #include "Logic/Multiary.h"
+#include "Logic/Conjunction.h"
+#include "Logic/Exclusion.h"
+#include "Logic/Negation.h"
 #include <array>
 #include <cassert>
 

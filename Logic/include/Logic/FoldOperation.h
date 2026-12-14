@@ -83,6 +83,3 @@ std::ostream& operator<<(std::ostream& s, const FoldOperation& e);
 void PrintTo(const FoldOperation&, ::std::ostream* os);
 
 }
-
-#include "Logic/Summation.h"
-#include "Logic/Negation.h"

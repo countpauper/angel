@@ -2,6 +2,9 @@
 #include "Logic/Knowledge.h"
 #include "Logic/Predicate.h"
 #include "Logic/Expression.h"
+#include "Logic/Summation.h"
+#include "Logic/Lesser.h"
+#include "Logic/Id.h"
 
 namespace Angel::Logic::Test
 {

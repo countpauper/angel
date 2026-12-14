@@ -1,6 +1,7 @@
-#include "Logic/Summation.h"
+#include "Logic/Subtraction.h"
 #include "Logic/Expression.h"
 #include "Logic/Internal/FoldStrategies.h"
+
 
 namespace Angel::Logic
 {

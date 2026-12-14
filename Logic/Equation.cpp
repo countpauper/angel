@@ -1,4 +1,4 @@
-#include "Logic/Equal.h"
+#include "Logic/Equation.h"
 #include "Logic/Internal/Filter.h"
 #include "Logic/Expression.h"
 #include "Logic/Internal/FoldStrategies.h"

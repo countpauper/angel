@@ -2,6 +2,9 @@
 #include "Logic/Knowledge.h"
 #include "Logic/Logarithm.h"
 #include "Logic/Expression.h"
+#include "Logic/Exponentiation.h"
+#include "Logic/Division.h"
+
 #include <cmath>
 
 namespace Angel::Logic::Test

@@ -1,7 +1,11 @@
 #include <gtest/gtest.h>
 #include "Logic/Knowledge.h"
 #include "Logic/Exponentiation.h"
+#include "Logic/Logarithm.h"
+#include "Logic/Division.h"
+#include "Logic/Summation.h"
 #include "Logic/Expression.h"
+
 #include <cmath>
 
 namespace Angel::Logic::Test

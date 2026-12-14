@@ -1,6 +1,10 @@
 #include <gtest/gtest.h>
 #include "Logic/Expression.h"
 #include "Logic/Knowledge.h"
+#include "Logic/Equation.h"
+#include "Logic/Disjunction.h"
+#include "Logic/Summation.h"
+
 #include "Logic/Trace.h"
 #include <utility>
 

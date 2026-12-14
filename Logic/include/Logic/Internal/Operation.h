@@ -1,16 +1,5 @@
 #pragma once
 
-#include "Logic/Negative.h"
-#include "Logic/Subtraction.h"
-#include "Logic/Multiplication.h"
-#include "Logic/Division.h"
-#include "Logic/Exponentiation.h"
-#include "Logic/Logarithm.h"
-
-#include "Logic/Negation.h"
-#include "Logic/Conjunction.h"
-#include "Logic/Disjunction.h"
-#include "Logic/Exclusion.h"
 #include "Logic/Variable.h"
 #include "Logic/Item.h"
 #include "Logic/Internal/Variant.h"

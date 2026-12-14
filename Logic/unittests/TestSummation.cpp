@@ -1,6 +1,10 @@
 #include <gtest/gtest.h>
+#include "Logic/Summation.h"
 #include "Logic/Knowledge.h"
 #include "Logic/Expression.h"
+#include "Logic/Subtraction.h"
+#include "Logic/Multiplication.h"
+#include "Logic/Id.h"
 
 namespace Angel::Logic::Test
 {

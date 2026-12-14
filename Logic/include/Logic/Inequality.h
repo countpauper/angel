@@ -5,10 +5,10 @@
 namespace Angel::Logic
 {
 
-class Unequal : public Comparison<Unequal>
+class Inequality : public Comparison<Inequality>
 {
 public:
-    using Comparison<Unequal>::Comparison;
+    using Comparison<Inequality>::Comparison;
     constexpr static Order ope{L'≠'};
 };
 
