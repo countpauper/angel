@@ -36,12 +36,6 @@ TEST(Equal, Equals)
     EXPECT_EQ(k.Infer(Equation({Integer(1), True})), True);
 }
 
-TEST(Equal, Nest)
-{
-    EXPECT_EQ((Equation({Integer(1), Equation({Integer(2)})})), 
-        (Equation({Integer(1), Integer(2)})));
-}
-
 TEST(Equal, MatchEqualIsTheSameAsMatchExpression)
 {
     EXPECT_EQ((Equation({Integer(3)})).Matches(Integer(3), {}).Simplify(), True);

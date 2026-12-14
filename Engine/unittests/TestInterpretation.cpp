@@ -2,6 +2,12 @@
 #include "Engine/Interpreter.h"
 #include "Logic/Knowledge.h"
 #include "Logic/Expression.h"
+#include "Logic/Summation.h"
+#include "Logic/Division.h"
+#include "Logic/Multiplication.h"
+#include "Logic/Subtraction.h"
+#include "Logic/Division.h"
+#include "Logic/Exponentiation.h"
 #include <gtest/gtest.h>
 
 namespace Angel::Engine::Test
