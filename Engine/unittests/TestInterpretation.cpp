@@ -66,6 +66,40 @@ TEST(Interpretation, Precedence)
         })));
 }
 
+TEST(Interpretation, BinaryGrouping)
+{
+    AngelInterpreter interpreter;
+    Parser::Source highOnRight("2*3+4*5?");
+    EXPECT_EQ(interpreter.InterpretQuery(highOnRight),
+        Logic::Summation({Logic::Multiplication({Logic::Integer(2), Logic::Integer(3)}),
+                          Logic::Multiplication({Logic::Integer(4), Logic::Integer(5)})}));
+    Parser::Source sameOperatorAcrossPrecedence("1+2*3+4?");
+    EXPECT_EQ(interpreter.InterpretQuery(sameOperatorAcrossPrecedence),
+        Logic::Summation({Logic::Integer(1), Logic::Multiplication({Logic::Integer(2), Logic::Integer(3)}), Logic::Integer(4)}));
+    Parser::Source braces("(2+3)*4?");
+    EXPECT_EQ(interpreter.InterpretQuery(braces),
+        Logic::Multiplication({Logic::Summation({Logic::Integer(2), Logic::Integer(3)}), Logic::Integer(4)}));
+    Parser::Source rightBraces("8-(3-2)?");
+    EXPECT_EQ(interpreter.InterpretQuery(rightBraces),
+        Logic::Subtraction({Logic::Integer(8), Logic::Subtraction({Logic::Integer(3), Logic::Integer(2)})}));
+    Parser::Source subtraction("8-3-2?");
+    EXPECT_EQ(interpreter.InterpretQuery(subtraction),
+        Logic::Subtraction({Logic::Integer(8), Logic::Integer(3), Logic::Integer(2)}));
+    Parser::Source powers("2**3**2?");
+    EXPECT_EQ(interpreter.InterpretQuery(powers),
+        Logic::Exponentiation({Logic::Integer(2), Logic::Integer(3), Logic::Integer(2)}));
+    Parser::Source bracedPowers("2**(3**2)?");
+    EXPECT_EQ(interpreter.InterpretQuery(bracedPowers),
+        Logic::Exponentiation({Logic::Integer(2), Logic::Exponentiation({Logic::Integer(3), Logic::Integer(2)})}));
+    Parser::Source nestedPrecedence("1+2*3**4?");
+    EXPECT_EQ(interpreter.InterpretQuery(nestedPrecedence),
+        Logic::Summation({Logic::Integer(1), Logic::Multiplication({Logic::Integer(2),
+            Logic::Exponentiation({Logic::Integer(3), Logic::Integer(4)})})}));
+    Parser::Source ordering("1<2<3?");
+    EXPECT_EQ(interpreter.InterpretQuery(ordering),
+        Logic::Lesser({Logic::Integer(1), Logic::Integer(2), Logic::Integer(3)}));
+}
+
 TEST(Interpretation, Braces)
 {
     AngelInterpreter interpreter;
@@ -73,6 +107,15 @@ TEST(Interpretation, Braces)
     Parser::Source source("0⋅(true-2)⋅3?");
     EXPECT_EQ(interpreter.InterpretQuery(source), 
         Logic::Multiplication({Logic::Integer(0), Logic::Subtraction({Logic::Predicate("true"),  Logic::Integer(2)}), Logic::Integer(3)}));
+}
+
+TEST(Interpretation, AssociationPrecedence)
+{
+    AngelInterpreter interpreter;
+    Parser::Source source("1+2:3*4?");
+    EXPECT_EQ(interpreter.InterpretQuery(source),
+        Logic::Association(Logic::Summation({Logic::Integer(1), Logic::Integer(2)}),
+                           Logic::Multiplication({Logic::Integer(3), Logic::Integer(4)})));
 }
 
 TEST(Interpretation, List)

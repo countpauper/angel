@@ -2,6 +2,8 @@
 #include "Logic/Knowledge.h"
 #include "Logic/Expression.h"
 #include <gtest/gtest.h>
+#include <stdexcept>
+#include <string>
 
 namespace Angel::Engine::Test
 {
@@ -10,8 +12,11 @@ TEST(Defaults, Help)
 {
     Logic::Knowledge k;
     AddDefaults(k);
+    k.Know(Logic::Predicate("cat"));
     auto help = k.Infer(Logic::Predicate("help"));
-    EXPECT_TRUE(Logic::to_string(help).find("List") != std::string::npos);
+    EXPECT_NE(Logic::to_string(help).find("help() : List all functions."), std::string::npos) << help;
+    EXPECT_NE(Logic::to_string(help).find("delete($id) : Remove all the functions"), std::string::npos) << help;
+    EXPECT_NE(Logic::to_string(help).find("cat() : true"), std::string::npos) << help;
 
     EXPECT_THROW(k.Infer(Logic::Predicate("help", {Logic::Id("cheese")})), std::runtime_error);
 

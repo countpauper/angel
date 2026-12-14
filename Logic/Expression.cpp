@@ -238,10 +238,6 @@ std::string Expression::Summary() const
         {
             return container.Summary();
         },
-        [](const Logic::Association& a) -> std::string
-        {
-            return std::format("{} : {}", a.Left().Summary(), a.Right().Summary());
-        },
         [this](const Logic::Predicate& p) -> std::string
         {
             return Logic::to_string(*this);

@@ -8,6 +8,7 @@
 #include <ranges>
 #include <map>
 #include <format>
+#include <functional>
 
 namespace Angel::Logic
 {
@@ -76,7 +77,7 @@ protected:
     void AddOperand(std::string& str, unsigned index, const Expression& e) const;
 private:
 
-    const Operator& ope;
+    std::reference_wrapper<const Operator> ope;
 };
 
 std::ostream& operator<<(std::ostream& s, const FoldOperation& e);

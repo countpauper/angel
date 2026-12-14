@@ -37,10 +37,15 @@ protected:
     }
 };
 
-const Operator& Association::GetOperator() const
+const BinaryOperator& OperatorFactory::Associate()
 {
     static const AssociationOperator op;
     return op;
+}
+
+const Operator& Association::GetOperator() const
+{
+    return OperatorFactory::Associate();
 }
 
 Association& Association::operator=(const Association& o)

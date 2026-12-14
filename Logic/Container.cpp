@@ -245,6 +245,10 @@ bool Container::operator<(const Container& o) const
 std::string Container::Summary() const
 {
     return std::visit(overloaded_visit{
+         [](const Association& association) -> std::string
+         {
+            return std::format("{} : {}", association.Left().Summary(), association.Right().Summary());
+         },
          [this](const All& all) -> std::string 
          {
             if (all)

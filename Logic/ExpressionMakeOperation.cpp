@@ -14,8 +14,15 @@ Expression::Expression(wchar_t tag, Expression&& operand)
 }
 
 Expression::Expression(wchar_t tag, Tuple&& operands)
-    : ExpressionVariant(FoldOperation(tag, std::move(operands)))
 {
+    if (tag == L'←')
+    {
+        if (operands.size() != 2)
+            throw std::invalid_argument("Association requires two operands");
+        emplace<Container>(Association(std::move(operands[0]), std::move(operands[1])));
+    }
+    else
+        emplace<FoldOperation>(tag, std::move(operands));
 }
 
 }

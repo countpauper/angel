@@ -21,6 +21,11 @@ TEST(Association, Construction)
     EXPECT_EQ(op.MaximumOperands(), 2);
     const auto* binary = dynamic_cast<const BinaryOperator*>(&op);
     ASSERT_NE(binary, nullptr);
+    EXPECT_EQ(&BinaryOperator::Find(L'←'), binary);
+    EXPECT_EQ(&BinaryOperator::Find(":"), binary);
+    EXPECT_EQ(Expression(L'←', (Tuple{Id("ginny"), Integer(3)})), association);
+    EXPECT_THROW(Expression(L'←', Tuple{}), std::invalid_argument);
+    EXPECT_THROW(Expression(L'←', (Tuple{Id("a"), Id("b"), Id("c")})), std::invalid_argument);
     EXPECT_EQ((*binary)(Id("ginny"), Integer(3)), association);
     EXPECT_THROW(op(Tuple{Id("ginny")}), std::invalid_argument);
     static_assert(sizeof(Association)<=16);
@@ -46,6 +51,11 @@ TEST(Association, to_string)
 	EXPECT_EQ(to_string(Association{Id("ginny"), Integer(4)}), "ginny:4");
 	EXPECT_EQ(to_string(Association{Id("ginny"), Id("gizmo")}), "ginny:gizmo");
 	EXPECT_EQ(to_string(Association{Predicate("cat"), Id("gizmo")}), "cat()←gizmo");
+}
+
+TEST(Association, Summary)
+{
+    EXPECT_EQ(Expression(Association{Id("ginny"), Integer(3)}).Summary(), "ginny : 3");
 }
 
 TEST(Association, Simplify)

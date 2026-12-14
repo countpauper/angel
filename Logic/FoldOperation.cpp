@@ -42,7 +42,7 @@ unsigned FoldOperation::Add(Expression&& operand)
 {
     if (const auto* op = operand.GetIf<FoldOperation>())
     {
-        if (ope.IsMultiary() && ope.IsAssociative() && op->ope == ope)
+        if (ope.get().IsMultiary() && ope.get().IsAssociative() && op->ope.get() == ope.get())
         {
             unsigned total = 0;
             for(auto& item: *op)
@@ -64,11 +64,7 @@ unsigned FoldOperation::Add(const Expression& operand)
 
 FoldOperation& FoldOperation::operator=(const FoldOperation& o)
 {
-    if (o.ope != ope)
-    {
-        throw std::invalid_argument(std::format("Can't assign {} operation to {}", 
-            o.ope.Description(), ope.Description()));
-    }
+    ope = o.ope;
     Base::operator=(o);
     return *this;
 }
@@ -77,7 +73,7 @@ Expression FoldOperation::Simplify() const
 {
     // TODO: Optimize moving contents into new 
     Tuple simple = Base::SimplifyItems();
-    Tuple result(ope(simple));
+    Tuple result(ope.get()(simple));
     if (result.size()==1) 
     {
         std::cout << *this << "=" << result.front() << std::endl;
@@ -85,7 +81,7 @@ Expression FoldOperation::Simplify() const
     }
     else
     {
-        std::cout <<  *this << "=" << std::string(ope) << " with " << result.size() << " operands " << std::endl;
+        std::cout <<  *this << "=" << std::string(ope.get()) << " with " << result.size() << " operands " << std::endl;
         return FoldOperation(ope, std::move(result));
     }
 }
@@ -96,15 +92,15 @@ Expression FoldOperation::Substitute(const Hypothesis& hypothesis) const
 
 Expression FoldOperation::Matches(const Expression& e, const Hypothesis& hypothesis) const 
 {
-    if (ope.Unary() && size() == 1)
-        return ope.Unary()->Matches(*this, e, hypothesis);
+    if (ope.get().Unary() && size() == 1)
+        return ope.get().Unary()->Matches(*this, e, hypothesis);
     else 
-        return ope.Matches(*this, e, hypothesis);
+        return ope.get().Matches(*this, e, hypothesis);
 }
 
 Expression FoldOperation::Infer(const class Knowledge& knowledge, const Hypothesis& hypothesis, Trace& trace) const
 {
-    return ope.Infer(*this, knowledge, hypothesis, trace);
+    return ope.get().Infer(*this, knowledge, hypothesis, trace);
 }
 
 Expression Operator::Infer(const FoldOperation& operation, const class Knowledge& knowledge,
@@ -140,17 +136,17 @@ std::string FoldOperation::Summary() const
 
 bool FoldOperation::operator==(const FoldOperation& rhs) const
 {
-    return ope == rhs.ope && Tuple::operator==(rhs);
+    return ope.get() == rhs.ope.get() && Tuple::operator==(rhs);
 }
 
 FoldOperation::operator bool() const
 {
-    return bool(ope);
+    return bool(ope.get());
 }
 
 std::size_t FoldOperation::Hash() const
 {
-    return Tuple::Hash() ^ ope.Hash();
+    return Tuple::Hash() ^ ope.get().Hash();
 }
 
 
@@ -179,25 +175,25 @@ FoldOperation FoldOperation::Solve(const Expression& target, Expression&& substi
         return FoldOperation();  // can't be solved, return NULL operation indicates failure 
     if (it == begin())
     {
-        return ope.InvertLeft(std::move(substitute), RemainingOperands(ope, std::ranges::subrange(it+1, end())));
+        return ope.get().InvertLeft(std::move(substitute), RemainingOperands(ope, std::ranges::subrange(it+1, end())));
     }
     else if (it == end()-1)
     {
-        return ope.InvertRight(RemainingOperands(ope, std::ranges::subrange(begin(), it)), std::move(substitute));
+        return ope.get().InvertRight(RemainingOperands(ope, std::ranges::subrange(begin(), it)), std::move(substitute));
     }
     else
     {
-        return ope.InvertRight(RemainingOperands(ope, std::ranges::subrange(begin(), it)), 
-            ope.InvertLeft(std::move(substitute), 
+        return ope.get().InvertRight(RemainingOperands(ope, std::ranges::subrange(begin(), it)), 
+            ope.get().InvertLeft(std::move(substitute), 
                 RemainingOperands(ope, std::ranges::subrange(it+1, end()))));
     }
 }
 
 void FoldOperation::AddOperand(std::string& str, unsigned index, const Expression& e) const
 {
-    if (size() == 1 && ope.Unary())
-        return ope.Unary()->AddOperand(str, index, e);
-    ope.AddOperand(str, index, e);
+    if (size() == 1 && ope.get().Unary())
+        return ope.get().Unary()->AddOperand(str, index, e);
+    ope.get().AddOperand(str, index, e);
 }
 
 

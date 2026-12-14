@@ -62,6 +62,7 @@ public:
     static const BinaryOperator& Or();
     static const BinaryOperator& Xor();
     static const BinaryOperator& Item();
+    static const BinaryOperator& Associate();
 
     static const UnaryOperator& IfEqual();
     static const UnaryOperator& IfUnequal();

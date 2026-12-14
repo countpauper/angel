@@ -28,6 +28,7 @@ OperatorFactory::OperatorFactory()
         OperatorCode(OperatorFactory::Or()),
         OperatorCode(OperatorFactory::Xor()),
         OperatorCode(OperatorFactory::Item()),
+        OperatorCode(OperatorFactory::Associate()),
         
         OperatorCode(OperatorFactory::IfEqual()),
         OperatorCode(OperatorFactory::IfUnequal()),

@@ -31,12 +31,7 @@ AngelInterpreter::AngelInterpreter() :
 {
 }
 
-struct ParseState 
-{
-    bool braces : 1 = false;
-};
-
-std::pair<Logic::Expression, ParseState> GenerateExpression(const Parser::ParsedSymbol& expressionSymbol, Parser::SymbolStream& parse, bool allowId=false);
+Logic::Expression GenerateExpression(const Parser::ParsedSymbol& expressionSymbol, Parser::SymbolStream& parse, bool allowId=false);
 std::vector<Logic::Expression> GenerateSequence(Parser::SymbolStream& parse);
 
 
@@ -186,7 +181,7 @@ Logic::Expression GenerateUnaryOperation(UnaryOperators& operators, Logic::Expre
     return operand;
 }
 
-std::pair<Logic::Expression, ParseState> GenerateValue(Parser::SymbolStream& parse, bool allowId)
+Logic::Expression GenerateValue(Parser::SymbolStream& parse, bool allowId)
 {
     Parser::ParsedSymbol input;
     UnaryOperators unary_ops;
@@ -199,39 +194,50 @@ std::pair<Logic::Expression, ParseState> GenerateValue(Parser::SymbolStream& par
         }        
         if (input.symbol == Parser::Symbol("braced-expression"))
         {
-            Logic::Expression expression = GenerateExpression(SkipTo(parse, "expression"), parse, allowId).first;
-            expression = GenerateUnaryOperation(unary_ops, std::move(expression));
-            return std::make_pair(expression, ParseState{.braces=true});
+            Logic::Expression expression = GenerateExpression(SkipTo(parse, "expression"), parse, allowId);
+            return GenerateUnaryOperation(unary_ops, std::move(expression));
         }
         else if (input.symbol == Parser::Symbol("object"))
         {   
             Logic::Expression expression = GenerateObject(parse, allowId);
-            expression = GenerateUnaryOperation(unary_ops, std::move(expression));
-            return std::make_pair(expression,ParseState{});
+            return GenerateUnaryOperation(unary_ops, std::move(expression));
         }
     }
     throw std::runtime_error("Unexpected end of file when looking for value");
 }
 
-static Logic::Expression MakeBinaryOperation(wchar_t op, Logic::Expression&& lhs, Logic::Expression&& rhs)
+struct BinaryOperand
 {
-    if (op == L'←')
-        return Logic::Association(std::move(lhs), std::move(rhs));
-    return Logic::Expression(op, Logic::Tuple{std::move(lhs), std::move(rhs)});
+    wchar_t tag;
+    const Logic::BinaryOperator& op;
+    Logic::Expression value;
+};
+
+static Logic::Expression GenerateBinaryOperation(Logic::Expression lhs, std::vector<BinaryOperand>& operands,
+    std::size_t& next, unsigned minimumPrecedence)
+{
+    while (next < operands.size() && operands[next].op.Precedence() >= minimumPrecedence)
+    {
+        const auto tag = operands[next].tag;
+        const auto& op = operands[next].op;
+        Logic::Tuple terms;
+        terms.push_back(std::move(lhs));
+        do
+        {
+            auto rhs = std::move(operands[next++].value);
+            terms.push_back(GenerateBinaryOperation(std::move(rhs), operands, next, op.Precedence() + 1));
+        } while (op.IsMultiary() && next < operands.size() && operands[next].tag == tag);
+        lhs = Logic::Expression(tag, std::move(terms));
+    }
+    return lhs;
 }
 
-Logic::Expression GenerateOperation(wchar_t op, Logic::Expression&& lhs, Parser::SymbolStream& parse, bool allowId)
-{
-    auto rhs = GenerateValue(parse, allowId).first;
-    return MakeBinaryOperation(op, std::move(lhs), std::move(rhs));
-}
 
-
-std::pair<Logic::Expression, ParseState> GenerateExpression(const Parser::ParsedSymbol& expressionSymbol, Parser::SymbolStream& parse, bool allowId)
+Logic::Expression GenerateExpression(const Parser::ParsedSymbol& expressionSymbol, Parser::SymbolStream& parse, bool allowId)
 {
     Parser::ParsedSymbol input;
     Logic::Expression expression;
-    ParseState state;
+    std::vector<BinaryOperand> operands;
     ++tab;
     while(!parse.eof())
     {   
@@ -243,8 +249,8 @@ std::pair<Logic::Expression, ParseState> GenerateExpression(const Parser::Parsed
             if (!expression)
                 throw std::runtime_error(std::format("Unexpected operator {} must follow operand", operatorTag));
 
-            expression = GenerateOperation(op, std::move(expression), parse, allowId);
-            state.braces = false;
+            const auto& binary = Logic::BinaryOperator::Find(op);
+            operands.push_back({op, binary, GenerateValue(parse, allowId)});
         }
         if (input.symbol == Parser::Symbol("prefix-operator"))
         {
@@ -252,13 +258,13 @@ std::pair<Logic::Expression, ParseState> GenerateExpression(const Parser::Parsed
         }
         if (input.symbol == Parser::Symbol("value"))
         {
-            auto [vexpression, vstate] = GenerateValue(parse, allowId);
-            expression = std::move(vexpression);
-            state = std::move(vstate);
+            expression = GenerateValue(parse, allowId);
         }
         else if (input.symbol == Parser::Symbol("-expression"))
         {
             assert(expression);
+            std::size_t next = 0;
+            expression = GenerateBinaryOperation(std::move(expression), operands, next, 0);
             Logging::Log<Logging::DEBUG>("{}`{}` = {}", std::string(tab), expressionSymbol.location.extract(), Logic::to_string(expression));
             break;
         }
@@ -267,7 +273,7 @@ std::pair<Logic::Expression, ParseState> GenerateExpression(const Parser::Parsed
     }
     
     --tab;
-    return std::make_pair(std::move(expression), state);
+    return expression;
 }
 
 std::vector<Logic::Expression> GenerateSequence(Parser::SymbolStream& parse)
@@ -279,7 +285,7 @@ std::vector<Logic::Expression> GenerateSequence(Parser::SymbolStream& parse)
         parse >> input;
         if (input.symbol == Parser::Symbol("expression"))
         {
-            result.emplace_back(GenerateExpression(input, parse, true).first);
+            result.emplace_back(GenerateExpression(input, parse, true));
         }
         else if (input.symbol == Parser::Symbol("-sequence"))
         {
@@ -316,7 +322,7 @@ void GenerateAxiom(Parser::SymbolStream& parse, Logic::Knowledge& knowledge)
         }
         else if (input.symbol == Parser::Symbol("expression"))
         {
-            Logic::Expression terms = GenerateExpression(input, parse, true).first;
+            Logic::Expression terms = GenerateExpression(input, parse, true);
             Logic::Association clause{std::move(predicate), std::move(terms)};
             assert(!tab);
             Logging::Log<Logging::INFO>("# {}", Logic::to_string(clause));
@@ -400,7 +406,7 @@ Logic::Expression AngelInterpreter::InterpretQuery(const ::Parser::Source& sourc
     Parser::SymbolStream os;
     parser.Parse(source, os, "query"); 
     tab = 0;
-    return GenerateExpression(SkipTo(os, "expression"), os).first;
+    return GenerateExpression(SkipTo(os, "expression"), os);
 }
 
 }
