@@ -6,9 +6,30 @@
 namespace Angel::Logic
 {
 
+class VariableOperator : public NewUnaryOperator
+{
+public:
+    VariableOperator() : NewUnaryOperator(L'$')
+    {
+        precedence = 100;
+        description = "value of";
+    }
+
+    Expression operator()(const Expression& operand) const override
+    {
+        return Variable(operand);
+    }
+};
+
 Variable::Variable(const std::string_view name) :
 	Individual(name.empty()?Expression():Id(name))
 {
+}
+
+const NewOperator& Variable::GetOperator() const
+{
+    static const VariableOperator op;
+    return op;
 }
 
 bool Variable::operator==(const Variable& var) const

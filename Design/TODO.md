@@ -73,6 +73,7 @@ Plan:
  - [ ] Clean up FlatTuple 
  - [ ] Implement In and enable test in Conjunction and Discjunction 
  - [ ] Add Comparison (what started this all) for subset 
+ - [ ] Item matching TODO (see Match tests )
  
 ## Backlog 
 - [*] Get back up 

@@ -40,9 +40,9 @@ std::size_t Expression::size() const
         {
             return container.size();
         },
-        [this](const Operation& operation)
+        [this](const Variable& variable)
         {
-            return operation.size();
+            return variable.size();
         },  
         [this](const FoldOperation& fold)
         {
@@ -234,10 +234,6 @@ std::string Expression::Summary() const
         {
             return std::string(fn.ShortDescription());
         },
-        [](const Operation& operation) -> std::string 
-        {
-            return operation.Summary(); 
-        },
         [](const Container& container) -> std::string 
         {
             return container.Summary();
@@ -250,9 +246,10 @@ std::string Expression::Summary() const
         {
             return Logic::to_string(*this);
         },
-        [this](const Logic::Variable& v) -> std::string
+        [](const Logic::Variable& v) -> std::string
         {
-             return Logic::to_string(*this);
+            return std::format("{} with {} term{}", v.GetOperator().Description(),
+                v.size(), v.size() == 1 ? "" : "s");
         },
         [this](const auto& obj) 
         {

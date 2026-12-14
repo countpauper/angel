@@ -151,9 +151,9 @@ Expression Operator::Absorb() const
 bool Operator::NeedsBracesAround(const Expression& expression, unsigned index) const
 {
     bool first = index==0;
-    if (const auto* operation = expression.GetIf<Operation>())
+    if (const auto* variable = expression.GetIf<Variable>())
     {
-        auto expressionOperator = operation->GetOperator();
+        const auto& expressionOperator = variable->GetOperator();
         if (expressionOperator.Precedence() < Precedence())
             return true;
         if (!first & expressionOperator.Precedence() == Precedence())

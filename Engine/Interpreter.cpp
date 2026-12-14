@@ -186,62 +186,9 @@ static Logic::Expression MakeBinaryOperation(Logic::Operator op, Logic::Expressi
     return Logic::Expression(op.op.sw.unicode, Logic::Tuple{std::move(lhs), std::move(rhs)});
 }
 
-Logic::Expression GenerateOperation(Logic::Operator op, Logic::Expression&& lhs, ParseState lhstate, Parser::SymbolStream& parse, bool allowId)
+Logic::Expression GenerateOperation(Logic::Operator op, Logic::Expression&& lhs, Parser::SymbolStream& parse, bool allowId)
 {
-    auto [rhs, rhstate] = GenerateValue(parse, allowId);
-    if (auto* operation = lhs.GetIf<Logic::Operation>())
-    {
-        if (operation->GetOperator() == op && op.Operands() > 2)
-        {
-            Logging::Log<Logging::DEBUG>("{} Append {}  {}  {}", 
-                std::string(tab),
-                Logic::to_string(*operation),
-                std::string(op), 
-                Logic::to_string(rhs));
-            operation->AddRight(std::move(rhs));
-            return *operation;;
-        }
-        else if (lhstate.braces)
-        {
-            Logging::Log<Logging::DEBUG>("{} LHS braced: ({})  {}  {} ", 
-                std::string(tab),
-                Logic::to_string(lhs), std::string(op), Logic::to_string(rhs));
-        }
-        else if (rhstate.braces)
-        {
-            Logging::Log<Logging::DEBUG>("{} RHS braced: {}  {}  ({}) ", 
-                std::string(tab),
-                Logic::to_string(lhs), std::string(op), Logic::to_string(rhs));
-        }
-        else if (operation->GetOperator().Precedence() < op.Precedence())
-        {
-            auto adoptedOperand = operation->RemoveRight();
-            auto highPrecedenceOperation = MakeBinaryOperation(op, std::move(adoptedOperand), std::move(rhs));
-            Logging::Log<Logging::DEBUG>("{} LHS Op {} < {}. Substitute {} before {}", 
-                std::string(tab),
-                std::string(operation->GetOperator()), 
-                std::string(op), 
-                Logic::to_string(highPrecedenceOperation),
-                Logic::to_string(*operation));
-            operation->AddRight(std::move(highPrecedenceOperation));
-            return std::move(lhs);
-        }
-        else 
-        {
-            Logging::Log<Logging::DEBUG>("{} LHS Op {} >= {}. Nest {} in {}", 
-                std::string(tab),
-                std::string(operation->GetOperator()), 
-                std::string(op), 
-                Logic::to_string(*operation),
-                Logic::to_string(rhs));
-        }
-    }
-    else 
-    {
-        Logging::Log<Logging::DEBUG>("{} RHS is a value: new {}  {}  {} ", 
-            std::string(tab),            
-            Logic::to_string(lhs), std::string(op), Logic::to_string(rhs));
-    }
+    auto rhs = GenerateValue(parse, allowId).first;
     return MakeBinaryOperation(op, std::move(lhs), std::move(rhs));
 }
 
@@ -265,7 +212,7 @@ std::pair<Logic::Expression, ParseState> GenerateExpression(const Parser::Parsed
             if (!expression)
                 throw std::runtime_error(std::format("Unexpected operator {} must follow operand", operatorTag));
 
-            expression = GenerateOperation(op, std::move(expression), state, parse, allowId);
+            expression = GenerateOperation(op, std::move(expression), parse, allowId);
             state.braces = false;
         }
         if (input.symbol == Parser::Symbol("prefix-operator"))

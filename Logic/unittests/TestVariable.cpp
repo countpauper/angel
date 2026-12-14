@@ -19,6 +19,36 @@ TEST(Variable, Construction)
 	static_assert(sizeof(Variable)<=24);
 }
 
+TEST(Variable, ExpressionAlternative)
+{
+    Expression expression = Variable("Test");
+    ASSERT_TRUE(std::holds_alternative<Variable>(expression));
+    ASSERT_NE(expression.GetIf<Variable>(), nullptr);
+    EXPECT_EQ(expression.Get<Variable>(), Variable("Test"));
+    EXPECT_TRUE(expression.Is<Variable>());
+    EXPECT_EQ(expression.AlternativeTypeId(), typeid(Variable));
+    EXPECT_EQ(expression.size(), 1);
+    EXPECT_EQ(expression.Summary(), "value of with 1 term");
+
+    const Expression byTag(L'$', Id("Test"));
+    ASSERT_TRUE(std::holds_alternative<Variable>(byTag));
+    ASSERT_NE(byTag.GetIf<Variable>(), nullptr);
+    EXPECT_EQ(byTag.Get<Variable>(), Variable("Test"));
+}
+
+TEST(Variable, Operator)
+{
+    const Variable variable("Test");
+    const auto& op = variable.GetOperator();
+    EXPECT_EQ(std::string(op), "$");
+    EXPECT_TRUE(op.IsUnary());
+    EXPECT_EQ(op.Precedence(), Variable::ope.Precedence());
+    EXPECT_EQ(&op, &Variable("Other").GetOperator());
+    const auto* unary = dynamic_cast<const NewUnaryOperator*>(&op);
+    ASSERT_NE(unary, nullptr);
+    EXPECT_EQ((*unary)(Id("Name")), Variable("Name"));
+}
+
 TEST(Variable, IsAnAssumption)
 {
 	EXPECT_EQ(Variable("T").Assumptions(), (Set{Variable("T")}));

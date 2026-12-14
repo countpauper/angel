@@ -120,11 +120,9 @@ unsigned NewOperator::Precedence() const
 bool NewOperator::NeedsBracesAround(const Expression& expression, unsigned index) const
 {
     bool first = index==0;
-    if (const auto* operation = expression.GetIf<Operation>())
+    if (const auto* variable = expression.GetIf<Variable>())
     {
-        auto expressionOperator = operation->GetOperator();
-        if (expressionOperator.Operands()>1 && operation->size()<2)
-            return false;
+        const auto& expressionOperator = variable->GetOperator();
         if (expressionOperator.Precedence() < Precedence())
             return true;
         if (!first & expressionOperator.Precedence() == Precedence())

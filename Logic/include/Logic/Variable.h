@@ -8,6 +8,7 @@ namespace Angel::Logic
 {
 class Expression;
 class Hypothesis;
+class NewOperator;
 
 
 // A variable is a sub category of Expression that can be assigned a value 
@@ -25,8 +26,9 @@ public:
     Expression Matches(const Expression& expression, const Hypothesis& hypothesis, bool reverse=false) const;
     Expression Substitute(const Hypothesis& hypothesis) const;
     Expression Infer(const class Knowledge& k, const Hypothesis& hypothesis, Trace& trace) const;
+    const NewOperator& GetOperator() const;
     constexpr static PrefixOperator ope{L'$'};
-    using Pariant = class Operation;
+    using Pariant = class Expression;
 };
 
 

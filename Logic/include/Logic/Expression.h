@@ -11,7 +11,6 @@
 #include "Logic/LesserEqual.h"
 #include "Logic/Greater.h"
 #include "Logic/GreaterEqual.h"
-#include "Logic/Internal/Operation.h"
 #include "Logic/FoldOperation.h"
 #include "Logic/Function.h"
 #include "Logic/Association.h"
@@ -31,7 +30,7 @@ using ExpressionVariant = Variant<
     Id, String, 
     Container,
     Predicate,
-    Operation, 
+    Variable,
     FoldOperation>;
 
 template <typename T, typename O>
@@ -48,8 +47,6 @@ public:
     using ExpressionVariant::ExpressionVariant;
     template<is_alternative<Container> T>
     Expression(const T& v) : Expression(Container(v)) {} 
-    template<is_alternative<Operation> T>
-    Expression(const T& v) : Expression(Operation(v)) {} 
     template<is_alternative<Number> T>
     Expression(const T& v) : Expression(Number(v)) {} 
 
@@ -74,11 +71,6 @@ public:
         else if constexpr (is_alternative<CT, Container>)
         {
             auto sub = GetIf<Container>();
-            return (sub) && sub->template Is<CT>();
-        }
-        else if constexpr (is_alternative<CT, Operation>)
-        {
-            auto sub = GetIf<Operation>();
             return (sub) && sub->template Is<CT>();
         }
         else
@@ -121,24 +113,6 @@ public:
         return sub->template GetIf<T>();
     }
 
-    template<is_alternative<Operation> T>
-    const T* GetIf() const 
-    {
-        auto sub = GetIf<Operation>();
-        if (!sub)
-            return nullptr;
-        return sub->template GetIf<T>();
-    }
-
-    template<is_alternative<Operation> T>
-    T* GetIf() 
-    {
-        auto sub = GetIf<Operation>();
-        if (!sub)
-            return nullptr;
-        return sub->template GetIf<T>();
-    }
-
     template<is_alternative<Number> T>
     const T& Get() const 
     {
@@ -149,12 +123,6 @@ public:
     const T& Get() const 
     {
         return Get<Container>().template Get<T>();
-    }
-
-    template<is_alternative<Operation> T>
-    const T& Get() const 
-    {
-        return Get<Operation>().template Get<T>();
     }
 
     template<is_alternative<Container> CT>
