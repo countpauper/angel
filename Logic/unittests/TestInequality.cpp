@@ -27,6 +27,14 @@ TEST(Inequality, Simplify)
         (Inequality{Variable("X"), Integer(3)}));
 }
 
+TEST(Inequality, MutualInequality)
+{
+    // 3 == 3, inequality is a conjunction of inequality of all operands
+    // TODO for now this is not implemented, instead the Inequality construction fails because it's not a multiary operator yet, so it needs 2 operands (or 1 for the unary filter )
+    //EXPECT_EQ((Inequality{Integer(3), Integer(4), Integer(3)}).Simplify(), False);  
+    EXPECT_THROW((Inequality{Integer(3), Integer(4), Integer(3)}).Simplify(), std::invalid_argument);  
+}
+
 TEST(Inequality, MatchFilter)
 {
     EXPECT_EQ(Inequality{Integer(3)}.Matches(Integer(3), {}).Simplify(), False);
