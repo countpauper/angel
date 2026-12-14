@@ -1,6 +1,7 @@
 #include "Logic/Internal/Filter.h"
 #include "Logic/FoldOperation.h"
 #include "Logic/Expression.h"
+#include <cassert>
 
 namespace Angel::Logic 
 {

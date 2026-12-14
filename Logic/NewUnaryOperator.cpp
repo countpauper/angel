@@ -1,5 +1,6 @@
 #include "Logic/NewUnaryOperator.h"
 #include "Logic/Expression.h"
+#include <cassert>
 
 namespace Angel::Logic
 {

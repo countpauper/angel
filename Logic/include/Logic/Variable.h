@@ -1,6 +1,5 @@
 #pragma once
 #include "Logic/Internal/Individual.h"
-#include "Logic/Unary.h"
 #include "Logic/Trace.h"
 #include <string>
 
@@ -26,8 +25,7 @@ public:
     Expression Matches(const Expression& expression, const Hypothesis& hypothesis, bool reverse=false) const;
     Expression Substitute(const Hypothesis& hypothesis) const;
     Expression Infer(const class Knowledge& k, const Hypothesis& hypothesis, Trace& trace) const;
-    const NewOperator& GetOperator() const;
-    constexpr static PrefixOperator ope{L'$'};
+    const NewOperator& GetOperator() const override;
     using Pariant = class Expression;
 };
 

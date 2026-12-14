@@ -1,7 +1,8 @@
 #pragma once
 
 #include <variant>
-#include "Logic/Operator.h"
+#include <concepts>
+#include <utility>
 
 namespace Angel::Logic
 {
@@ -27,6 +28,6 @@ concept has_size = requires(const T& a) {
 };
 
 template<class T>
-concept is_container = has_size<T> && !is_operation<T>;
+concept is_container = has_size<T>;
 
 }

@@ -2,6 +2,7 @@
 #include "Logic/Expression.h"
 #include "Logic/Internal/FoldStrategies.h"
 #include <cmath>
+#include <cassert>
 
 namespace Angel::Logic
 {

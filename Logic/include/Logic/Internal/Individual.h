@@ -4,6 +4,7 @@
 namespace Angel::Logic
 {
 class Expression;
+class NewOperator;
 class Set;
 
 class Individual
@@ -13,6 +14,7 @@ public:
     explicit Individual(Expression&& e);
     Individual(const Individual& o);
     Individual(Individual&& o);
+    virtual ~Individual();
     
     Individual& operator=(const Individual& rhs);
     Individual& operator=(Individual&& rhs);
@@ -27,7 +29,8 @@ public:
     const Expression& operator*() const;
     const Expression* operator->() const;
     std::size_t Hash() const;
-    static std::string OperandToString(const class UnaryOperator& ope, const Expression& e); 
+    virtual const NewOperator& GetOperator() const = 0;
+    static std::string OperandToString(const NewOperator& ope, const Expression& e);
 protected:
     bool operator==(const Individual& other) const;
     std::unique_ptr<Expression> content;

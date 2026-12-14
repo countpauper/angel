@@ -3,6 +3,8 @@
 #include "Logic/Element.h"
 #include "Logic/Predicate.h"
 #include "Logic/Negative.h"
+#include "Logic/Negation.h"
+#include "Logic/Conjunction.h"
 #include "Logic/Internal/Container.h"
 #include "Logic/Internal/Number.h"
 #include "Logic/Equation.h"
@@ -167,7 +169,6 @@ public:
     Expression TryCast(const std::type_info& rtt) const;
     Expression Cast(const std::type_info& rtt) const;
     const std::type_info& AlternativeTypeId() const;
-    // Operator GetOperator() const;
     bool IsComparison() const;
     std::size_t size() const;   // 0 for non containers and non operations
 
@@ -225,5 +226,3 @@ std::string to_string(const Expression& e);
 
 // Template implementations that depend on Expression and are therefore forward declared
 #include "Logic/Internal/ExpressionImpl.h"
-#include "Logic/Internal/FlatTupleImpl.h"
-#include "Logic/Internal/OperationImpl.h"

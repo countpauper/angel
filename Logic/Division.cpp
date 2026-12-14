@@ -1,5 +1,6 @@
 #include "Logic/Division.h"
 #include "Logic/Expression.h"
+#include <cassert>
 #include "Logic/Internal/FoldStrategies.h"
 
 namespace Angel::Logic

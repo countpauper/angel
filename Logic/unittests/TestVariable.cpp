@@ -16,6 +16,15 @@ TEST(Variable, Construction)
     EXPECT_EQ(Variable(Expression(Id("Test"))), Variable("Test"));
 	EXPECT_EQ(Expression(L'$', Id("Test")), Variable("Test"));
     EXPECT_EQ(Expression(L'$', Variable("Name")), Variable(Expression(Variable("Name"))));
+    const Variable variable("Test");
+    const auto& op = variable.GetOperator();
+    EXPECT_EQ(std::string(op), "$");
+    EXPECT_TRUE(op.IsUnary());
+    EXPECT_EQ(op.Precedence(), 100);
+    EXPECT_EQ(&op, &Variable("Other").GetOperator());
+    const auto* unary = dynamic_cast<const NewUnaryOperator*>(&op);
+    ASSERT_NE(unary, nullptr);
+    EXPECT_EQ((*unary)(Id("Name")), Variable("Name"));
 	static_assert(sizeof(Variable)<=24);
 }
 
@@ -34,19 +43,6 @@ TEST(Variable, ExpressionAlternative)
     ASSERT_TRUE(std::holds_alternative<Variable>(byTag));
     ASSERT_NE(byTag.GetIf<Variable>(), nullptr);
     EXPECT_EQ(byTag.Get<Variable>(), Variable("Test"));
-}
-
-TEST(Variable, Operator)
-{
-    const Variable variable("Test");
-    const auto& op = variable.GetOperator();
-    EXPECT_EQ(std::string(op), "$");
-    EXPECT_TRUE(op.IsUnary());
-    EXPECT_EQ(op.Precedence(), Variable::ope.Precedence());
-    EXPECT_EQ(&op, &Variable("Other").GetOperator());
-    const auto* unary = dynamic_cast<const NewUnaryOperator*>(&op);
-    ASSERT_NE(unary, nullptr);
-    EXPECT_EQ((*unary)(Id("Name")), Variable("Name"));
 }
 
 TEST(Variable, IsAnAssumption)

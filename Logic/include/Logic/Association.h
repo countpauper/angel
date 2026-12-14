@@ -1,6 +1,5 @@
 #pragma once
 #include "Logic/Hypothesis.h"
-#include "Logic/Binary.h"
 #include "Logic/Internal/Pair.h"
 #include "Logic/Internal/container_iterator.h"
 
@@ -8,6 +7,7 @@ namespace Angel::Logic
 {
 
 class Expression;
+class NewOperator;
 
 class Association : public Pair
 {
@@ -28,7 +28,7 @@ public:
     Expression Get(const Expression& key) const;
     bool operator==(const Association& other) const { return Pair::operator==(other); }
     bool IsClause() const;
-    constexpr static BinaryOperator ope{L'←'};
+    const NewOperator& GetOperator() const;
     using Pariant = Container;
     
     static constexpr bool unique=false;

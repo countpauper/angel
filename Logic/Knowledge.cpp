@@ -4,6 +4,7 @@
 #include "Logic/Disjunction.h"
 #include "Logic/Trace.h"
 #include <variant>
+#include <algorithm>
 #include <cassert>
 
 namespace Angel::Logic

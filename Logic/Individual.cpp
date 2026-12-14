@@ -5,6 +5,8 @@
 namespace Angel::Logic
 {
 
+Individual::~Individual() = default;
+
 Individual::Individual(const Expression& e) :
     content(bool(e)?std::make_unique<Expression>(e):nullptr)
 {
@@ -118,7 +120,7 @@ bool Individual::operator==(const Individual& other) const
     return *content == *other.content;
 }
 
-std::string Individual::OperandToString(const UnaryOperator& ope, const Expression& e)
+std::string Individual::OperandToString(const NewOperator& ope, const Expression& e)
 {
     if (ope.NeedsBracesAround(e, 0))
         return std::format("({})", to_string(e));

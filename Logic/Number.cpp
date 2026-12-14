@@ -1,5 +1,6 @@
 #include "Logic/Internal/Number.h"
 #include "Logic/Expression.h"
+#include <cassert>
 #include <sstream>
 #include <cmath>
 

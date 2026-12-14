@@ -7,7 +7,6 @@
 #include "Logic/String.h"
 #include "Logic/All.h"
 #include "Logic/Element.h"
-#include "Logic/Operator.h"
 #include "Logic/Trace.h"
 #include <cassert>
 #include <sstream>

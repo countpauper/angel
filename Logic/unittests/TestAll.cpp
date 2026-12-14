@@ -17,6 +17,13 @@ TEST(All, Construction)
 	EXPECT_EQ(Expression(L'∀', Id("T")), All("T"));
     EXPECT_EQ(Expression(L'∀', Expression(List{Integer(-2)})), All(List{Integer(-2)}));
     EXPECT_THROW(Expression(L'∀', Integer(2)), std::invalid_argument);
+	All all("T");
+    const auto& op = all.GetOperator();
+    EXPECT_EQ(std::string(op), "∀");
+    EXPECT_TRUE(op.IsUnary());
+    const auto* unary = dynamic_cast<const NewUnaryOperator*>(&op);
+    ASSERT_NE(unary, nullptr);
+    EXPECT_EQ((*unary)(Id("T")), All("T"));
 }
 
 TEST(All, ConstructValliable)

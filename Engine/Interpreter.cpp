@@ -8,6 +8,7 @@
 #include <format>
 #include <unistd.h>
 #include <cassert>
+#include <array>
 
 namespace Angel::Engine
 {
@@ -133,20 +134,54 @@ Logic::Expression GenerateObject(Parser::SymbolStream& parse, bool allowId)
     }
 }
 
-using UnaryOperators= std::stack<Logic::Operator>;
+static wchar_t OperatorTag(std::string_view tag, bool unary)
+{
+    using Entry = std::pair<std::string_view, wchar_t>;
+    static constexpr std::array unaryTags{
+        Entry{"+", L'+'}, Entry{"-", L'-'}, Entry{"~", L'¬'}, Entry{"¬", L'¬'},
+        Entry{"√", L'√'}, Entry{"*", L'∀'}, Entry{"∀", L'∀'},
+        Entry{"@", L'∃'}, Entry{"∃", L'∃'}, Entry{"$", L'$'},
+        Entry{"=", L'='}, Entry{"!=", L'≠'}, Entry{"≠", L'≠'},
+        Entry{"<", L'<'}, Entry{"<=", L'≤'}, Entry{"≤", L'≤'},
+        Entry{">", L'>'}, Entry{">=", L'≥'}, Entry{"≥", L'≥'}
+    };
+    static constexpr std::array binaryTags{
+        Entry{":", L'←'}, Entry{"←", L'←'}, Entry{".", L'.'},
+        Entry{"+", L'+'}, Entry{"-", L'-'}, Entry{"*", L'⋅'}, Entry{"⋅", L'⋅'},
+        Entry{"/", L'÷'}, Entry{"÷", L'÷'}, Entry{"**", L'↑'}, Entry{"↑", L'↑'},
+        Entry{"//", L'↓'}, Entry{"↓", L'↓'}, Entry{"&", L'∧'}, Entry{"∧", L'∧'},
+        Entry{"|", L'∨'}, Entry{"∨", L'∨'}, Entry{"^", L'⊕'}, Entry{"⊕", L'⊕'},
+        Entry{"=", L'='}, Entry{"!=", L'≠'}, Entry{"≠", L'≠'},
+        Entry{"<", L'<'}, Entry{"<=", L'≤'}, Entry{"≤", L'≤'},
+        Entry{">", L'>'}, Entry{">=", L'≥'}, Entry{"≥", L'≥'},
+        Entry{"@", L'∈'}, Entry{"∈", L'∈'}, Entry{"!@", L'∉'}, Entry{"∉", L'∉'},
+        Entry{"@@", L'⊆'}, Entry{"⊆", L'⊆'}, Entry{"!@@", L'⊈'}, Entry{"⊈", L'⊈'},
+        Entry{"⊇", L'⊇'}, Entry{"⊉", L'⊉'}
+    };
+    if (unary)
+    {
+        for (const auto& entry : unaryTags)
+            if (entry.first == tag)
+                return entry.second;
+    }
+    else
+    {
+        for (const auto& entry : binaryTags)
+            if (entry.first == tag)
+                return entry.second;
+    }
+    throw std::invalid_argument(std::format("Unknown operator {}", tag));
+}
 
-Logic::Expression GenerateUnaryOperation(UnaryOperators& operators, unsigned minimalPrecedence, Logic::Expression&& operand)
+using UnaryOperators = std::stack<wchar_t>;
+
+Logic::Expression GenerateUnaryOperation(UnaryOperators& operators, Logic::Expression&& operand)
 {
     while (!operators.empty())
     {
         auto op = operators.top();
-        if (op.Precedence() < minimalPrecedence)
-            break;
         operators.pop();
-        if (op.IsComparator())
-            operand = Logic::Expression(op.op.sw.unicode, Logic::Tuple{std::move(operand)});
-        else 
-            operand = Logic::Expression(op.op.sw.unicode, std::move(operand));
+        operand = Logic::Expression(op, std::move(operand));
     }
     return operand;
 }
@@ -160,33 +195,32 @@ std::pair<Logic::Expression, ParseState> GenerateValue(Parser::SymbolStream& par
         parse >> input;
         if (input.symbol == Parser::Symbol("prefix-operator"))
         {
-            unary_ops.push(Logic::Operator::Find<Logic::PrefixOperator, Logic::OldFilter>(
-                                                                input.location.extract()));
+            unary_ops.push(OperatorTag(input.location.extract(), true));
         }        
         if (input.symbol == Parser::Symbol("braced-expression"))
         {
             Logic::Expression expression = GenerateExpression(SkipTo(parse, "expression"), parse, allowId).first;
-            expression = GenerateUnaryOperation(unary_ops, 0, std::move(expression));
+            expression = GenerateUnaryOperation(unary_ops, std::move(expression));
             return std::make_pair(expression, ParseState{.braces=true});
         }
         else if (input.symbol == Parser::Symbol("object"))
         {   
             Logic::Expression expression = GenerateObject(parse, allowId);
-            expression = GenerateUnaryOperation(unary_ops, 0, std::move(expression));
+            expression = GenerateUnaryOperation(unary_ops, std::move(expression));
             return std::make_pair(expression,ParseState{});
         }
     }
     throw std::runtime_error("Unexpected end of file when looking for value");
 }
 
-static Logic::Expression MakeBinaryOperation(Logic::Operator op, Logic::Expression&& lhs, Logic::Expression&& rhs)
+static Logic::Expression MakeBinaryOperation(wchar_t op, Logic::Expression&& lhs, Logic::Expression&& rhs)
 {
-    if (op == Logic::BinaryOperator(L'←'))
+    if (op == L'←')
         return Logic::Association(std::move(lhs), std::move(rhs));
-    return Logic::Expression(op.op.sw.unicode, Logic::Tuple{std::move(lhs), std::move(rhs)});
+    return Logic::Expression(op, Logic::Tuple{std::move(lhs), std::move(rhs)});
 }
 
-Logic::Expression GenerateOperation(Logic::Operator op, Logic::Expression&& lhs, Parser::SymbolStream& parse, bool allowId)
+Logic::Expression GenerateOperation(wchar_t op, Logic::Expression&& lhs, Parser::SymbolStream& parse, bool allowId)
 {
     auto rhs = GenerateValue(parse, allowId).first;
     return MakeBinaryOperation(op, std::move(lhs), std::move(rhs));
@@ -205,10 +239,7 @@ std::pair<Logic::Expression, ParseState> GenerateExpression(const Parser::Parsed
         if (input.symbol == Parser::Symbol("binary-operator"))
         {
             auto operatorTag = input.location.extract();
-            Logic::Operator op = Logic::Operator::Find<Logic::BinaryOperator, Logic::MultiOperator>(
-                                                                operatorTag);
-            if (!op)
-                throw std::runtime_error(std::format("Unknown operator {}", operatorTag));
+            wchar_t op = OperatorTag(operatorTag, false);
             if (!expression)
                 throw std::runtime_error(std::format("Unexpected operator {} must follow operand", operatorTag));
 

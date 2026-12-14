@@ -14,6 +14,15 @@ TEST(Association, Construction)
 	EXPECT_EQ(association.size(), 2);
     EXPECT_EQ(association.Left(), Id("ginny"));
     EXPECT_EQ(association.Right(), Integer(3));
+    const auto& op = association.GetOperator();
+    EXPECT_EQ(std::string(op), "←");
+    EXPECT_FALSE(op.IsUnary());
+    EXPECT_EQ(op.MinimumOperands(), 2);
+    EXPECT_EQ(op.MaximumOperands(), 2);
+    const auto* binary = dynamic_cast<const NewBinaryOperator*>(&op);
+    ASSERT_NE(binary, nullptr);
+    EXPECT_EQ((*binary)(Id("ginny"), Integer(3)), association);
+    EXPECT_THROW(op(Tuple{Id("ginny")}), std::invalid_argument);
     static_assert(sizeof(Association)<=16);
 }
 

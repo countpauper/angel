@@ -2,7 +2,6 @@
 #include "Logic/Hypothesis.h"
 #include "Logic/Internal/Individual.h"
 #include "Logic/Internal/VariantUtils.h"
-#include "Logic/Unary.h"
 #include "Logic/Id.h"
 #include <memory>
 #include <vector>
@@ -13,6 +12,7 @@ namespace Angel::Logic
 
 class Variable;
 class Expression;
+class NewOperator;
 class const_container_iterator;
 using Tuple_subrange = std::ranges::subrange<std::vector<Expression>::const_iterator, 
                                                     std::vector<Expression>::const_iterator>;
@@ -37,7 +37,7 @@ public:
     const_container_iterator begin() const;
     const_container_iterator end() const;
     Expression Get(const Expression& key) const;    
-    constexpr static PrefixOperator ope{L'∀'};
+    const NewOperator& GetOperator() const override;
     using Pariant = class Container;
 };
 

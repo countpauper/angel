@@ -128,9 +128,9 @@ Expression Variable::Infer(const class Knowledge& k, const Hypothesis& hypothesi
 
 std::ostream& operator<<(std::ostream& os, const Variable& var)
 {
-    os << var.ope;
+    os << std::string(var.GetOperator());
     if (var)
-        os << Variable::OperandToString(Variable::ope, *var);
+        os << Variable::OperandToString(var.GetOperator(), *var);
     return os;
 }
 

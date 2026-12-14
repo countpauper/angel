@@ -3,6 +3,7 @@
 #include "Logic/Boolean.h"
 #include "ContainerImpl.h"
 #include <algorithm>
+#include <cassert>
 #include <numeric>
 #include <iostream>
 

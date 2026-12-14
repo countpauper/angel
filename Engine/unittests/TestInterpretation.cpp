@@ -113,6 +113,15 @@ TEST(Interpretation, BinaryOperation)
     EXPECT_EQ(k.Infer(Logic::Predicate("hascat", {Logic::Id("dog"), Logic::Id("cat")})), Logic::Integer(1));
 }
 
+TEST(Interpretation, MultiplyAlias)
+{
+    Logic::Knowledge k;
+    AngelInterpreter interpreter;
+    Parser::Source source("double($X):$X*2");
+    interpreter.Interpret(source, k);
+    EXPECT_EQ(k.Infer(Logic::Predicate("double", {Logic::Integer(3)})), Logic::Integer(6));
+}
+
 TEST(Interpretation, ItemChain)
 {
     Logic::Knowledge k;

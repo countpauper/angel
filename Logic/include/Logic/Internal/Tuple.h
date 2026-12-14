@@ -1,17 +1,14 @@
 #pragma once
-#include "Logic/Operator.h"
 #include "Logic/Hypothesis.h"
 #include "Logic/Set.h"
-#include "Logic/Operator.h"
 #include <vector>
 #include <initializer_list>
+#include <ranges>
 
 namespace Angel::Logic
 {
 using Tuple_subrange = std::ranges::subrange<std::vector<Expression>::const_iterator, std::vector<Expression>::const_iterator>;
 class Container;
-
-template<typename T> class FlatTuple;
 
 // A collection is a base ordered container of non-unique objects (wrapped in nodes)
 class Tuple : public std::vector<Expression>
@@ -53,8 +50,6 @@ public:
 	Tuple& operator|=(const Container rhs);
    	Tuple& operator^=(const Container& rhs);
 protected:
-    template<typename U>
-    friend class FlatTuple;
     const_iterator Find(const Expression& key) const;
     Tuple SimplifyItems() const;
     Tuple SubstituteItems(const Hypothesis& hypothesis) const;
@@ -62,6 +57,6 @@ protected:
 };
 
 template < typename T >
-concept is_collection = std::derived_from<T, Tuple> && !is_operation<T>;
+concept is_collection = std::derived_from<T, Tuple>;
 
 }

@@ -1,5 +1,6 @@
 #include "ContainerImpl.h"
 #include "Logic/Expression.h"
+#include <cassert>
 #include "Logic/Internal/container_iterator.h"
 
 namespace Angel::Logic

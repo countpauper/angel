@@ -1,5 +1,6 @@
 #include "Logic/Internal/FoldStrategies.h"
 #include "Logic/Expression.h"
+#include <cassert>
 
 namespace Angel::Logic
 {

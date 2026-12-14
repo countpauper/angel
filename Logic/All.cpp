@@ -1,10 +1,32 @@
 #include "Logic/All.h"
 #include "Logic/Expression.h"
 #include "Logic/Internal/container_iterator.h" 
+#include <cassert>
 
 namespace Angel::Logic
 {
-         
+
+class AllOperator : public NewUnaryOperator
+{
+public:
+    AllOperator() : NewUnaryOperator(L'∀')
+    {
+        precedence = 90;
+        description = "all of";
+    }
+
+    Expression operator()(const Expression& operand) const override
+    {
+        return All(Expression(operand));
+    }
+};
+
+const NewOperator& All::GetOperator() const
+{
+    static const AllOperator op;
+    return op;
+}
+
 All::All(std::initializer_list<Expression> items) : 
     All(List(items))
 {
@@ -200,7 +222,7 @@ Expression All::Get(const Expression& key) const
 
 std::ostream& operator<<(std::ostream& os, const All& all)
 {
-    os << all.ope;
+    os << std::string(all.GetOperator());
     if (!all.empty())
         os << *all;
     return os;

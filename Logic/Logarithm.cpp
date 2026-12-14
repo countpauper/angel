@@ -3,6 +3,7 @@
 #include "Logic/Internal/FoldStrategies.h"
 
 #include <cmath>
+#include <cassert>
 #include <bit>
 
 namespace Angel::Logic

@@ -1,8 +1,46 @@
 #include "Logic/Association.h"
 #include "Logic/Expression.h"
+#include <cassert>
 
 namespace Angel::Logic
 {
+
+class AssociationOperator : public NewBinaryOperator
+{
+public:
+    AssociationOperator() : NewBinaryOperator(L'←')
+    {
+        unary = nullptr;
+        identity = nullptr;
+        absorb = nullptr;
+        precedence = 0;
+        description = "with/if";
+    }
+
+    Expression operator()(const Expression& lhs, const Expression& rhs) const override
+    {
+        return Association(lhs, rhs);
+    }
+
+    Tuple operator()(const Tuple& operands) const override
+    {
+        if (operands.size() != 2)
+            throw std::invalid_argument("Association requires two operands");
+        return Tuple{(*this)(operands[0], operands[1])};
+    }
+
+protected:
+    Tuple Fold(const Tuple& operands) const override
+    {
+        return (*this)(operands);
+    }
+};
+
+const NewOperator& Association::GetOperator() const
+{
+    static const AssociationOperator op;
+    return op;
+}
 
 Association& Association::operator=(const Association& o)
 {
@@ -96,7 +134,7 @@ bool Association::IsClause() const
 std::ostream& operator<<(std::ostream& os, const Association& a)
 {
     if (a.IsClause())
-        os << a.Left() << a.ope << a.Right();
+        os << a.Left() << std::string(a.GetOperator()) << a.Right();
     else 
         os << a.Left() << ':' << a.Right();
     return os;
