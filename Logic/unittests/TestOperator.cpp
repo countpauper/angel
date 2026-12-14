@@ -1,5 +1,7 @@
 #include "Logic/Expression.h"
 #include <gtest/gtest.h>
+#include <algorithm>
+#include <iostream>
 
 namespace Angel::Logic::Test
 {
@@ -86,15 +88,35 @@ TEST(Operator, Precedence)
     // EXPECT_LT(MultiOperator{L'⋅'}.Precedence(), PostfixOperator{L'²'}.Precedence());
 }
 
-/*
-std::string op2str(Operator op, std::string lhs, std::string rhs, bool braces)
+TEST(Operator, FactoryIteration)
+{
+    const auto& factory = OperatorFactory::Get();
+    static_assert(std::forward_iterator<OperatorFactory::const_iterator>);
+    static_assert(std::same_as<decltype(*factory.begin()), const Operator&>);
+
+    for (const Operator* expected : {static_cast<const Operator*>(&OperatorFactory::Negative()),
+                                     static_cast<const Operator*>(&OperatorFactory::Sum()),
+                                     static_cast<const Operator*>(&OperatorFactory::Equal())})
+    {
+        auto found = std::ranges::find_if(factory, [expected](const Operator& op) { return &op == expected; });
+        ASSERT_NE(found, factory.end());
+        EXPECT_EQ(found.operator->(), expected);
+    }
+
+    auto it = factory.begin();
+    ASSERT_NE(it, factory.end());
+    auto previous = it++;
+    EXPECT_NE(it, previous);
+}
+
+std::string op2str(const Operator& op, std::string lhs, std::string rhs, bool braces)
 {
     std::string unbraced;
-    if (op.Operands()==1)
+    if (op.IsUnary())
     {
         if (lhs.size() == 1)
             std::swap(lhs, rhs);
-        if (op.IsPrefix())
+        if (!op.IsPostfix())
             unbraced = std::string(op) + lhs;
         else
             unbraced = lhs + std::string(op);
@@ -106,7 +128,7 @@ std::string op2str(Operator op, std::string lhs, std::string rhs, bool braces)
 
 TEST(Operator, DISABLED_PrintPrecedence)
 {
-    auto operators = Operator::All();
+    const auto& operators = OperatorFactory::Get();
     for (const auto& first_op : operators)
     {
         for (const auto& second_op : operators)
@@ -120,6 +142,5 @@ TEST(Operator, DISABLED_PrintPrecedence)
         }
     }
 }
-*/
 
 }
