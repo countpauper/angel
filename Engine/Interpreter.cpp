@@ -181,8 +181,6 @@ std::pair<Logic::Expression, ParseState> GenerateValue(Parser::SymbolStream& par
 
 static Logic::Expression MakeBinaryOperation(Logic::Operator op, Logic::Expression&& lhs, Logic::Expression&& rhs)
 {
-    if (op == Logic::BinaryOperator(L'.'))
-        return Logic::Item(std::move(lhs), std::move(rhs));
     if (op == Logic::BinaryOperator(L'←'))
         return Logic::Association(std::move(lhs), std::move(rhs));
     return Logic::Expression(op.op.sw.unicode, Logic::Tuple{std::move(lhs), std::move(rhs)});

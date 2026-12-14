@@ -1,67 +1,71 @@
 #include "Logic/Item.h"
 #include "Logic/Expression.h"
-#include "Logic/Expression.h"
 
 namespace Angel::Logic
 {
 
-
-Item& Item::operator=(const Item& o)
+class ItemOperator : public NewBinaryOperator
 {
-    lhs = std::make_unique<Expression>(*o.lhs);
-    rhs = std::make_unique<Expression>(*o.rhs);
-    return *this;
-}
-
-Item& Item::operator=(Item&& o)
-{
-    lhs.reset();
-    rhs.reset();
-    std::swap(lhs, o.lhs);
-    std::swap(rhs, o.rhs);
-    return *this;
-}
-
-Expression Item::Simplify() const
-{
-    auto lhSimple = lhs->Simplify();
-    auto rhSimple = rhs->Simplify();
-    if (const auto* container = lhSimple.GetIf<Container>())
+public:
+    ItemOperator() : NewBinaryOperator(L'.', true)
     {
-        return container->GetItem(std::move(rhSimple));
+        unary = nullptr;
+        identity = nullptr;
+        absorb = nullptr;
+        precedence = 95;
+        description = "item";
     }
-    else 
+
+    Expression operator()(const Expression& lhs, const Expression& rhs) const override
     {
-        return Item(std::move(lhSimple), std::move(rhSimple));
+        if (const auto* container = lhs.GetIf<Container>())
+            return container->GetItem(rhs);
+        return Item(lhs, rhs);
     }
+
+    Expression Infer(const FoldOperation& operation, const Knowledge& knowledge,
+        const Hypothesis& hypothesis, Trace& trace) const override
+    {
+        Tuple operands;
+        operands.reserve(operation.size());
+        for (const auto& operand : operation)
+            operands.push_back(operand.Infer(knowledge, hypothesis, trace));
+        return FoldOperation(*this, std::move(operands));
+    }
+
+protected:
+    Tuple Fold(const Tuple& operands) const override
+    {
+        Expression result = operands.front();
+        auto it = operands.begin() + 1;
+        for (; it != operands.end(); ++it)
+        {
+            if (!result.GetIf<Container>())
+                break;
+            result = (*this)(result, *it);
+        }
+        Tuple remaining;
+        remaining.reserve(1 + std::distance(it, operands.end()));
+        remaining.push_back(std::move(result));
+        remaining.insert(remaining.end(), it, operands.end());
+        return remaining;
+    }
+};
+
+const NewBinaryOperator& OperatorFactory::Item()
+{
+    static const ItemOperator op;
+    return op;
 }
 
-Item Item::Substitute(const Hypothesis& hypothesis) const
+FoldOperation Item(Expression lhs, Expression rhs)
 {
-    auto lhSubstitute = lhs->Substitute(hypothesis);
-    auto rhsSubstitue = rhs->Substitute(hypothesis);
-    return Item(lhs->Substitute(hypothesis), rhs->Substitute(hypothesis));
+    return FoldOperation(OperatorFactory::Item(), Tuple{std::move(lhs), std::move(rhs)});
 }
 
-Expression Item::Matches(const Expression& expression, const Hypothesis& hypothesis) const
+FoldOperation Item(std::initializer_list<Expression> operands)
 {
-    Item substituted = Substitute(hypothesis);
-    return Equation({std::move(substituted), Expression(expression)});
-}
-
-
-Expression Item::Infer(const class Knowledge& k, const Hypothesis& hypothesis, Trace& trace) const
-{
-    return Item(
-        lhs->Infer(k, hypothesis, trace),
-        rhs->Infer(k, hypothesis, trace)
-    );
-}
-
-std::ostream& operator<<(std::ostream& os, const Item& a)
-{
-    os << a.Left() << a.ope << a.Right();
-    return os;
+    return FoldOperation(OperatorFactory::Item(), operands);
 }
 
 }

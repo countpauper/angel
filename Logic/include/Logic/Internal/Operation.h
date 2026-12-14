@@ -1,7 +1,6 @@
 #pragma once
 
 #include "Logic/Variable.h"
-#include "Logic/Item.h"
 #include "Logic/Internal/Variant.h"
 #include <variant>
 
@@ -9,7 +8,7 @@
 namespace Angel::Logic
 {
 
-using OperationVariant = Variant<Variable, Item>;
+using OperationVariant = Variant<Variable>;
 class const_container_iterator;
 
 class Operation : public OperationVariant

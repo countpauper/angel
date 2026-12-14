@@ -32,6 +32,7 @@ public:
     static const NewBinaryOperator& And();
     static const NewBinaryOperator& Or();
     static const NewBinaryOperator& Xor();
+    static const NewBinaryOperator& Item();
 
     static const NewUnaryOperator& IfEqual();
     static const NewUnaryOperator& IfUnequal();

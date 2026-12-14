@@ -113,6 +113,18 @@ TEST(Interpretation, BinaryOperation)
     EXPECT_EQ(k.Infer(Logic::Predicate("hascat", {Logic::Id("dog"), Logic::Id("cat")})), Logic::Integer(1));
 }
 
+TEST(Interpretation, ItemChain)
+{
+    Logic::Knowledge k;
+    AngelInterpreter interpreter;
+    Parser::Source source("lookup($C):$C.a.b");
+    interpreter.Interpret(source, k);
+    EXPECT_EQ(k.Infer(Logic::Predicate("lookup", {
+        Logic::Set{Logic::Association(Logic::Id("a"),
+            Logic::Set{Logic::Association(Logic::Id("b"), Logic::Integer(7))})}
+    })), Logic::Integer(7));
+}
+
 
 TEST(Interpretation, Prefix)
 {

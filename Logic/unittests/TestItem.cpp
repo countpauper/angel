@@ -9,32 +9,39 @@ namespace Angel::Logic::Test
 
 TEST(Item, Construction)
 {
-	Item item{List{}, Integer(3)};
+	auto item = Item(List{}, Integer(3));
 	EXPECT_TRUE(item);
-    EXPECT_EQ(item.Left(), List());
-    EXPECT_EQ(item.Right(), Integer(3));
-    static_assert(sizeof(Item)<=16);
+    EXPECT_EQ(item.front(), List());
+    EXPECT_EQ(item.back(), Integer(3));
+    EXPECT_EQ(Expression(L'.', Tuple{List{}, Integer(3)}), item);
+    EXPECT_EQ(Expression(L'.', Tuple{Set{Id("a")}, Id("a")}).Simplify(), True);
+    EXPECT_THROW(Expression(L'.', Tuple{}), std::invalid_argument);
+    EXPECT_THROW(Expression(L'.', (Tuple{List{}})), std::invalid_argument);
+    EXPECT_EQ(Expression(L'.', (Tuple{List{}, Integer(1), Integer(2)})),
+        Item({List{}, Integer(1), Integer(2)}));
+    EXPECT_EQ(Item(Item(Variable("C"), Id("first")), Id("second")),
+        Item({Variable("C"), Id("first"), Id("second")}));
 }
 
 
 TEST(Item, Compare)
 {
-	Item a{List{Id("ginny")}, Id("ginny")};
-	Item b{List{Id("ginny")}, Id("ginny")};
+	auto a = Item(List{Id("ginny")}, Id("ginny"));
+	auto b = Item(List{Id("ginny")}, Id("ginny"));
 	EXPECT_EQ(a, b);
 
-	Item c{List{Id("ginny")}, Id("gizmo")};
+	auto c = Item(List{Id("ginny")}, Id("gizmo"));
 	EXPECT_NE(a, c);
 
-	Item d{List{Id("max")}, Id("ginny")};
+	auto d = Item(List{Id("max")}, Id("ginny"));
 	EXPECT_NE(a, d);
 }
 
 
 TEST(Item, to_string)
 {
-	EXPECT_EQ(to_string(Item{Variable("ginny"), Id("gizmo")}), "$ginny.gizmo");
-	EXPECT_EQ(to_string(Item{List{Id("ginny")}, Id("gizmo")}), "[ginny].gizmo");
+	EXPECT_EQ(to_string(Item(Variable("ginny"), Id("gizmo"))), "$ginny.gizmo");
+	EXPECT_EQ(to_string(Item(List{Id("ginny")}, Id("gizmo"))), "[ginny].gizmo");
 }
 
 TEST(Item, Simplify)
@@ -43,6 +50,14 @@ TEST(Item, Simplify)
 	EXPECT_EQ(Item(List{Id("ginny")}, Id("ginny")).Simplify(), Integer(1));
 	EXPECT_EQ(Item(Variable("ginny"), Id("ginny")).Simplify(), Item(Variable("ginny"), Id("ginny")));
 	EXPECT_EQ(Item(Set{Association(Id("ginny"),Id("cat"))},Id("ginny")).Simplify(), Id("cat"));
+    EXPECT_EQ(Item(List{Id("ginny")}, Variable("X")).Simplify(),
+        Expression(List{Equation({Variable("X"), Id("ginny")})}));
+    EXPECT_EQ(Item({Set{Association(Id("a"), Set{Association(Id("b"), Integer(3))})},
+        Id("a"), Id("b")}).Simplify(), Integer(3));
+    EXPECT_EQ(Item({Variable("C"), Id("a"), Id("b")}).Simplify(),
+        Item({Variable("C"), Id("a"), Id("b")}));
+    EXPECT_EQ(Item({Set{Association(Id("a"), Variable("C"))}, Id("a"), Id("b")}).Simplify(),
+        Item(Variable("C"), Id("b")));
 }
 
 
@@ -69,8 +84,10 @@ TEST(Item, Matches)
 TEST(Item, Infer)
 {
 	Knowledge k;
-	EXPECT_EQ(k.Infer(Item{Id("five"), Summation({Integer(2), Integer(3)})}), 
-        (Item{Id("five"), Integer(5)}));
+	EXPECT_EQ(k.Infer(Item(Id("five"), Summation({Integer(2), Integer(3)}))),
+        Item(Id("five"), Integer(5)));
+    EXPECT_EQ(k.Infer(Item({Set{Association(Id("a"), Set{Association(Id("b"), Integer(3))})},
+        Id("a"), Id("b")})), Integer(3));
 }
 
 
