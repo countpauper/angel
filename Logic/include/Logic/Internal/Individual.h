@@ -4,7 +4,7 @@
 namespace Angel::Logic
 {
 class Expression;
-class NewOperator;
+class Operator;
 class Set;
 
 class Individual
@@ -29,8 +29,8 @@ public:
     const Expression& operator*() const;
     const Expression* operator->() const;
     std::size_t Hash() const;
-    virtual const NewOperator& GetOperator() const = 0;
-    static std::string OperandToString(const NewOperator& ope, const Expression& e);
+    virtual const Operator& GetOperator() const = 0;
+    static std::string OperandToString(const Operator& ope, const Expression& e);
 protected:
     bool operator==(const Individual& other) const;
     std::unique_ptr<Expression> content;

@@ -19,7 +19,7 @@ TEST(Association, Construction)
     EXPECT_FALSE(op.IsUnary());
     EXPECT_EQ(op.MinimumOperands(), 2);
     EXPECT_EQ(op.MaximumOperands(), 2);
-    const auto* binary = dynamic_cast<const NewBinaryOperator*>(&op);
+    const auto* binary = dynamic_cast<const BinaryOperator*>(&op);
     ASSERT_NE(binary, nullptr);
     EXPECT_EQ((*binary)(Id("ginny"), Integer(3)), association);
     EXPECT_THROW(op(Tuple{Id("ginny")}), std::invalid_argument);

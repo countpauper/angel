@@ -29,7 +29,7 @@ public:
     }
 };
 
-const NewBinaryOperator& OperatorFactory::Divide()
+const BinaryOperator& OperatorFactory::Divide()
 {
     static const Logic::Divide divide;
     return divide;

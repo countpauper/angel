@@ -6,10 +6,10 @@
 namespace Angel::Logic
 {
 
-class AllOperator : public NewUnaryOperator
+class AllOperator : public UnaryOperator
 {
 public:
-    AllOperator() : NewUnaryOperator(L'∀')
+    AllOperator() : UnaryOperator(L'∀')
     {
         precedence = 90;
         description = "all of";
@@ -21,7 +21,7 @@ public:
     }
 };
 
-const NewOperator& All::GetOperator() const
+const Operator& All::GetOperator() const
 {
     static const AllOperator op;
     return op;

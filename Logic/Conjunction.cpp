@@ -57,7 +57,7 @@ FoldOperation Conjunction(std::initializer_list<Expression> operands)
 }
 
 
-const NewBinaryOperator& OperatorFactory::And()
+const BinaryOperator& OperatorFactory::And()
 {
     static const Logic::And op;
     return op;

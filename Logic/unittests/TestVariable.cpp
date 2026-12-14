@@ -22,7 +22,7 @@ TEST(Variable, Construction)
     EXPECT_TRUE(op.IsUnary());
     EXPECT_EQ(op.Precedence(), 100);
     EXPECT_EQ(&op, &Variable("Other").GetOperator());
-    const auto* unary = dynamic_cast<const NewUnaryOperator*>(&op);
+    const auto* unary = dynamic_cast<const UnaryOperator*>(&op);
     ASSERT_NE(unary, nullptr);
     EXPECT_EQ((*unary)(Id("Name")), Variable("Name"));
 	static_assert(sizeof(Variable)<=24);

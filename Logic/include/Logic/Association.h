@@ -7,7 +7,7 @@ namespace Angel::Logic
 {
 
 class Expression;
-class NewOperator;
+class Operator;
 
 class Association : public Pair
 {
@@ -28,7 +28,7 @@ public:
     Expression Get(const Expression& key) const;
     bool operator==(const Association& other) const { return Pair::operator==(other); }
     bool IsClause() const;
-    const NewOperator& GetOperator() const;
+    const Operator& GetOperator() const;
     using Pariant = Container;
     
     static constexpr bool unique=false;

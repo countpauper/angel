@@ -6,29 +6,29 @@ namespace Angel::Logic::Test
 
 TEST(Operator, Noperator)
 {
-    EXPECT_FALSE(NewOperator::none);
-    EXPECT_EQ(NewOperator::none.MinimumOperands(), 0);
-    EXPECT_EQ(NewOperator::none.MaximumOperands(), 0);
+    EXPECT_FALSE(Operator::none);
+    EXPECT_EQ(Operator::none.MinimumOperands(), 0);
+    EXPECT_EQ(Operator::none.MaximumOperands(), 0);
 }
 
 TEST(Operator, FindOperator)
 {
-    EXPECT_EQ(NewBinaryOperator::Find(L'.'), OperatorFactory::Item());
+    EXPECT_EQ(BinaryOperator::Find(L'.'), OperatorFactory::Item());
     EXPECT_EQ(Association(Id("a"), Integer(1)).GetOperator().MinimumOperands(), 2);
-    EXPECT_EQ(NewBinaryOperator::Find(L'+'), OperatorFactory::Sum());
-    EXPECT_EQ(NewBinaryOperator::Find(L'∧'), OperatorFactory::And());
+    EXPECT_EQ(BinaryOperator::Find(L'+'), OperatorFactory::Sum());
+    EXPECT_EQ(BinaryOperator::Find(L'∧'), OperatorFactory::And());
     EXPECT_NE(OperatorFactory::Subtract(), OperatorFactory::Negative());
-    EXPECT_TRUE(NewBinaryOperator::Find(L'⋅').IsMultiary());
+    EXPECT_TRUE(BinaryOperator::Find(L'⋅').IsMultiary());
 
-    //EXPECT_EQ(NewBinaryOperator::Find(L'∧'), NewBinaryOperator::Find("&"));
-    //EXPECT_EQ(NewBinaryOperator::Find("*"), NewBinaryOperator::Find(L'⋅'));
+    //EXPECT_EQ(BinaryOperator::Find(L'∧'), BinaryOperator::Find("&"));
+    //EXPECT_EQ(BinaryOperator::Find("*"), BinaryOperator::Find(L'⋅'));
 }
 
 TEST(Operator, ConstructPrefix)
 {
-    EXPECT_EQ(NewUnaryOperator::Find(L'¬'), OperatorFactory::Negate());
-    EXPECT_TRUE(NewUnaryOperator::Find(L'-').IsUnary());
-    //EXPECT_EQ(NewUnaryOperator::Find(L'¬'), NewUnaryOperator::Find("~"));
+    EXPECT_EQ(UnaryOperator::Find(L'¬'), OperatorFactory::Negate());
+    EXPECT_TRUE(UnaryOperator::Find(L'-').IsUnary());
+    //EXPECT_EQ(UnaryOperator::Find(L'¬'), UnaryOperator::Find("~"));
     // Unary positive and square root have no corresponding operators yet.
     // EXPECT_TRUE(PrefixOperator(L'+'));
     // EXPECT_NE(PrefixOperator(L'√'), PrefixOperator("~"));
@@ -44,10 +44,10 @@ TEST(Operator, ConstructPrefix)
 
 TEST(Operator, ConstructOrder)
 {
-    EXPECT_TRUE(NewBinaryOperator::Find(L'>').IsComparator());
-    EXPECT_EQ(NewBinaryOperator::Find(L'≥'), OperatorFactory::GreaterEqual());
-    EXPECT_NE(NewBinaryOperator::Find(L'<'), NewBinaryOperator::Find(L'≤'));
-    EXPECT_TRUE(NewBinaryOperator::Find(L'=').IsMultiary());
+    EXPECT_TRUE(BinaryOperator::Find(L'>').IsComparator());
+    EXPECT_EQ(BinaryOperator::Find(L'≥'), OperatorFactory::GreaterEqual());
+    EXPECT_NE(BinaryOperator::Find(L'<'), BinaryOperator::Find(L'≤'));
+    EXPECT_TRUE(BinaryOperator::Find(L'=').IsMultiary());
 }
 
 TEST(Operator, String)
@@ -69,8 +69,8 @@ TEST(Operator, Operate)
 
 TEST(Operator, RemarkIsNotAnOperator)
 {
-    EXPECT_THROW(NewUnaryOperator::Find(L'#'), std::invalid_argument);
-    EXPECT_THROW(NewBinaryOperator::Find(L'#'), std::invalid_argument);
+    EXPECT_THROW(UnaryOperator::Find(L'#'), std::invalid_argument);
+    EXPECT_THROW(BinaryOperator::Find(L'#'), std::invalid_argument);
 }
 
 TEST(Operator, Precedence)
@@ -81,7 +81,7 @@ TEST(Operator, Precedence)
     EXPECT_GT(OperatorFactory::Sum().Precedence(), OperatorFactory::Xor().Precedence());
     EXPECT_GT(OperatorFactory::Or().Precedence(),
         Association(Id("a"), Integer(1)).GetOperator().Precedence());
-    // Postfix operators do not have NewOperator equivalents yet.
+    // Postfix operators do not have Operator equivalents yet.
     // EXPECT_GT(PrefixOperator{L'$'}.Precedence(), PostfixOperator{L'²'}.Precedence());
     // EXPECT_LT(MultiOperator{L'⋅'}.Precedence(), PostfixOperator{L'²'}.Precedence());
 }

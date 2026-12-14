@@ -1,16 +1,16 @@
-#include "Logic/NewUnaryOperator.h"
+#include "Logic/UnaryOperator.h"
 #include "Logic/Expression.h"
 #include <cassert>
 
 namespace Angel::Logic
 {
 
-NewUnaryOperator::NewUnaryOperator(wchar_t c, bool comparator) 
-    : NewOperator(c, 1, false, comparator) 
+UnaryOperator::UnaryOperator(wchar_t c, bool comparator) 
+    : Operator(c, 1, false, comparator) 
 {
 }
 
-Tuple NewUnaryOperator::operator()(const Tuple& operands) const
+Tuple UnaryOperator::operator()(const Tuple& operands) const
 {
     if (operands.empty())
         throw std::invalid_argument(std::format("Missing operand for unary operator {}", std::string(*this)));
@@ -19,17 +19,17 @@ Tuple NewUnaryOperator::operator()(const Tuple& operands) const
     return Tuple{(*this)(operands.front())};
 }
 
-unsigned NewUnaryOperator::MinimumOperands() const 
+unsigned UnaryOperator::MinimumOperands() const 
 { 
     return 1; 
 }
 
-unsigned NewUnaryOperator::MaximumOperands() const
+unsigned UnaryOperator::MaximumOperands() const
 {
     return 1;
 }
 
-void NewUnaryOperator::AddOperand(std::string& str, unsigned index, const Expression& operand) const
+void UnaryOperator::AddOperand(std::string& str, unsigned index, const Expression& operand) const
 {
     std::string result;
     if (NeedsBracesAround(operand, op.sw.postfix?0:index))
@@ -46,24 +46,24 @@ void NewUnaryOperator::AddOperand(std::string& str, unsigned index, const Expres
     }    
 }
 
-const NewUnaryOperator* NewUnaryOperator::Unary() const
+const UnaryOperator* UnaryOperator::Unary() const
 {
     return nullptr;
 }
 
 
-void NewUnaryOperator::SelfInvertible()
+void UnaryOperator::SelfInvertible()
 {
     inverse = this;
 }
 
 
-void NewUnaryOperator::SetInvertible(const NewUnaryOperator& inverse)
+void UnaryOperator::SetInvertible(const UnaryOperator& inverse)
 {
     this->inverse = &inverse;
 }
 
-FoldOperation NewUnaryOperator::InvertLeft(Expression&& lhs, Expression&& rhs) const
+FoldOperation UnaryOperator::InvertLeft(Expression&& lhs, Expression&& rhs) const
 {
     if (!inverse)
         return FoldOperation();  // not invertible 
@@ -73,7 +73,7 @@ FoldOperation NewUnaryOperator::InvertLeft(Expression&& lhs, Expression&& rhs) c
     return FoldOperation(*inverse, std::move(lhs));
 } 
 
-FoldOperation NewUnaryOperator::InvertRight(Expression&& lhs, Expression&& rhs) const
+FoldOperation UnaryOperator::InvertRight(Expression&& lhs, Expression&& rhs) const
 {
     return InvertLeft(std::move(rhs), std::move(lhs));
 }

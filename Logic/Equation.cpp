@@ -6,10 +6,10 @@
 namespace Angel::Logic
 {
 
-class IfEqual : public NewUnaryOperator
+class IfEqual : public UnaryOperator
 {
 public:
-    IfEqual() : NewUnaryOperator(L'=', true)
+    IfEqual() : UnaryOperator(L'=', true)
     {
         precedence = 5; 
         description = "if equal";
@@ -21,7 +21,7 @@ public:
     }
 };
 
-const NewUnaryOperator& OperatorFactory::IfEqual() 
+const UnaryOperator& OperatorFactory::IfEqual()
 {
     static const Logic::IfEqual op;
     return op;
@@ -54,7 +54,7 @@ public:
     }    
 };
 
-const NewBinaryOperator& OperatorFactory::Equal()
+const BinaryOperator& OperatorFactory::Equal()
 {
     static const Logic::Equal op;
     return op;

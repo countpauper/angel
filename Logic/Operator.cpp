@@ -1,4 +1,4 @@
-#include "Logic/NewOperator.h"
+#include "Logic/Operator.h"
 #include "Logic/Expression.h"
 #include <string>
 #include <codecvt>
@@ -16,7 +16,7 @@ std::string UnicodeToUtf8(wchar_t tag)
 #pragma GCC diagnostic pop
 }
 
-class NoneOperator : public NewOperator
+class NoneOperator : public Operator
 {
 public:
     unsigned MinimumOperands() const override
@@ -35,7 +35,7 @@ public:
     {
     }
 
-    const NewUnaryOperator* Unary() const override
+    const UnaryOperator* Unary() const override
     {
         return nullptr;
     }
@@ -51,59 +51,59 @@ public:
 };
 
 static NoneOperator noneOperator;
-const NewOperator& NewOperator::none = noneOperator;
+const Operator& Operator::none = noneOperator;
 
-NewOperator::NewOperator()
+Operator::Operator()
     : op{.id=0}
 {
 }
 
-NewOperator::operator std::string() const
+Operator::operator std::string() const
 {
     return UnicodeToUtf8(op.sw.unicode);
 }
 
-NewOperator::operator bool() const
+Operator::operator bool() const
 {
     return op.id!=0;
 }
 
-std::size_t NewOperator::Hash() const
+std::size_t Operator::Hash() const
 {
     return op.id;
 }
 
-bool NewOperator::operator==(const NewOperator& rhs) const
+bool Operator::operator==(const Operator& rhs) const
 {
     return (op.id == rhs.op.id);
 }
 
-Expression NewOperator::Matches(const Expression& lhs, const Expression& rhs, const Hypothesis& hypothesis) const
+Expression Operator::Matches(const Expression& lhs, const Expression& rhs, const Hypothesis& hypothesis) const
 {
     return Equation({lhs.Substitute(hypothesis), rhs.Substitute(hypothesis)});
 }
 
-bool NewOperator::IsUnary() const
+bool Operator::IsUnary() const
 {
     return op.sw.operands == 1;
 }
 
-bool NewOperator::IsMultiary() const
+bool Operator::IsMultiary() const
 {
     return op.sw.operands == 3;
 }
 
-bool NewOperator::IsPostfix() const 
+bool Operator::IsPostfix() const 
 { 
     return op.sw.postfix; 
 }
 
-bool NewOperator::IsComparator() const
+bool Operator::IsComparator() const
 {
     return op.sw.comparison;
 }
 
-std::string_view NewOperator::Description() const
+std::string_view Operator::Description() const
 {
     if (!description.empty())
         return description;
@@ -111,13 +111,13 @@ std::string_view NewOperator::Description() const
         return UnicodeToUtf8(op.sw.unicode);
 }
 
-unsigned NewOperator::Precedence() const
+unsigned Operator::Precedence() const
 {
     return precedence;
 }
 
 
-bool NewOperator::NeedsBracesAround(const Expression& expression, unsigned index) const
+bool Operator::NeedsBracesAround(const Expression& expression, unsigned index) const
 {
     bool first = index==0;
     if (const auto* variable = expression.GetIf<Variable>())
@@ -141,38 +141,38 @@ bool NewOperator::NeedsBracesAround(const Expression& expression, unsigned index
     return false;
 }
 
-const NewUnaryOperator& OperatorFactory::FindUnary(wchar_t tag) const
+const UnaryOperator& OperatorFactory::FindUnary(wchar_t tag) const
 {
-    auto op = Find(NewOperator::Code{.sw{.unicode=tag, .operands=1, .postfix=false}});
+    auto op = Find(Operator::Code{.sw{.unicode=tag, .operands=1, .postfix=false}});
     if (op)
-        return dynamic_cast<const NewUnaryOperator&>(*op);
-    op = Find(NewOperator::Code{.sw{.unicode=tag, .operands=1, .postfix=true}});
+        return dynamic_cast<const UnaryOperator&>(*op);
+    op = Find(Operator::Code{.sw{.unicode=tag, .operands=1, .postfix=true}});
     if (op)
-        return dynamic_cast<const NewUnaryOperator&>(*op);
-    op = Find(NewOperator::Code{.sw{.unicode=tag, .operands=1, .comparison=true}});
+        return dynamic_cast<const UnaryOperator&>(*op);
+    op = Find(Operator::Code{.sw{.unicode=tag, .operands=1, .comparison=true}});
     if (op)
-        return dynamic_cast<const NewUnaryOperator&>(*op);
+        return dynamic_cast<const UnaryOperator&>(*op);
     throw std::invalid_argument(std::format("Unknown unary operator {}", UnicodeToUtf8(tag) ));
 }
 
-const NewBinaryOperator& OperatorFactory::FindBinary(wchar_t tag) const
+const BinaryOperator& OperatorFactory::FindBinary(wchar_t tag) const
 {
-    auto op = Find(NewOperator::Code{.sw{.unicode=tag, .operands=2, .comparison=false}});
+    auto op = Find(Operator::Code{.sw{.unicode=tag, .operands=2, .comparison=false}});
     if (op)
-        return dynamic_cast<const NewBinaryOperator&>(*op);
-    op = Find(NewOperator::Code{.sw{.unicode=tag, .operands=3, .comparison=false}});
+        return dynamic_cast<const BinaryOperator&>(*op);
+    op = Find(Operator::Code{.sw{.unicode=tag, .operands=3, .comparison=false}});
     if (op)
-        return dynamic_cast<const NewBinaryOperator&>(*op);
-    op = Find(NewOperator::Code{.sw{.unicode=tag, .operands=2, .comparison=true}});
+        return dynamic_cast<const BinaryOperator&>(*op);
+    op = Find(Operator::Code{.sw{.unicode=tag, .operands=2, .comparison=true}});
     if (op)
-        return dynamic_cast<const NewBinaryOperator&>(*op);
-    op = Find(NewOperator::Code{.sw{.unicode=tag, .operands=3, .comparison=true}});
+        return dynamic_cast<const BinaryOperator&>(*op);
+    op = Find(Operator::Code{.sw{.unicode=tag, .operands=3, .comparison=true}});
     if (op)
-        return dynamic_cast<const NewBinaryOperator&>(*op);
+        return dynamic_cast<const BinaryOperator&>(*op);
     throw std::invalid_argument(std::format("Unknown binary operator {}", UnicodeToUtf8(tag) ));                    
 }
 
-std::ostream& operator<<(std::ostream& os, const NewOperator& op)
+std::ostream& operator<<(std::ostream& os, const Operator& op)
 {
     os << std::string(op);
     return os;

@@ -21,7 +21,7 @@ public:
     }
 };
 
-const NewUnaryOperator& OperatorFactory::IfUnequal()
+const UnaryOperator& OperatorFactory::IfUnequal()
 {
     static const Logic::IfUnequal op;
     return op;
@@ -50,11 +50,11 @@ public:
     {
         if (!operation.Assumptions().empty())
             return Association(True, operation);
-        return NewOperator::Infer(operation, knowledge, hypothesis, trace).Simplify();
+        return Operator::Infer(operation, knowledge, hypothesis, trace).Simplify();
     }
 };
 
-const NewBinaryOperator& OperatorFactory::Unequal()
+const BinaryOperator& OperatorFactory::Unequal()
 {
     static const Logic::Unequal op;
     return op;

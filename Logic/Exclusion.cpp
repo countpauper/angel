@@ -47,7 +47,7 @@ public:
     }
 };
 
-const NewBinaryOperator& OperatorFactory::Xor()
+const BinaryOperator& OperatorFactory::Xor()
 {
     static const Logic::Xor op;
     return op;

@@ -1,49 +1,49 @@
-#include "Logic/NewBinaryOperator.h"
+#include "Logic/BinaryOperator.h"
 
 namespace Angel::Logic
 {
 
-class CommutativeLeft : public NewBinaryOperator
+class CommutativeLeft : public BinaryOperator
 {
 public:
-    using NewBinaryOperator::NewBinaryOperator;
+    using BinaryOperator::BinaryOperator;
 
 protected:
     Tuple Fold(const Tuple& operands) const override;
 };
 
 
-class NonCommutativeRight : public NewBinaryOperator
+class NonCommutativeRight : public BinaryOperator
 {
 public:
-    using NewBinaryOperator::NewBinaryOperator;
+    using BinaryOperator::BinaryOperator;
 
 protected:
     Tuple Fold(const Tuple& operands) const override;
 };
 
-class InvertSubsequentLeft : public NewBinaryOperator
+class InvertSubsequentLeft : public BinaryOperator
 {
 public:
-    using NewBinaryOperator::NewBinaryOperator;
+    using BinaryOperator::BinaryOperator;
 
 protected:
     Tuple Fold(const Tuple& operands) const override;
 };
 
-class CommutativeOrdering : public NewBinaryOperator
+class CommutativeOrdering : public BinaryOperator
 {
 public:
-    using NewBinaryOperator::NewBinaryOperator;
+    using BinaryOperator::BinaryOperator;
 
 protected:
     Tuple Fold(const Tuple& operands) const override;
 };
 
-class NonCommutativeOrdering : public NewBinaryOperator
+class NonCommutativeOrdering : public BinaryOperator
 {
 public:
-    using NewBinaryOperator::NewBinaryOperator;
+    using BinaryOperator::BinaryOperator;
 
 protected:
     Tuple Fold(const Tuple& operands) const override;

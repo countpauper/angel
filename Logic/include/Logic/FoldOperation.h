@@ -1,9 +1,9 @@
 #pragma once
 
 #include "Logic/Internal/Tuple.h"
-#include "NewOperator.h"
-#include "NewUnaryOperator.h"
-#include "NewBinaryOperator.h"
+#include "Operator.h"
+#include "UnaryOperator.h"
+#include "BinaryOperator.h"
 #include <initializer_list>
 #include <ranges>
 #include <map>
@@ -18,12 +18,12 @@ class FoldOperation : public Tuple
 public:
     FoldOperation();
     FoldOperation(const FoldOperation&) = default;
-    FoldOperation(const NewUnaryOperator& ope, const Expression& operand);
-    FoldOperation(const NewUnaryOperator& ope, Expression&& operand);
+    FoldOperation(const UnaryOperator& ope, const Expression& operand);
+    FoldOperation(const UnaryOperator& ope, Expression&& operand);
     FoldOperation(wchar_t tag, Expression&& operand);
 
     template <std::ranges::input_range R>
-	FoldOperation(const NewOperator& ope, R operands) 
+	FoldOperation(const Operator& ope, R operands)
         : ope(ope)
     {
 
@@ -39,7 +39,7 @@ public:
 
     template <std::ranges::input_range R>
 	FoldOperation(wchar_t tag, R operands) 
-        : FoldOperation(NewBinaryOperator::Find(tag), std::move(operands))
+        : FoldOperation(BinaryOperator::Find(tag), std::move(operands))
     {
     }
 
@@ -56,7 +56,7 @@ public:
     Expression Substitute(const Hypothesis& hypothesis) const;
     Expression Matches(const Expression& e, const Hypothesis& hypothesis) const;
     Expression Infer(const class Knowledge& knowledge, const Hypothesis& hypothesis, Trace& trace) const;
-    const NewOperator& GetOperator() const;
+    const Operator& GetOperator() const;
     FoldOperation Solve(const Expression& target, Expression&& substitute) const;
     std::string Summary() const;
 
@@ -76,7 +76,7 @@ protected:
     void AddOperand(std::string& str, unsigned index, const Expression& e) const;
 private:
 
-    const NewOperator& ope; 
+    const Operator& ope;
 };
 
 std::ostream& operator<<(std::ostream& s, const FoldOperation& e);

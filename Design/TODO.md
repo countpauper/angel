@@ -70,7 +70,8 @@ Plan:
  - [ ] Inversion (?)
  - [ ] Rename FoldOperation to Operation and delete OperationBase and Impl 
  - [ ] Don't flatten non-associative fold operators (like ordering. A<B<C != A<(B<C)) 
- - [ ] Clean up FlatTuple 
+ - [x] Clean up FlatTuple 
+ - [ ] Association as Fold Operation ? Does it make sense ? What is A <- B <- C  ? At least it gets rid of a special case of non-fold, binary operation (there may be others anyway)
  - [ ] Implement In and enable test in Conjunction and Discjunction 
  - [ ] Add Comparison (what started this all) for subset 
  - [ ] Item matching TODO (see Match tests )

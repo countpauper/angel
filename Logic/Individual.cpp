@@ -120,7 +120,7 @@ bool Individual::operator==(const Individual& other) const
     return *content == *other.content;
 }
 
-std::string Individual::OperandToString(const NewOperator& ope, const Expression& e)
+std::string Individual::OperandToString(const Operator& ope, const Expression& e)
 {
     if (ope.NeedsBracesAround(e, 0))
         return std::format("({})", to_string(e));

@@ -21,7 +21,7 @@ TEST(All, Construction)
     const auto& op = all.GetOperator();
     EXPECT_EQ(std::string(op), "∀");
     EXPECT_TRUE(op.IsUnary());
-    const auto* unary = dynamic_cast<const NewUnaryOperator*>(&op);
+    const auto* unary = dynamic_cast<const UnaryOperator*>(&op);
     ASSERT_NE(unary, nullptr);
     EXPECT_EQ((*unary)(Id("T")), All("T"));
 }

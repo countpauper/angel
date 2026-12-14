@@ -1,4 +1,4 @@
-#include "Logic/NewOperator.h"
+#include "Logic/Operator.h"
 #include "Logic/Expression.h"
 #include <string>
 #include <codecvt>
@@ -6,7 +6,7 @@
 namespace Angel::Logic
 {
 
-std::pair<NewOperator::Code, const NewOperator*> OperatorFactory::OperatorCode(const NewOperator& op)
+std::pair<Operator::Code, const Operator*> OperatorFactory::OperatorCode(const Operator& op)
 {
     return std::make_pair(op.op, &op);
 }
@@ -44,15 +44,15 @@ OperatorFactory::OperatorFactory()
         OperatorCode(OperatorFactory::GreaterEqual()),
     }
 {
-    const_cast<NewUnaryOperator&>(Exp()).SetInvertible(NaturalLog());
-    const_cast<NewUnaryOperator&>(NaturalLog()).SetInvertible(Exp());
+    const_cast<UnaryOperator&>(Exp()).SetInvertible(NaturalLog());
+    const_cast<UnaryOperator&>(NaturalLog()).SetInvertible(Exp());
 
-    const_cast<NewBinaryOperator&>(Sum()).SetInvertible(Subtract());
-    const_cast<NewBinaryOperator&>(Subtract()).SetInvertible(Sum(), Subtract());
-    const_cast<NewBinaryOperator&>(Multiply()).SetInvertible(Divide());
-    const_cast<NewBinaryOperator&>(Divide()).SetInvertible(Multiply(), Divide());
-    const_cast<NewBinaryOperator&>(Power()).SetInvertible(Power(), Logarithm());    // TODO left (Power()) should be Power(1/X). Have some sort of lambda inverse? 
-    const_cast<NewBinaryOperator&>(Logarithm()).SetInvertible(Power());
+    const_cast<BinaryOperator&>(Sum()).SetInvertible(Subtract());
+    const_cast<BinaryOperator&>(Subtract()).SetInvertible(Sum(), Subtract());
+    const_cast<BinaryOperator&>(Multiply()).SetInvertible(Divide());
+    const_cast<BinaryOperator&>(Divide()).SetInvertible(Multiply(), Divide());
+    const_cast<BinaryOperator&>(Power()).SetInvertible(Power(), Logarithm());    // TODO left (Power()) should be Power(1/X). Have some sort of lambda inverse?
+    const_cast<BinaryOperator&>(Logarithm()).SetInvertible(Power());
 } 
 
 static OperatorFactory operatorFactory;
@@ -61,7 +61,7 @@ const OperatorFactory& OperatorFactory::Get()
     return operatorFactory;
 }
 
-const NewOperator* OperatorFactory::Find(NewOperator::Code code) const
+const Operator* OperatorFactory::Find(Operator::Code code) const
 {
     auto it = all.find(code);
     if (it== all.end())

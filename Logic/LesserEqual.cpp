@@ -21,7 +21,7 @@ public:
     }
 };
 
-const NewUnaryOperator& OperatorFactory::IfSmallerEqual()
+const UnaryOperator& OperatorFactory::IfSmallerEqual()
 {
     static const Logic::IfSmallerEqual op;
     return op;
@@ -47,11 +47,11 @@ public:
     {
         if (!operation.Assumptions().empty())
             return Association(True, operation);
-        return NewOperator::Infer(operation, knowledge, hypothesis, trace).Simplify();
+        return Operator::Infer(operation, knowledge, hypothesis, trace).Simplify();
     }
 };
 
-const NewBinaryOperator& OperatorFactory::SmallerEqual()
+const BinaryOperator& OperatorFactory::SmallerEqual()
 {
     static const Logic::SmallerEqual op;
     return op;

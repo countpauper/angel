@@ -32,7 +32,7 @@ public:
     }
 };
 
-const NewBinaryOperator& OperatorFactory::Multiply()
+const BinaryOperator& OperatorFactory::Multiply()
 {
     static const Logic::Multiply multiply;
     return multiply;

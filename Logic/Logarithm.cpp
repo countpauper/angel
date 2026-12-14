@@ -9,10 +9,10 @@
 namespace Angel::Logic
 {
 
-class NaturalLog : public NewUnaryOperator
+class NaturalLog : public UnaryOperator
 {
 public:
-    NaturalLog() : NewUnaryOperator(L'↓')
+    NaturalLog() : UnaryOperator(L'↓')
     {
         precedence = 71; 
         description = "natural logarithm";
@@ -62,7 +62,7 @@ public:
 };
 
 
-const NewUnaryOperator& OperatorFactory::NaturalLog()
+const UnaryOperator& OperatorFactory::NaturalLog()
 {
     static const Logic::NaturalLog log;
     return log;
@@ -93,7 +93,7 @@ public:
 };
 
 
-const NewBinaryOperator& OperatorFactory::Logarithm()
+const BinaryOperator& OperatorFactory::Logarithm()
 {
     static const Logic::Log log;
     return log;

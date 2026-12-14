@@ -36,13 +36,13 @@ public:
     void AddOperand(std::string& str, unsigned index, const Expression& operand) const
     {
         auto pos = str.size();
-        NewBinaryOperator::AddOperand(str, index, operand);
+        BinaryOperator::AddOperand(str, index, operand);
         if (str.size() > pos + 2 && str[pos+1]=='-')
             str.erase(str.begin() + pos);
     }
 };
 
-const NewBinaryOperator& OperatorFactory::Sum()
+const BinaryOperator& OperatorFactory::Sum()
 {
     static const Logic::Sum sum;
     return sum;

@@ -4,10 +4,10 @@
 namespace Angel::Logic
 {
 
-class ItemOperator : public NewBinaryOperator
+class ItemOperator : public BinaryOperator
 {
 public:
-    ItemOperator() : NewBinaryOperator(L'.', true)
+    ItemOperator() : BinaryOperator(L'.', true)
     {
         unary = nullptr;
         identity = nullptr;
@@ -52,7 +52,7 @@ protected:
     }
 };
 
-const NewBinaryOperator& OperatorFactory::Item()
+const BinaryOperator& OperatorFactory::Item()
 {
     static const ItemOperator op;
     return op;

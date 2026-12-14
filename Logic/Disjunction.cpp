@@ -52,7 +52,7 @@ public:
     }
 };
 
-const NewBinaryOperator& OperatorFactory::Or()
+const BinaryOperator& OperatorFactory::Or()
 {
     static const Logic::Or op;
     return op;

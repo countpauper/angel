@@ -12,7 +12,7 @@ namespace Angel::Logic
 
 class Variable;
 class Expression;
-class NewOperator;
+class Operator;
 class const_container_iterator;
 using Tuple_subrange = std::ranges::subrange<std::vector<Expression>::const_iterator, 
                                                     std::vector<Expression>::const_iterator>;
@@ -37,7 +37,7 @@ public:
     const_container_iterator begin() const;
     const_container_iterator end() const;
     Expression Get(const Expression& key) const;    
-    const NewOperator& GetOperator() const override;
+    const Operator& GetOperator() const override;
     using Pariant = class Container;
 };
 

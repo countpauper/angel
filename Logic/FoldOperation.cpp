@@ -7,28 +7,28 @@ namespace Angel::Logic
 
 FoldOperation::FoldOperation()
     : Tuple()
-    , ope(NewOperator::none)
+    , ope(Operator::none)
 {
 }
 
-FoldOperation::FoldOperation(const NewUnaryOperator& ope, const Expression& operand) 
+FoldOperation::FoldOperation(const UnaryOperator& ope, const Expression& operand)
     : Tuple({operand})
     , ope(ope)
 {
 }
 
-FoldOperation::FoldOperation(const NewUnaryOperator& ope, Expression&& operand) 
+FoldOperation::FoldOperation(const UnaryOperator& ope, Expression&& operand)
     : Tuple()
     , ope(ope)
 {
     Add(std::move(operand));
 }
 
-static const NewOperator& FindUnaryOperation(wchar_t tag)
+static const Operator& FindUnaryOperation(wchar_t tag)
 {
-    const auto& unary = NewUnaryOperator::Find(tag);
+    const auto& unary = UnaryOperator::Find(tag);
     if (unary.IsComparator())
-        return NewBinaryOperator::Find(tag);
+        return BinaryOperator::Find(tag);
     return unary;
 }
 
@@ -107,7 +107,7 @@ Expression FoldOperation::Infer(const class Knowledge& knowledge, const Hypothes
     return ope.Infer(*this, knowledge, hypothesis, trace);
 }
 
-Expression NewOperator::Infer(const FoldOperation& operation, const class Knowledge& knowledge,
+Expression Operator::Infer(const FoldOperation& operation, const class Knowledge& knowledge,
     const Hypothesis& hypothesis, Trace& trace) const
 {
     if (MinimumOperands()==0 && operation.empty())
@@ -124,7 +124,7 @@ Expression NewOperator::Infer(const FoldOperation& operation, const class Knowle
 
 }
 
-const NewOperator& FoldOperation::GetOperator() const
+const Operator& FoldOperation::GetOperator() const
 {
     return ope;
 }
@@ -162,7 +162,7 @@ std::string to_string(const FoldOperation& c)
     return ss.str();
 }
 
-Expression RemainingOperands(const NewOperator& ope, std::ranges::input_range auto operands)
+Expression RemainingOperands(const Operator& ope, std::ranges::input_range auto operands)
 {
     if (std::ranges::empty(operands)) 
         return Expression();

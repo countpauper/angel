@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Logic/NewOperator.h"
+#include "Logic/Operator.h"
 #include "Logic/OperatorFactory.h"
 
 namespace Angel::Logic
@@ -8,23 +8,23 @@ namespace Angel::Logic
 class Expression;
 class FoldOperation;
 
-class NewUnaryOperator : public NewOperator
+class UnaryOperator : public Operator
 {
 public:
-    explicit NewUnaryOperator(wchar_t c, bool comparator=false);
+    explicit UnaryOperator(wchar_t c, bool comparator=false);
     Tuple operator()(const Tuple& operands) const override;
     unsigned MinimumOperands() const override;
     unsigned MaximumOperands() const override;
     virtual Expression operator()(const Expression& operand) const = 0;
     void AddOperand(std::string& str, unsigned index, const Expression& operand) const override;
-    const NewUnaryOperator* Unary() const override;
+    const UnaryOperator* Unary() const override;
     void SelfInvertible();
-    void SetInvertible(const NewUnaryOperator& inverse);
+    void SetInvertible(const UnaryOperator& inverse);
     FoldOperation InvertLeft(Expression&& lhs, Expression&& rhs) const override; 
     FoldOperation InvertRight(Expression&& lhs, Expression&& rhs) const override; 
-    static inline const NewUnaryOperator& Find(wchar_t tag) { return OperatorFactory::Get().FindUnary(tag); }
+    static inline const UnaryOperator& Find(wchar_t tag) { return OperatorFactory::Get().FindUnary(tag); }
 protected:
-    const NewUnaryOperator* inverse=nullptr;
+    const UnaryOperator* inverse=nullptr;
 
 };
 

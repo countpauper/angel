@@ -6,10 +6,10 @@
 namespace Angel::Logic
 {
 
-class VariableOperator : public NewUnaryOperator
+class VariableOperator : public UnaryOperator
 {
 public:
-    VariableOperator() : NewUnaryOperator(L'$')
+    VariableOperator() : UnaryOperator(L'$')
     {
         precedence = 100;
         description = "value of";
@@ -26,7 +26,7 @@ Variable::Variable(const std::string_view name) :
 {
 }
 
-const NewOperator& Variable::GetOperator() const
+const Operator& Variable::GetOperator() const
 {
     static const VariableOperator op;
     return op;

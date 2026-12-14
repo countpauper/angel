@@ -5,10 +5,10 @@
 namespace Angel::Logic
 {
 
-class AssociationOperator : public NewBinaryOperator
+class AssociationOperator : public BinaryOperator
 {
 public:
-    AssociationOperator() : NewBinaryOperator(L'←')
+    AssociationOperator() : BinaryOperator(L'←')
     {
         unary = nullptr;
         identity = nullptr;
@@ -36,7 +36,7 @@ protected:
     }
 };
 
-const NewOperator& Association::GetOperator() const
+const Operator& Association::GetOperator() const
 {
     static const AssociationOperator op;
     return op;

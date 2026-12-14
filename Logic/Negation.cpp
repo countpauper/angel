@@ -4,11 +4,11 @@
 namespace Angel::Logic
 {
     
-class Negate : public NewUnaryOperator
+class Negate : public UnaryOperator
 {
 
 public:
-    Negate() : NewUnaryOperator(L'¬')
+    Negate() : UnaryOperator(L'¬')
     {
         precedence = 40; 
         description = "negate";
@@ -27,7 +27,7 @@ public:
     }
 };
 
-const NewUnaryOperator& OperatorFactory::Negate()
+const UnaryOperator& OperatorFactory::Negate()
 {
     static const Logic::Negate neg;
     return neg;

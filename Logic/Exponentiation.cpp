@@ -52,10 +52,10 @@ bool AddSpecialExponent(std::string& str, unsigned index, const Expression& expo
     return false;
 }
 
-class Exp : public NewUnaryOperator
+class Exp : public UnaryOperator
 {
 public:
-    Exp() : NewUnaryOperator(L'↑')
+    Exp() : UnaryOperator(L'↑')
     {
         precedence = 71; 
         description = "exponent";
@@ -105,7 +105,7 @@ public:
     }
 };
 
-const NewUnaryOperator& OperatorFactory::Exp() 
+const UnaryOperator& OperatorFactory::Exp()
 {
     static const Logic::Exp op;
     return op;
@@ -138,12 +138,12 @@ public:
     {
         if (!AddSpecialExponent(str, index, operand)) 
         {
-            NewBinaryOperator::AddOperand(str, index, operand);
+            BinaryOperator::AddOperand(str, index, operand);
         }
     }    
 };
 
-const NewBinaryOperator& OperatorFactory::Power()
+const BinaryOperator& OperatorFactory::Power()
 {
     static const Logic::Power power;
     return power;

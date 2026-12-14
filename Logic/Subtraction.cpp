@@ -38,7 +38,7 @@ public:
     void AddOperand(std::string& str, unsigned index, const Expression& operand) const
     {
         auto pos = str.size();
-        NewBinaryOperator::AddOperand(str, index, operand);
+        BinaryOperator::AddOperand(str, index, operand);
         if (str.size() > pos + 2 && str[pos+1]=='-') 
         {
             str.erase(str.begin() + pos);
@@ -48,7 +48,7 @@ public:
 };
 
 
-const NewBinaryOperator& OperatorFactory::Subtract()
+const BinaryOperator& OperatorFactory::Subtract()
 {
     static const Logic::Subtract subtract;
     return subtract;

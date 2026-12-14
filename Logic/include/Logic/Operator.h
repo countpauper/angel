@@ -11,21 +11,21 @@ class Expression;
 class FoldOperation;
 class Hypothesis;
 
-class NewOperator
+class Operator
 {
 public:
-    NewOperator();
-    virtual ~NewOperator() = default;
+    Operator();
+    virtual ~Operator() = default;
     operator std::string() const;
-    bool operator==(const NewOperator& o) const;
-    inline bool operator!=(const NewOperator& rhs) const { return !(*this == rhs); }
+    bool operator==(const Operator& o) const;
+    inline bool operator!=(const Operator& rhs) const { return !(*this == rhs); }
     operator bool() const;
     std::string_view Description() const;
     bool NeedsBracesAround(const Expression& expresison, unsigned index) const;
     unsigned Precedence() const;    
     virtual unsigned MinimumOperands() const = 0;
     virtual unsigned MaximumOperands() const = 0;
-    virtual const class NewUnaryOperator* Unary() const = 0;
+    virtual const class UnaryOperator* Unary() const = 0;
     virtual Expression Matches(const Expression& lhs, const Expression& rhs, const Hypothesis& hypothesis) const;
 
     bool IsUnary() const;
@@ -38,17 +38,17 @@ public:
         const Hypothesis& hypothesis, class Trace& trace) const;
     std::size_t Hash() const;
     virtual void AddOperand(std::string& str, unsigned index, const Expression& operand) const= 0;
-    static const NewOperator& none;
+    static const Operator& none;
 
     virtual FoldOperation InvertLeft(Expression&& lhs, Expression&& rhs) const = 0; 
     virtual FoldOperation InvertRight(Expression&& lhs, Expression&& rhs) const = 0; 
 protected:
-    constexpr NewOperator(const wchar_t tag, uint8_t operands, bool postfix=false, bool comparator=false) :
+    constexpr Operator(const wchar_t tag, uint8_t operands, bool postfix=false, bool comparator=false) :
         op{.sw{tag, operands, postfix, comparator, 0, 0}}
     {
     }
-    void SetRightInvertible(NewOperator& inverse);
-    void SetLeftInveritible(NewOperator& inverse);
+    void SetRightInvertible(Operator& inverse);
+    void SetLeftInveritible(Operator& inverse);
     
 protected:
     union Code
