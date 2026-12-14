@@ -12,6 +12,7 @@ public:
     IfUnequal() : Filter(L'≠')
     {
         precedence = 5;
+        altTag = "!=";
         description = "if not equal";
     }
 
@@ -34,6 +35,7 @@ public:
     {
         unary = &OperatorFactory::IfUnequal();
         precedence = 10;
+        altTag = "!=";
         description = "not equal";
     }
 

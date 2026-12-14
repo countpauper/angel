@@ -18,6 +18,7 @@ public:
 
     void AddOperand(std::string& str, unsigned index, const Expression& operand) const override;
     static inline const BinaryOperator& Find(wchar_t tag) { return OperatorFactory::Get().FindBinary(tag); }
+    static inline const BinaryOperator& Find(std::string_view tag) { return OperatorFactory::Get().FindBinary(tag); }
     const UnaryOperator* Unary() const override;
     void SetInvertible(const BinaryOperator& inverse);
     void SetInvertible(const BinaryOperator& left, const BinaryOperator& right);

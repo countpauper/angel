@@ -12,6 +12,7 @@ public:
     IfSmallerEqual() : Filter(L'≤')
     {
         precedence = 5;
+        altTag = "<=";
         description = "if lesser or equal";
     }
 
@@ -34,6 +35,7 @@ public:
     {
         unary = &OperatorFactory::IfSmallerEqual();
         precedence = 10;
+        altTag = "<=";
         description = "lesser or equal";
     }
 

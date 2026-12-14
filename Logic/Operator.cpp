@@ -63,6 +63,11 @@ Operator::operator std::string() const
     return UnicodeToUtf8(op.sw.unicode);
 }
 
+bool Operator::MatchesTag(std::string_view tag) const
+{
+    return !tag.empty() && (altTag == tag || std::string(*this) == tag);
+}
+
 Operator::operator bool() const
 {
     return op.id!=0;
@@ -155,6 +160,14 @@ const UnaryOperator& OperatorFactory::FindUnary(wchar_t tag) const
     throw std::invalid_argument(std::format("Unknown unary operator {}", UnicodeToUtf8(tag) ));
 }
 
+const UnaryOperator& OperatorFactory::FindUnary(std::string_view tag) const
+{
+    for (const auto& op : *this)
+        if (op.IsUnary() && op.MatchesTag(tag))
+            return dynamic_cast<const UnaryOperator&>(op);
+    throw std::invalid_argument(std::format("Unknown unary operator {}", tag));
+}
+
 const BinaryOperator& OperatorFactory::FindBinary(wchar_t tag) const
 {
     auto op = Find(Operator::Code{.sw{.unicode=tag, .operands=2, .comparison=false}});
@@ -170,6 +183,14 @@ const BinaryOperator& OperatorFactory::FindBinary(wchar_t tag) const
     if (op)
         return dynamic_cast<const BinaryOperator&>(*op);
     throw std::invalid_argument(std::format("Unknown binary operator {}", UnicodeToUtf8(tag) ));                    
+}
+
+const BinaryOperator& OperatorFactory::FindBinary(std::string_view tag) const
+{
+    for (const auto& op : *this)
+        if (!op.IsUnary() && op.MatchesTag(tag))
+            return dynamic_cast<const BinaryOperator&>(op);
+    throw std::invalid_argument(std::format("Unknown binary operator {}", tag));
 }
 
 std::ostream& operator<<(std::ostream& os, const Operator& op)

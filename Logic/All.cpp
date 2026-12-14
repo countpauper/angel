@@ -12,6 +12,7 @@ public:
     AllOperator() : UnaryOperator(L'∀')
     {
         precedence = 90;
+        altTag = "*";
         description = "all of";
     }
 

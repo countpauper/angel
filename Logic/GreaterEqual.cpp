@@ -12,6 +12,7 @@ public:
     IfGreaterEqual() : Filter(L'≥')
     {
         precedence = 5;
+        altTag = ">=";
         description = "if greater or equal";
     }
 
@@ -34,6 +35,7 @@ public:
     {
         unary = &OperatorFactory::IfGreaterEqual();
         precedence = 10;
+        altTag = ">=";
         description = "greater or equal";
     }
 

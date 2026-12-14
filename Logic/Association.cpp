@@ -14,6 +14,7 @@ public:
         identity = nullptr;
         absorb = nullptr;
         precedence = 0;
+        altTag = ":";
         description = "with/if";
     }
 

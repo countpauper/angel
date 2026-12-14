@@ -21,16 +21,20 @@ TEST(Operator, FindOperator)
     EXPECT_EQ(BinaryOperator::Find(L'∧'), OperatorFactory::And());
     EXPECT_NE(OperatorFactory::Subtract(), OperatorFactory::Negative());
     EXPECT_TRUE(BinaryOperator::Find(L'⋅').IsMultiary());
-
-    //EXPECT_EQ(BinaryOperator::Find(L'∧'), BinaryOperator::Find("&"));
-    //EXPECT_EQ(BinaryOperator::Find("*"), BinaryOperator::Find(L'⋅'));
+    EXPECT_EQ(BinaryOperator::Find(L'∧'), BinaryOperator::Find("&"));
+    EXPECT_EQ(BinaryOperator::Find("*"), BinaryOperator::Find(L'⋅'));
+    EXPECT_EQ(BinaryOperator::Find(L'≠'), BinaryOperator::Find("!="));
+    EXPECT_THROW(UnaryOperator::Find(""), std::invalid_argument);
+    EXPECT_THROW(BinaryOperator::Find(""), std::invalid_argument);
+    EXPECT_THROW(UnaryOperator::Find("*"), std::invalid_argument);
+    EXPECT_THROW(BinaryOperator::Find("!"), std::invalid_argument);    
 }
 
 TEST(Operator, ConstructPrefix)
 {
     EXPECT_EQ(UnaryOperator::Find(L'¬'), OperatorFactory::Negate());
     EXPECT_TRUE(UnaryOperator::Find(L'-').IsUnary());
-    //EXPECT_EQ(UnaryOperator::Find(L'¬'), UnaryOperator::Find("~"));
+    EXPECT_EQ(UnaryOperator::Find(L'¬'), UnaryOperator::Find("~"));
     // Unary positive and square root have no corresponding operators yet.
     // EXPECT_TRUE(PrefixOperator(L'+'));
     // EXPECT_NE(PrefixOperator(L'√'), PrefixOperator("~"));
@@ -116,13 +120,15 @@ std::string op2str(const Operator& op, std::string lhs, std::string rhs, bool br
     {
         if (lhs.size() == 1)
             std::swap(lhs, rhs);
-        if (!op.IsPostfix())
-            unbraced = std::string(op) + lhs;
-        else
+        if (op.IsPostfix())
             unbraced = lhs + std::string(op);
+        else
+            unbraced = std::string(op) + lhs;
     }
     else
+    {
         unbraced = lhs + std::string(op) + rhs;
+    }
     return braces ? std::format("({})", unbraced) : unbraced;
 }
 

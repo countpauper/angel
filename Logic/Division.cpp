@@ -13,6 +13,8 @@ public:
     {
         static const Expression _identity{Integer(1)};
         identity = &_identity;
+        altTag = "/";
+        description="divide";;
         precedence = 60; 
     }
     Expression operator()(const Expression& lhs, const Expression& rhs) const override 

@@ -11,6 +11,7 @@ public:
     Negate() : UnaryOperator(L'¬')
     {
         precedence = 40; 
+        altTag = "~";
         description = "negate";
         SelfInvertible();
     }

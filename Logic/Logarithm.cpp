@@ -76,6 +76,7 @@ public:
     {
         unary = &OperatorFactory::NaturalLog();
         precedence = 70; 
+        altTag = "//";
         description = "logarithm";
     }
     Expression operator()(const Expression& lhs, const Expression& rhs) const override 

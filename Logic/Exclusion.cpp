@@ -14,6 +14,7 @@ public:
         identity = &_identity;
         absorb = nullptr;
         precedence = 20;
+        altTag = "^";
         description = "xor";
         this->SetInvertible(*this);
     }

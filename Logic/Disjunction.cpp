@@ -15,6 +15,7 @@ public:
         identity = &_identity;
         absorb = &_absorb;
         precedence = 20;
+        altTag = "|";
         description = "or";
 
     }

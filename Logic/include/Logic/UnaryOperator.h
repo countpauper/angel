@@ -23,6 +23,7 @@ public:
     FoldOperation InvertLeft(Expression&& lhs, Expression&& rhs) const override; 
     FoldOperation InvertRight(Expression&& lhs, Expression&& rhs) const override; 
     static inline const UnaryOperator& Find(wchar_t tag) { return OperatorFactory::Get().FindUnary(tag); }
+    static inline const UnaryOperator& Find(std::string_view tag) { return OperatorFactory::Get().FindUnary(tag); }
 protected:
     const UnaryOperator* inverse=nullptr;
 

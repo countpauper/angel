@@ -16,6 +16,7 @@ public:
         static const Expression _absorb{Integer(0)};
         absorb = &_absorb;
         precedence = 60; 
+        altTag = "*";
         description = "multiply";
     }
     Expression operator()(const Expression& lhs, const Expression& rhs) const override 

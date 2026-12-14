@@ -120,6 +120,7 @@ public:
         identity = &_identity;
         unary = &OperatorFactory::Exp();
         precedence = 70; 
+        altTag = "**";
         description = "power";
     }
     Expression operator()(const Expression& lhs, const Expression& rhs) const override 

@@ -44,7 +44,9 @@ public:
     const_iterator end() const { return const_iterator(all.cend()); }
     const Operator* Find(Operator::Code code) const;
     const UnaryOperator& FindUnary(wchar_t tag) const;
+    const UnaryOperator& FindUnary(std::string_view tag) const;
     const BinaryOperator& FindBinary(wchar_t tag) const;
+    const BinaryOperator& FindBinary(std::string_view tag) const;
     static const UnaryOperator& Negative();
     static const UnaryOperator& Negate();
     static const UnaryOperator& Exp();

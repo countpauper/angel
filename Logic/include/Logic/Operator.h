@@ -4,6 +4,7 @@
 #include <initializer_list>
 #include <ranges>
 #include <format>
+#include <string_view>
 
 namespace Angel::Logic
 {
@@ -32,6 +33,7 @@ public:
     bool IsMultiary() const;
     bool IsPostfix() const;
     bool IsComparator() const;
+    bool MatchesTag(std::string_view tag) const;
 
     virtual Tuple operator()(const Tuple& operands) const = 0;
     virtual Expression Infer(const FoldOperation& operation, const class Knowledge& knowledge,
@@ -67,6 +69,7 @@ protected:
     };
     friend class OperatorFactory;
     Code op;
+    std::string_view altTag;
     std::string_view description;
     unsigned precedence;
 };
