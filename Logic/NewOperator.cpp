@@ -151,6 +151,9 @@ const NewUnaryOperator& OperatorFactory::FindUnary(wchar_t tag) const
     op = Find(NewOperator::Code{.sw{.unicode=tag, .operands=1, .postfix=true}});
     if (op)
         return dynamic_cast<const NewUnaryOperator&>(*op);
+    op = Find(NewOperator::Code{.sw{.unicode=tag, .operands=1, .comparison=true}});
+    if (op)
+        return dynamic_cast<const NewUnaryOperator&>(*op);
     throw std::invalid_argument(std::format("Unknown unary operator {}", UnicodeToUtf8(tag) ));
 }
 

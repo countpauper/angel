@@ -11,9 +11,9 @@ TEST(Inequality, Construction)
     EXPECT_EQ(Inequality({Integer(1)}).size(), 1);
     EXPECT_EQ(Inequality({Integer(3)}), Inequality({Integer(3)}));
     EXPECT_NE(Inequality({Integer(3)}), Inequality({Integer(3), Integer(2)}));
-    EXPECT_EQ(Expression(OldFilter(L'≠'), {Integer(1)}), Inequality({Integer(1)}));
+    EXPECT_EQ(Expression(L'≠', Integer(1)), Inequality({Integer(1)}));
 
-    EXPECT_EQ(Expression(Order(L'≠'), {Integer(1), Integer(2)}),
+    EXPECT_EQ(Expression(L'≠', Tuple{Integer(1), Integer(2)}),
         Inequality({Integer(1), Integer(2)}));
     EXPECT_EQ(FoldOperation(L'≠', Tuple{Integer(1), Integer(2)}),
         Inequality({Integer(1), Integer(2)}));

@@ -1,6 +1,4 @@
 #include "Logic/Operator.h"
-#include "Logic/Comparator.h"
-#include "Logic/Internal/ComparisonImpl.h"
 #include "Logic/Expression.h"
 #include <locale>
 #include <codecvt>
@@ -31,18 +29,18 @@ static constexpr Definition opdef[]{
     {OldFilter(L'<'),       5, "",   "lesser"},
     {OldFilter(L'≥'),       5, ">=", "greater or equal"},
     {OldFilter(L'≤'),       5, "<=", "lesser or equal"},
-    {Order(L'='),           10, "",   "equal"},
-    {Order(L'≠'),           10, "!=", "not equal"},
-    {Order(L'>'),           10, "",   "greater"},
-{Order(L'<'),           10, "",   "lesser"},
-    {Order(L'≥'),           10, ">=", "greater or equal"},
-    {Order(L'≤'),           10, "<=", "lesser or equal"},
-    {Comparator(L'∈'),      10, "@",  "element of"},
-    {Comparator(L'∉'),      10, "!@",  "not element of"},
-    {Comparator(L'⊆'),      10, "!@@", "subset"},
-    {Comparator(L'⊈'),      10, "!@@", "not subset"},
-    {Comparator(L'⊇'),      10, "",    "superset"},
-    {Comparator(L'⊉'),      10, "",    "not superset"},
+    {MultiOperator(L'='),   10, "",   "equal"},
+    {MultiOperator(L'≠'),   10, "!=", "not equal"},
+    {MultiOperator(L'>'),   10, "",   "greater"},
+    {MultiOperator(L'<'),   10, "",   "lesser"},
+    {MultiOperator(L'≥'),   10, ">=", "greater or equal"},
+    {MultiOperator(L'≤'),   10, "<=", "lesser or equal"},
+    {MultiOperator(L'∈'),  10, "@",  "element of"},
+    {MultiOperator(L'∉'),  10, "!@",  "not element of"},
+    {MultiOperator(L'⊆'),  10, "!@@", "subset"},
+    {MultiOperator(L'⊈'),  10, "!@@", "not subset"},
+    {MultiOperator(L'⊇'),  10, "",    "superset"},
+    {MultiOperator(L'⊉'),  10, "",    "not superset"},
     {MultiOperator(L'⊕'),  20, "^",   "xor"},
     {MultiOperator(L'∨'),   20, "|",   "or"},
     {MultiOperator(L'∧'),   30, "&",   "and"},

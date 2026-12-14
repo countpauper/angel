@@ -12,7 +12,7 @@ TEST(Exclusion, Construction)
     EXPECT_TRUE(Exclusion({}).empty());
     EXPECT_TRUE(Exclusion({Expression()}).empty());
     EXPECT_EQ(Exclusion({False}).size(), 1);
-    EXPECT_EQ(Expression(MultiOperator(L'⊕'), {True, False}), Exclusion({True, False}));
+    EXPECT_EQ(Expression(L'⊕', Tuple{True, False}), Exclusion({True, False}));
 
     EXPECT_EQ(Exclusion({False, Exclusion({True, False})}).size(), 3);
 }

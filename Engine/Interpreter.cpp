@@ -143,11 +143,10 @@ Logic::Expression GenerateUnaryOperation(UnaryOperators& operators, unsigned min
         if (op.Precedence() < minimalPrecedence)
             break;
         operators.pop();
-        const auto* id = operand.GetIf<Logic::Id>();
-        if (op==Logic::PrefixOperator(L'∀') && id)
-            operand = Logic::All(std::string(*id));
+        if (op.IsComparator())
+            operand = Logic::Expression(op.op.sw.unicode, Logic::Tuple{std::move(operand)});
         else 
-            operand = Logic::Expression(op, { std::move(operand) });
+            operand = Logic::Expression(op.op.sw.unicode, std::move(operand));
     }
     return operand;
 }
@@ -180,6 +179,15 @@ std::pair<Logic::Expression, ParseState> GenerateValue(Parser::SymbolStream& par
     throw std::runtime_error("Unexpected end of file when looking for value");
 }
 
+static Logic::Expression MakeBinaryOperation(Logic::Operator op, Logic::Expression&& lhs, Logic::Expression&& rhs)
+{
+    if (op == Logic::BinaryOperator(L'.'))
+        return Logic::Item(std::move(lhs), std::move(rhs));
+    if (op == Logic::BinaryOperator(L'←'))
+        return Logic::Association(std::move(lhs), std::move(rhs));
+    return Logic::Expression(op.op.sw.unicode, Logic::Tuple{std::move(lhs), std::move(rhs)});
+}
+
 Logic::Expression GenerateOperation(Logic::Operator op, Logic::Expression&& lhs, ParseState lhstate, Parser::SymbolStream& parse, bool allowId)
 {
     auto [rhs, rhstate] = GenerateValue(parse, allowId);
@@ -210,7 +218,7 @@ Logic::Expression GenerateOperation(Logic::Operator op, Logic::Expression&& lhs,
         else if (operation->GetOperator().Precedence() < op.Precedence())
         {
             auto adoptedOperand = operation->RemoveRight();
-            auto highPrecedenceOperation = Logic::Expression(op, {std::move(adoptedOperand), std::move(rhs)});
+            auto highPrecedenceOperation = MakeBinaryOperation(op, std::move(adoptedOperand), std::move(rhs));
             Logging::Log<Logging::DEBUG>("{} LHS Op {} < {}. Substitute {} before {}", 
                 std::string(tab),
                 std::string(operation->GetOperator()), 
@@ -236,7 +244,7 @@ Logic::Expression GenerateOperation(Logic::Operator op, Logic::Expression&& lhs,
             std::string(tab),            
             Logic::to_string(lhs), std::string(op), Logic::to_string(rhs));
     }
-    return Logic::Expression(op, {std::move(lhs), std::move(rhs)});
+    return MakeBinaryOperation(op, std::move(lhs), std::move(rhs));
 }
 
 

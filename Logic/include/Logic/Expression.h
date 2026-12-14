@@ -54,7 +54,8 @@ public:
     Expression(const T& v) : Expression(Number(v)) {} 
 
     Expression(const Expression& e);
-    Expression(const Operator ope, Tuple&& operands);
+    Expression(wchar_t tag, Expression&& operand);
+    Expression(wchar_t tag, Tuple&& operands);
     Expression& operator=(const Expression& e);
 
     using ExpressionVariant::GetIf;
@@ -258,4 +259,3 @@ std::string to_string(const Expression& e);
 #include "Logic/Internal/ExpressionImpl.h"
 #include "Logic/Internal/FlatTupleImpl.h"
 #include "Logic/Internal/OperationImpl.h"
-#include "Logic/Internal/ComparisonImpl.h"

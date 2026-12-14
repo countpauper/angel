@@ -9,19 +9,19 @@ namespace Angel::Logic::Test
 TEST(Ordering, Construction)
 {
     EXPECT_THROW(Lesser({}), std::invalid_argument);
-    EXPECT_EQ(Expression(Order(L'<'), {Integer(1), Integer(2)}),
+    EXPECT_EQ(Expression(L'<', Tuple{Integer(1), Integer(2)}),
         Lesser({Integer(1), Integer(2)}));
-    EXPECT_EQ(Expression(OldFilter(L'<'), {Integer(2)}), Lesser({Integer(2)}));
-    EXPECT_EQ(Expression(Order(L'≤'), {Integer(1), Integer(2)}), LesserEqual({Integer(1), Integer(2)}));
-    EXPECT_EQ(Expression(OldFilter(L'≤'), {Integer(2)}), LesserEqual({Integer(2)}));
-    EXPECT_EQ(Expression(Order(L'≥'), {Integer(2), Integer(1)}), GreaterEqual({Integer(2), Integer(1)}));
-    EXPECT_EQ(Expression(OldFilter(L'≥'), {Integer(2)}), GreaterEqual({Integer(2)}));
-    EXPECT_EQ(Expression(OldFilter(L'>'), {Integer(2)}), Greater({Integer(2)}));
+    EXPECT_EQ(Expression(L'<', Tuple{Integer(2)}), Lesser({Integer(2)}));
+    EXPECT_EQ(Expression(L'≤', Tuple{Integer(1), Integer(2)}), LesserEqual({Integer(1), Integer(2)}));
+    EXPECT_EQ(Expression(L'≤', Tuple{Integer(2)}), LesserEqual({Integer(2)}));
+    EXPECT_EQ(Expression(L'≥', Tuple{Integer(2), Integer(1)}), GreaterEqual({Integer(2), Integer(1)}));
+    EXPECT_EQ(Expression(L'≥', Tuple{Integer(2)}), GreaterEqual({Integer(2)}));
+    EXPECT_EQ(Expression(L'>', Tuple{Integer(2)}), Greater({Integer(2)}));
     EXPECT_EQ(FoldOperation(L'≥', Tuple{Integer(2), Integer(1)}), GreaterEqual({Integer(2), Integer(1)}));
     EXPECT_EQ(FoldOperation(L'≤', Tuple{Integer(1), Integer(2)}), LesserEqual({Integer(1), Integer(2)}));
     EXPECT_EQ(FoldOperation(L'>', Tuple{Integer(2), Integer(1)}), Greater({Integer(2), Integer(1)}));
     EXPECT_EQ(LesserEqual({Integer(1)}).size(), 1);
-    EXPECT_EQ(Expression(Order(L'>'), {Integer(1), False}), 
+    EXPECT_EQ(Expression(L'>', Tuple{Integer(1), False}),
         Greater({Integer(1), False}));
 
     EXPECT_TRUE(Lesser({Integer(1), Integer(2)}).GetOperator().IsComparator());

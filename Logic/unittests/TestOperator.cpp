@@ -50,12 +50,10 @@ TEST(Operator, ConstrucPostfix)
 
 TEST(Operator, ConstructOrder)
 {
-    EXPECT_TRUE(Order(L'>'));
-    EXPECT_EQ(Order(L'≥'), Order(">="));
-    EXPECT_NE(Order(L'<'), Order("<="));
-    EXPECT_EQ(Order(L'=').Operands(), 3);
-    EXPECT_TRUE(Order(L'<').IsComparator());
-    static_assert(sizeof(Order)==4);
+    EXPECT_TRUE(MultiOperator(L'>'));
+    EXPECT_EQ(MultiOperator(L'≥'), MultiOperator(">="));
+    EXPECT_NE(MultiOperator(L'<'), MultiOperator("<="));
+    EXPECT_EQ(MultiOperator(L'=').Operands(), 3);
 }
 
 TEST(Operator, String)
@@ -80,7 +78,6 @@ TEST(Operator, RemarkIsNotAnOperator)
     EXPECT_THROW(PrefixOperator("#"), std::invalid_argument);
     EXPECT_THROW(BinaryOperator("#"), std::invalid_argument);
     EXPECT_THROW(MultiOperator("#"), std::invalid_argument);
-    EXPECT_THROW(Comparator("#"), std::invalid_argument);
 }
 
 TEST(Operator, Precedence)

@@ -24,9 +24,18 @@ FoldOperation::FoldOperation(const NewUnaryOperator& ope, Expression&& operand)
     Add(std::move(operand));
 }
 
-FoldOperation::FoldOperation(wchar_t tag, Expression&& operand)
-    : FoldOperation(NewUnaryOperator::Find(tag), std::move(operand))
+static const NewOperator& FindUnaryOperation(wchar_t tag)
 {
+    const auto& unary = NewUnaryOperator::Find(tag);
+    if (unary.IsComparator())
+        return NewBinaryOperator::Find(tag);
+    return unary;
+}
+
+FoldOperation::FoldOperation(wchar_t tag, Expression&& operand)
+    : ope(FindUnaryOperation(tag))
+{
+    Add(std::move(operand));
 }
 
 unsigned FoldOperation::Add(Expression&& operand)

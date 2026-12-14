@@ -13,7 +13,9 @@ TEST(Variable, Construction)
     EXPECT_TRUE(Variable("Test"));
 	EXPECT_EQ(Variable("Test"), Variable("Test"));
 	EXPECT_NE(Variable("Test"), Variable("Icle"));
-    EXPECT_EQ(Expression(PrefixOperator(L'$'), {Id("Test")}), Variable("Test"));
+    EXPECT_EQ(Variable(Expression(Id("Test"))), Variable("Test"));
+	EXPECT_EQ(Expression(L'$', Id("Test")), Variable("Test"));
+    EXPECT_EQ(Expression(L'$', Variable("Name")), Variable(Expression(Variable("Name"))));
 	static_assert(sizeof(Variable)<=24);
 }
 
